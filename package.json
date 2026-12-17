@@ -1,6 +1,6 @@
 {
   "name": "@galaxy-stack/orbit-mcp",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Model Context Protocol server for Orbit framework — AI coding agents get framework knowledge, scaffolding, and security review tools",
   "type": "module",
   "main": "dist/index.js",
