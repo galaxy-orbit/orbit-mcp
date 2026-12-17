@@ -16,6 +16,12 @@ Two modes:
                      previous one, dist/cli.js is executed in a temporary extraction and must answer
                      initialize + tools/list; a bundle that cannot serve is never written.
 
+Test files (*.test.ts / *.test.js) never ship in the bundle: they are repo-only contract tests
+that read the installed packages. A pending changeset is accepted as the release state — the
+manifest may name the next patch of package.json while the changeset still waits for CI to run
+`changeset version` (the publish workflow refreshes the bundle right after that step, so the
+committed bundle always carries the released package.json and dist).
+
 Usage: python3 scripts/refresh-bundle.py [--slim]
 """
 import json
@@ -28,12 +34,20 @@ import zipfile
 
 BUNDLE = "orbit-mcp.mcpb"
 KEEP_PREFIXES = ("node_modules/",)
+# Test files stay in the repo but never ship in the bundle: they import the installed
+# @galaxy-stack packages to generate the surface, so a slim bundle cannot run them.
+TEST_SUFFIXES = (".test.ts", ".test.tsx", ".test.js", ".test.mjs")
+# Repo-owned files that must ship in the bundle even if the previous bundle predates them.
+ADDITIONS = ("LICENSE", "tsconfig.build.json")
 
 
 def entries_to_refresh(names):
     refreshed, dropped = [], []
     for name in names:
         if name.startswith(KEEP_PREFIXES) or name.endswith("/"):
+            continue
+        if name.endswith(TEST_SUFFIXES) or "/__tests__/" in name:
+            dropped.append(name)
             continue
         (refreshed if os.path.exists(name) else dropped).append(name)
     return refreshed, dropped
@@ -66,17 +80,41 @@ def verify(entries):
         return payload
 
 
+def pkg_name():
+    return json.load(open("package.json"))["name"]
+
+
+def bump_patch(version):
+    parts = version.split(".")
+    if len(parts) != 3 or not all(part.isdigit() for part in parts):
+        return None
+    return "%s.%s.%d" % (parts[0], parts[1], int(parts[2]) + 1)
+
+
 def main():
     if not os.path.exists(BUNDLE):
         sys.exit("no bundle to refresh: " + BUNDLE)
     slim = "--slim" in sys.argv
     manifest = json.load(open("manifest.json"))
-    version = json.load(open("package.json"))["version"]
-    if manifest["version"] != version:
-        sys.exit("manifest version %s does not match package.json %s" % (manifest["version"], version))
+    package_version = json.load(open("package.json"))["version"]
+    version = manifest["version"]
+    if version != package_version:
+        # A changesets release bumps package.json only when CI runs `changeset version`; the
+        # bundle manifest is bumped by hand beforehand. Accept exactly the pending-release state
+        # (manifest is the next patch of package.json and a changeset for this package exists).
+        expected_next = bump_patch(package_version)
+        pending = [
+            name for name in os.listdir(".changeset")
+            if name.endswith(".md") and pkg_name() in open(os.path.join(".changeset", name)).read()
+        ]
+        if version != expected_next or not pending:
+            sys.exit("manifest version %s does not match package.json %s" % (version, package_version))
+        print("  pending release: manifest %s, package.json %s (%s)" % (version, package_version, ", ".join(sorted(pending))))
     source = zipfile.ZipFile(BUNDLE)
     names = source.namelist()
     infos = {name: source.getinfo(name) for name in names}
+    added = [name for name in ADDITIONS if name not in names and os.path.exists(name)]
+    names = names + added
     refreshed, dropped = entries_to_refresh(names)
     candidate = {}
     for name in names:
@@ -99,8 +137,9 @@ def main():
     shutil.move(tmp, BUNDLE)
     size = os.path.getsize(BUNDLE)
     print("bundle refreshed: %s (%.1f MB%s)" % (BUNDLE, size / 1e6, ", slim" if slim else ""))
-    print("  version        : %s (manifest + package.json agree)" % version)
+    print("  version        : %s (manifest%s)" % (version, ", package.json agrees" if version == package_version else ", package.json %s pending changeset" % package_version))
     print("  refreshed      : %d entries from the repo" % len(refreshed))
+    print("  added          : %s" % (", ".join(added) if added else "none"))
     print("  dropped        : %s" % (", ".join(dropped) if dropped else "none"))
     print("  dependency tree: %s" % ("pruned" if slim else "kept as packaged"))
 

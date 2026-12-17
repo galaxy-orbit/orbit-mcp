@@ -30,6 +30,10 @@ jobs:
           node -p "'version after changeset version: ' + require('./package.json').version"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The Smithery listing serves this bundle rather than npm, so rebuild it from the
+      # versioned tree before committing: manifest, package.json and dist stay in lockstep.
+      - name: Refresh the MCPB bundle for the release
+        run: python3 scripts/refresh-bundle.py --slim
       # The version bump and the consumed changesets used to stay in the runner, so the repo kept
       # the previous version and the changeset it had just spent: the next push bumped the same
       # number again (0.2.0 -> 0.3.0 -> 0.4.0 in a single day) and a publish could collide with a

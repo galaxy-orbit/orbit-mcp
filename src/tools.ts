@@ -45,12 +45,12 @@ export const TOOLS: McpTool[] = [
     name: 'orbit_scaffold_module',
     annotations: { title: 'orbit scaffold module', readOnlyHint: true },
     description:
-      'Generate an in-memory Orbit feature module (module, controller with Zod validation, service, optional test) as copy-paste-ready code. This is a starting shape only — it wires NO database. For a real database follow the api-surface topic section "installing-and-wiring-the-database-layer" (DatabaseModule + DrizzleRepository) instead of adapting this output.',
+      'Generate an in-memory Orbit feature module (module, controller with Zod validation, service, optional test) as copy-paste-ready code. This is a starting shape only — it wires NO database. For a real database call orbit_recipe({ task: "database-wiring" }) (DatabaseModule + DATA_SOURCE provider + DrizzleRepository) instead of adapting this output.',
     inputSchema: {
       type: 'object',
       properties: {
         name: { type: 'string', description: 'Feature name in kebab-case, e.g. "user"' },
-        withTests: { type: 'boolean', description: 'Include a bun:test unit test file' },
+        withTests: { type: 'boolean', description: 'Include bun:test service and controller test files' },
       },
       required: ['name'],
     },
@@ -108,8 +108,22 @@ export const TOOLS: McpTool[] = [
   },
 ];
 
+function kebab(name: string): string {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/[_\s]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase();
+}
+
 function pascal(name: string): string {
-  return name.split(/[-_]/).map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .split(/[-_\s]+/)
+    .filter(part => part.length > 0)
+    .map(s => s.charAt(0).toUpperCase() + s.slice(1))
+    .join('');
 }
 
 const DOCS_STAMP = `> orbit-mcp docs - the generated **api-surface** topic carries every export of the \`@galaxy-stack/orbit-*\` packages (signatures, interface members, class methods).\nRead one package section, or one symbol with \`{ symbol: "ThrottlerGuard" }\`, instead of opening \`node_modules/**/*.d.ts\`.\n\`orbit_environment\` reports the versions your project installs next to the ones this knowledge was generated from; \`orbit_recipe\` returns one verified wiring recipe.\nTopics \`pitfalls\` and \`absent\` hold the measured runtime traps, and the names that do NOT exist.\nIf a signature you need is genuinely missing, report it as a knowledge gap instead of silently re-deriving it.\nVersion-specific behaviour depends on the project install, so nothing here hard-codes one.`;
@@ -230,6 +244,7 @@ export function executeTool(name: string, args: Record<string, any>): { content:
       }
       const installed: Array<{ name: string; version: string }> = [];
       for (const name of names.sort()) {
+        // readFileSync follows symlinks, so pnpm / bun workspace links resolve to the real manifest.
         try {
           const manifest = JSON.parse(readFileSync(join(scope, name, 'package.json'), 'utf8')) as { version?: unknown };
           installed.push({ name, version: typeof manifest.version === 'string' ? manifest.version : 'unknown' });
@@ -246,6 +261,13 @@ export function executeTool(name: string, args: Record<string, any>): { content:
         return `- ${entry.name}${entry.version ? '@' + entry.version : ''} — ${state}`;
       });
       const absent = API_SURFACE_PACKAGES.filter(entry => !installed.some(item => item.name === entry.name)).map(entry => entry.name);
+      const compared = installed.filter(entry => generated.has(entry.name));
+      const mismatched = compared.filter(entry => generated.get(entry.name) !== entry.version).map(entry => entry.name);
+      const deltaLine = compared.length === 0
+        ? 'No installed @galaxy-stack package is part of the generated surface — the delta is total: read the installed declarations.'
+        : mismatched.length === 0
+          ? `All ${compared.length} compared packages match the generated surface.`
+          : `Version delta (${mismatched.length}/${compared.length}): ${mismatched.map(name => `${name}@${installed.find(item => item.name === name)!.version} (surface: ${generated.get(name)})`).join(', ')}. The declarations of THAT install win for these packages.`;
       return text([
         `# Orbit environment (${root})`,
         '',
@@ -254,20 +276,21 @@ export function executeTool(name: string, args: Record<string, any>): { content:
         ...(rows.length === 0 ? ['- no @galaxy-stack packages found'] : rows),
         ...(absent.length === 0 ? [] : ['', `Not installed here: ${absent.join(', ')}.`]),
         '',
+        deltaLine,
         `Generated surface: ${API_SURFACE_PACKAGES.map(entry => entry.name + '@' + entry.version).join(', ')}.`,
         'A different version means the declarations of THAT install win for the delta: read the package section with orbit_knowledge_read({ id: "api-surface", section: "<package>" }) and report a genuinely missing symbol as a knowledge gap.',
       ].join('\n'));
     }
     case 'orbit_scaffold_module': {
       const name = String(args.name || 'feature');
-      const kebab = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-      const cls = pascal(name);
+      const kebabName = kebab(name) || 'feature';
+      const cls = pascal(name) || 'Feature';
       const files: string[] = [];
 
-      files.push(`// src/${kebab}/${kebab}.module.ts
+      files.push(`// src/${kebabName}/${kebabName}.module.ts
 import { Module } from '@galaxy-stack/orbit-core';
-import { ${cls}Controller } from './${kebab}.controller';
-import { ${cls}Service } from './${kebab}.service';
+import { ${cls}Controller } from './${kebabName}.controller';
+import { ${cls}Service } from './${kebabName}.service';
 
 @Module({
   controllers: [${cls}Controller],
@@ -276,7 +299,7 @@ import { ${cls}Service } from './${kebab}.service';
 })
 export class ${cls}Module {}`);
 
-      files.push(`// src/${kebab}/${kebab}.service.ts
+      files.push(`// src/${kebabName}/${kebabName}.service.ts
 import { Injectable } from '@galaxy-stack/orbit-core';
 
 export interface Create${cls}Input {
@@ -299,19 +322,21 @@ export class ${cls}Service {
 }`);
 
       // Import sources matter: route decorators and the pipe come from orbit-core, parameter and
-      // method decorators come from orbit-common. Importing Body/Param/HttpCode from orbit-core
-      // throws "Export named 'Body' not found", and the exception class is NotFoundException —
-      // there is no NotFoundError in either package.
-      files.push(`// src/${kebab}/${kebab}.controller.ts
+      // method decorators come from orbit-common. On orbit-core 0.3.0 those decorators are also
+      // re-exported from core, but 0.2.4 and earlier throw "Export named 'Body' not found" — so
+      // importing from orbit-common is the portable choice. The exception class is
+      // NotFoundException; there is no NotFoundError in either package.
+      files.push(`// src/${kebabName}/${kebabName}.controller.ts
 import { Controller, Get, Post, ZodValidationPipe } from '@galaxy-stack/orbit-core';
 import { Body, HttpCode, NotFoundException, Param, UsePipes } from '@galaxy-stack/orbit-common';
 import { z } from 'zod';
-import { ${cls}Service } from './${kebab}.service';
+import { ${cls}Service } from './${kebabName}.service';
 
-/** @Body accepts only a field name, so the schema is bound with @UsePipes at method level. */
+/** @Body takes only a field name, so the schema is bound with @UsePipes at method level
+ *  (on orbit-core 0.3.0+ @Body(undefined, new ZodValidationPipe(schema)) also works inline). */
 export const Create${cls}Schema = z.object({ name: z.string().min(1) });
 
-@Controller('${kebab}')
+@Controller('${kebabName}')
 export class ${cls}Controller {
   constructor(private readonly service: ${cls}Service) {}
 
@@ -332,9 +357,9 @@ export class ${cls}Controller {
 }`);
 
       if (args.withTests) {
-        files.push(`// src/${kebab}/${kebab}.service.test.ts
+        files.push(`// src/${kebabName}/${kebabName}.service.test.ts
 import { describe, test, expect } from 'bun:test';
-import { ${cls}Service } from './${kebab}.service';
+import { ${cls}Service } from './${kebabName}.service';
 
 describe('${cls}Service', () => {
   test('creates and finds items', () => {
@@ -343,41 +368,107 @@ describe('${cls}Service', () => {
     expect(service.find(created.id)?.name).toBe('demo');
   });
 });`);
+        files.push(`// src/${kebabName}/${kebabName}.controller.test.ts
+import { describe, test, expect } from 'bun:test';
+import { ${cls}Controller, Create${cls}Schema } from './${kebabName}.controller';
+import { ${cls}Service } from './${kebabName}.service';
+
+describe('${cls}Controller', () => {
+  test('rejects an empty name with the Zod schema', () => {
+    expect(Create${cls}Schema.safeParse({ name: '' }).success).toBe(false);
+    expect(Create${cls}Schema.safeParse({ name: 'demo' }).success).toBe(true);
+  });
+
+  test('creates through the service', () => {
+    const controller = new ${cls}Controller(new ${cls}Service());
+    expect(controller.create({ name: 'demo' }).name).toBe('demo');
+  });
+});`);
       }
 
       return text(files.join(`\n\n`));
     }
     case 'orbit_scaffold_graphql': {
       const name = String(args.name || 'feature');
-      const kebab = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-      const cls = pascal(name);
-      const loader = args.withLoaders ? `
-  @ResolveField(() => Author)
-  author(@Parent() parent: ${cls}, @Loader('authorLoader') loader: DataLoader) {
-    return loader.load(parent.authorId);
+      const kebabName = kebab(name);
+      const cls = pascal(name) || 'Feature';
+      const camel = kebabName.replace(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase()) || 'feature';
+      const imports = [
+        'Resolver', 'Query', 'Mutation', 'Args', 'ObjectType', 'Field', 'InputType', 'ID',
+        ...(args.withLoaders ? ['ResolveField', 'Parent', 'Loader', 'createDataLoader', 'type DataLoader'] : []),
+      ];
+      const loaderMethod = args.withLoaders ? `
+  // Working loader usage: the loader factory runs per request and receives keys.
+  @Query(() => String)
+  async ${camel}Label(@Args('id') id: string, @Loader('labelLoader') loader: DataLoader<string, string>) {
+    return loader.load(id);
+  }
+
+  // orbit-graphql 0.1.16 wires @ResolveField only for fields DECLARED with @Field() on the
+  // @ObjectType (\`@Field({ nullable: true }) label?: string\`); an undeclared field is ignored.
+  // Resolver arguments are NOT added to the schema, so @Parent() and @Loader() are the usable
+  // parameters. On 0.1.15 and earlier @ResolveField was not wired at all.
+  @ResolveField(() => String)
+  label(@Parent() parent: ${cls}, @Loader('labelLoader') loader: DataLoader<string, string>) {
+    return loader.load(parent.id);
   }` : '';
-      return text(`// src/${kebab}/${kebab}.resolver.ts
-import { Resolver, Query, Mutation, Args${args.withLoaders ? ', ResolveField, Parent, Loader' : ''} } from '@galaxy-stack/orbit-graphql';
-${args.withLoaders ? `import { DataLoader } from '@galaxy-stack/orbit-graphql';\n` : ''}
+      const loaderConfig = args.withLoaders ? `
+//   loaders: {
+//     labelLoader: () => createDataLoader(async (ids: readonly string[]) => ids.map((id) => 'label:' + id)),
+//   },` : '';
+      return text(`// src/${kebabName}/${kebabName}.resolver.ts
+import { ${imports.join(', ')} } from '@galaxy-stack/orbit-graphql';
+import { ${cls}Service } from './${kebabName}.service';
+
+// GraphQL type names on orbit-graphql 0.1.16: bare @InputType() keeps the class name
+// (Create${cls}Input stays Create${cls}Input) and the exported ID/Int/Float symbols work in
+// type functions. On 0.1.15 and earlier @InputType() appended Input (Create${cls}InputInput)
+// and the ID/Int/Float symbols crashed the builder — use 'ID' / 'Int' / 'Float' literals there.
+@ObjectType()
+export class ${cls} {
+  @Field(() => ID)
+  id!: string;
+
+  @Field()
+  name!: string;
+}
+
+@InputType()
+export class Create${cls}Input {
+  @Field()
+  name!: string;
+}
 
 @Resolver(() => ${cls})
 export class ${cls}Resolver {
-  constructor(private readonly service: ${cls}Service) {}
+  // GraphQLModule.forRoot({ resolvers: [${cls}Resolver] }) registers resolvers as DI providers
+  // on orbit-graphql 0.1.16+, so constructor injection resolves ${cls}Service from the module
+  // graph. The = new ${cls}Service() default keeps direct construction working too.
+  constructor(private readonly service: ${cls}Service = new ${cls}Service()) {}
 
+  // Do not name a resolver property like the query method: the builder dispatches
+  // resolver[methodName]. Query names are camelCase (a kebab-case name is not a valid method).
   @Query(() => [${cls}])
-  ${kebab}() { return this.service.list(); }
+  list${cls}() { return this.service.list(); }
 
   @Mutation(() => ${cls})
-  create${cls}(@Args('input') input: Create${cls}Input) {
+  create${cls}(@Args('input', { type: () => Create${cls}Input }) input: Create${cls}Input) {
     return this.service.create(input);
-  }${loader}
+  }${loaderMethod}
 }
 
+// GraphQLModule builds the schema and registers GraphQLHandler but does NOT mount HTTP routes.
+// Resolve it in main.ts and forward /graphql:
+//   const handler = await app.getContainer().resolve<GraphQLHandler>('GraphQLHandler');
+//   app.use(async (req, next) => new URL(req.url).pathname !== '/graphql' ? next() : handler.handle(req));
+//
 // Module wiring with production security limits:
 // GraphQLModule.forRoot({
+//   path: '/graphql',
+//   playground: process.env.NODE_ENV !== 'production',
 //   introspection: process.env.NODE_ENV !== 'production',
 //   security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 },
-//   resolvers: [${cls}Resolver],
+//   resolvers: [${cls}Resolver],${loaderConfig}
 // })`);
     }
 
@@ -392,12 +483,14 @@ export class ${cls}Resolver {
         if (!has(/ValidationPipe|ZodValidationPipe|ZodArgumentPipe|schema\.parse/))
           findings.push('[HIGH] Mutation endpoints lack input validation. Bind a Zod schema with @UsePipes(new ZodValidationPipe(schema)) — @Body(new ValidationPipe(...)) is not supported because @Body only accepts a field name.');
         if (!has(/UseGuards|AuthGuard|jwt|session/i))
-          findings.push('[HIGH] State-changing endpoint without an auth guard. Add @UseGuards(JwtAuthGuard) or equivalent.');
+          findings.push('[HIGH] State-changing endpoint without an auth guard. Add @UseGuards(AuthGuard) (or the DI-provided JwtAuthGuard — both exported by orbit-auth 0.1.11) and AuthModule.forRoot({ jwt: { secret } }). On 0.1.11 the default extractToken reads the Web Authorization: Bearer header and UnauthorizedException/ForbiddenException extend HttpException, so 401/403 need no filter. On orbit-auth 0.1.10 pass guard.extractToken and add a filter (it only exported AuthGuard and its exceptions extended Error).');
         if (!has(/Throttle|RateLimit|throttler/i))
-          findings.push('[MEDIUM] No rate limiting on writes. Import ThrottlerModule.forRoot({ ttl, limit }) — it is global and already provides ThrottlerGuard — then extend a shared @UseGuards(ThrottlerGuard) base controller and tighten write handlers with @Throttle(limit, ttl).');
+          findings.push('[MEDIUM] No rate limiting on writes. Import ThrottlerModule.forRoot({ ttl, limit }) — it is global and already provides ThrottlerGuard — then extend a shared @UseGuards(ThrottlerGuard) base controller and tighten write handlers with @Throttle(limit, ttl). On orbit-throttler 0.1.11 ThrottlerException extends HttpException, so a throttled request answers 429 with no filter and the default tracker gives per-IP buckets; a filter is optional (keep @Catch() + instanceof ThrottlerException + return undefined, which works on orbit-core 0.3.0 where @Catch(T) matches via instanceof and on 0.2.4 and earlier where every attached filter ran). On 0.1.10 the exception extended Error and a filter plus getTracker were mandatory. For an app-wide limiter use rateLimit({ windowMs, maxRequests }).createMiddleware() via app.use(...).');
       }
 
       if (surface !== 'rest' && has(/GraphQLModule|@Resolver\(/)) {
+        if (has(/@(Mutation|Subscription)\(/) && !has(/UseGuards|AuthGuard|jwt|session/i))
+          findings.push('[HIGH] GraphQL mutation/subscription without an auth guard. Add @UseGuards(AuthGuard) or @UseGuards(JwtAuthGuard) from @galaxy-stack/orbit-auth (or mark public resolvers with @Public()) and configure AuthModule.forRoot({ jwt: { secret } }); on 0.1.10 also pass guard.extractToken.');
         if (has(/introspection:\s*true/))
           findings.push('[HIGH] introspection: true hardcoded — expose it only outside production.');
         if (!has(/security:\s*{|maxDepth|maxComplexity/))
@@ -413,13 +506,11 @@ export class ${cls}Resolver {
           findings.push('[CRITICAL] Hardcoded secret detected. Move to environment variables via ConfigModule.');
       }
 
-      if (has(/innerHTML\s*=|dangerouslySetInnerHTML/) && !has(/sanitize|Sanitizer|DOMPurify/))
-        findings.push('[HIGH] Unsanitized HTML sink. Sanitize with orbit-security Sanitizer before rendering.');
+      if (has(/innerHTML\s*=|dangerouslySetInnerHTML/) && !has(/sanitize|sanitizeHtml|stripHtml|escapeHtml|SanitizationPipe|XssPipe|DOMPurify/))
+        findings.push('[HIGH] Unsanitized HTML sink. Sanitize with orbit-security sanitizeHtml() or stripHtml() (or SanitizationPipe / XssPipe) before rendering; there is no Sanitizer export.');
 
-      if (has(/SecurityModule|helmet/i)) {
-        // fine
-      } else if (surface !== 'graphql') {
-        findings.push('[MEDIUM] No SecurityModule/helmet usage detected. Enable SecurityModule.forRoot({ helmet: {} }) — helmet takes an options object or false, never true.');
+      if (!has(/SecurityModule|helmet|security:/i) && surface !== 'graphql') {
+        findings.push('[MEDIUM] No header security configuration detected. OrbitFactory.create(AppModule, { security: { frameguard: \'DENY\', hsts: true } }) applies the built-in secure headers (on by default; pass security: false to disable). SecurityModule.forRoot({ helmet: {}, csrf: {} }) only registers providers — it does not mount Helmet/Csrf middleware, and in orbit-security 0.1.11 HelmetMiddleware/CsrfMiddleware are still 3-arg and answer 500 when mounted through the 2-arg core pipeline.');
       }
 
       if (findings.length === 0) return text('No security findings detected by the checklist. This is not a substitute for penetration testing.');
