@@ -7,27 +7,40 @@ import { join } from "path";
 
 // src/generated/api-surface.ts
 var API_SURFACE_PACKAGES = Object.freeze([
-  Object.freeze({ name: "orbit-core", version: "0.2.3" }),
-  Object.freeze({ name: "orbit-common", version: "0.1.15" }),
-  Object.freeze({ name: "orbit-database", version: "0.1.10" }),
-  Object.freeze({ name: "orbit-security", version: "0.1.10" }),
-  Object.freeze({ name: "orbit-throttler", version: "0.1.10" }),
-  Object.freeze({ name: "orbit-graphql", version: "0.1.15" }),
-  Object.freeze({ name: "orbit-validation", version: "0.1.11" }),
-  Object.freeze({ name: "orbit-microservices", version: "0.1.10" }),
-  Object.freeze({ name: "orbit-swagger", version: "0.1.11" })
+  Object.freeze({ name: "orbit-core", version: "0.3.0" }),
+  Object.freeze({ name: "orbit-common", version: "0.2.0" }),
+  Object.freeze({ name: "orbit-database", version: "0.1.11" }),
+  Object.freeze({ name: "orbit-security", version: "0.1.11" }),
+  Object.freeze({ name: "orbit-throttler", version: "0.1.11" }),
+  Object.freeze({ name: "orbit-graphql", version: "0.1.16" }),
+  Object.freeze({ name: "orbit-validation", version: "0.1.12" }),
+  Object.freeze({ name: "orbit-microservices", version: "0.1.11" }),
+  Object.freeze({ name: "orbit-swagger", version: "0.1.12" })
 ]);
 var API_SURFACE_SYMBOLS = Object.freeze({
   Abstract: "orbit-core",
   ActiveRequest: "orbit-core",
   All: "orbit-core",
+  APP_ENHANCER_TOKENS: "orbit-core",
+  APP_FILTER: "orbit-core",
+  APP_GUARD: "orbit-core",
+  APP_INTERCEPTOR: "orbit-core",
+  APP_PIPE: "orbit-core",
+  AppEnhancerProviders: "orbit-core",
+  AppEnhancerToken: "orbit-core",
+  AppEnhancerTokens: "orbit-core",
+  applyTransforms: "orbit-core",
   ArgumentMetadata: "orbit-core",
+  ArgumentsHost: "orbit-core",
   BadGatewayException: "orbit-core",
   BadRequestException: "orbit-core",
   BeforeApplicationShutdown: "orbit-core",
+  Body: "orbit-core",
   BunFactory: "orbit-core",
+  CACHE_MANAGER: "orbit-core",
   CallHandler: "orbit-core",
   CanActivate: "orbit-core",
+  Catch: "orbit-core",
   circuitBreaker: "orbit-core",
   CircuitBreaker: "orbit-core",
   CircuitBreakerOptions: "orbit-core",
@@ -41,6 +54,8 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   ClusterManager: "orbit-core",
   ClusterMessage: "orbit-core",
   ClusterOptions: "orbit-core",
+  CommonInjectable: "orbit-core",
+  CommonNestModule: "orbit-core",
   CompiledModule: "orbit-core",
   CONFIG_OPTIONS: "orbit-core",
   ConfigFactory: "orbit-core",
@@ -53,20 +68,26 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   ConflictException: "orbit-core",
   Container: "orbit-core",
   Controller: "orbit-core",
+  ControllerOptions: "orbit-core",
   cors: "orbit-core",
   CorsMiddleware: "orbit-core",
   CorsOptions: "orbit-core",
+  createGlobalEnhancerRegistry: "orbit-core",
+  createParamDecorator: "orbit-core",
   createTimeoutHandler: "orbit-core",
   createZodDto: "orbit-core",
+  DefaultValue: "orbit-core",
   DefaultValuePipe: "orbit-core",
   Delete: "orbit-core",
   DynamicModule: "orbit-core",
   emitRequestTelemetry: "orbit-core",
   ExceptionFilter: "orbit-core",
   ExecutionContext: "orbit-core",
+  ExecutionContextImpl: "orbit-core",
   ExecutionPipeline: "orbit-core",
   ExistingProvider: "orbit-core",
   FactoryProvider: "orbit-core",
+  FileInterceptor: "orbit-core",
   ForbiddenException: "orbit-core",
   forwardRef: "orbit-core",
   ForwardReference: "orbit-core",
@@ -76,12 +97,28 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   GalaxyMiddleware: "orbit-core",
   GatewayTimeoutException: "orbit-core",
   Get: "orbit-core",
+  getCatchExceptions: "orbit-core",
+  getFilters: "orbit-core",
   getGracefulShutdownManager: "orbit-core",
+  getGuards: "orbit-core",
+  getHeaders: "orbit-core",
+  getHttpCode: "orbit-core",
+  getInterceptors: "orbit-core",
+  getMetadata: "orbit-core",
+  getParamMetadata: "orbit-core",
+  getPipes: "orbit-core",
   getProviderToken: "orbit-core",
+  getRedirect: "orbit-core",
+  getRender: "orbit-core",
+  Global: "orbit-core",
+  GlobalEnhancerInstances: "orbit-core",
+  GlobalEnhancerRegistry: "orbit-core",
+  GlobalEnhancerTokens: "orbit-core",
   GoneException: "orbit-core",
   gracefulShutdown: "orbit-core",
   GracefulShutdownManager: "orbit-core",
   GracefulShutdownOptions: "orbit-core",
+  GUARDS_METADATA: "orbit-core",
   hasBeforeApplicationShutdown: "orbit-core",
   hasConfigureMethod: "orbit-core",
   hasOnApplicationBootstrap: "orbit-core",
@@ -89,7 +126,11 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   hasOnModuleDestroy: "orbit-core",
   hasOnModuleInit: "orbit-core",
   Head: "orbit-core",
+  Header: "orbit-core",
+  Headers: "orbit-core",
+  HostParam: "orbit-core",
   HttpArgumentsHost: "orbit-core",
+  HttpCode: "orbit-core",
   HttpException: "orbit-core",
   HttpMethod: "orbit-core",
   Inject: "orbit-core",
@@ -97,6 +138,8 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   InjectableOptions: "orbit-core",
   InjectionToken: "orbit-core",
   InternalServerErrorException: "orbit-core",
+  Ip: "orbit-core",
+  isAppEnhancerToken: "orbit-core",
   isClassProvider: "orbit-core",
   isExistingProvider: "orbit-core",
   isFactoryProvider: "orbit-core",
@@ -122,6 +165,7 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   ModuleMetadata: "orbit-core",
   ModuleScanner: "orbit-core",
   NestInterceptor: "orbit-core",
+  NestMiddleware: "orbit-core",
   NestModule: "orbit-core",
   NotAcceptableException: "orbit-core",
   NotFoundException: "orbit-core",
@@ -138,8 +182,14 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   OrbitApplication: "orbit-core",
   OrbitApplicationOptions: "orbit-core",
   OrbitFactory: "orbit-core",
+  OrbitInterceptor: "orbit-core",
   OrbitMiddleware: "orbit-core",
+  OrbitResponse: "orbit-core",
+  Param: "orbit-core",
+  ParamDecoratorFactory: "orbit-core",
   ParamMetadata: "orbit-core",
+  ParamPipe: "orbit-core",
+  ParamType: "orbit-core",
   ParseArrayPipe: "orbit-core",
   ParseBoolPipe: "orbit-core",
   ParseEnumPipe: "orbit-core",
@@ -152,31 +202,63 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   Post: "orbit-core",
   Provider: "orbit-core",
   Put: "orbit-core",
+  Query: "orbit-core",
+  Redirect: "orbit-core",
   Reflector: "orbit-core",
   registerAs: "orbit-core",
+  Render: "orbit-core",
+  RenderHook: "orbit-core",
+  Req: "orbit-core",
+  Request: "orbit-core",
+  REQUEST: "orbit-core",
   RequestHandler: "orbit-core",
+  RequestHandlerOptions: "orbit-core",
+  RequestMethod: "orbit-core",
   RequestTelemetry: "orbit-core",
   RequestTimeoutError: "orbit-core",
+  Res: "orbit-core",
   ResolvedMiddleware: "orbit-core",
+  Response: "orbit-core",
   RouteDefinition: "orbit-core",
   RouteExplorer: "orbit-core",
   RouteInfo: "orbit-core",
   RouteInfoOrController: "orbit-core",
+  RouteParamMetadata: "orbit-core",
+  RpcArgumentsHost: "orbit-core",
   Scope: "orbit-core",
   serveStatic: "orbit-core",
   ServiceUnavailableException: "orbit-core",
+  Session: "orbit-core",
+  SetMetadata: "orbit-core",
   StaticMiddleware: "orbit-core",
   StaticServeOptions: "orbit-core",
   timeout: "orbit-core",
   TimeoutMiddleware: "orbit-core",
   TimeoutOptions: "orbit-core",
+  ToArray: "orbit-core",
+  ToBoolean: "orbit-core",
+  ToDate: "orbit-core",
+  ToFloat: "orbit-core",
+  ToInt: "orbit-core",
+  ToLowerCase: "orbit-core",
+  ToNumber: "orbit-core",
+  ToUpperCase: "orbit-core",
+  Transform: "orbit-core",
+  Trim: "orbit-core",
   TrimPipe: "orbit-core",
   Type: "orbit-core",
   UnauthorizedException: "orbit-core",
   UnprocessableEntityException: "orbit-core",
   UnsupportedMediaTypeException: "orbit-core",
+  UploadedFile: "orbit-core",
+  UploadedFiles: "orbit-core",
+  UseFilters: "orbit-core",
+  UseGuards: "orbit-core",
+  UseInterceptors: "orbit-core",
+  UsePipes: "orbit-core",
   ValidationPipe: "orbit-core",
   ValidationPipeOptions: "orbit-core",
+  ValidationScope: "orbit-core",
   ValueProvider: "orbit-core",
   Version: "orbit-core",
   VERSION_METADATA: "orbit-core",
@@ -185,62 +267,25 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   VersioningManager: "orbit-core",
   VersioningOptions: "orbit-core",
   VersioningType: "orbit-core",
+  VersionValue: "orbit-core",
   withCircuitBreaker: "orbit-core",
   WorkerInfo: "orbit-core",
+  WsArgumentsHost: "orbit-core",
   ZodSchema: "orbit-core",
   ZodValidationPipe: "orbit-core",
   applySecureHeaderRecord: "orbit-common",
-  applyTransforms: "orbit-common",
-  ArgumentsHost: "orbit-common",
-  Body: "orbit-common",
   buildSecureHeaders: "orbit-common",
-  Catch: "orbit-common",
-  DefaultValue: "orbit-common",
-  getCatchExceptions: "orbit-common",
-  getFilters: "orbit-common",
-  getGuards: "orbit-common",
-  getHeaders: "orbit-common",
-  getHttpCode: "orbit-common",
-  getInterceptors: "orbit-common",
-  getParamMetadata: "orbit-common",
-  getPipes: "orbit-common",
-  getRedirect: "orbit-common",
+  COMMON_METADATA_KEYS: "orbit-common",
+  getRouteParamMetadata: "orbit-common",
   GuardClass: "orbit-common",
-  GUARDS_METADATA: "orbit-common",
-  Header: "orbit-common",
-  Headers: "orbit-common",
-  HttpCode: "orbit-common",
-  Ip: "orbit-common",
-  OrbitInterceptor: "orbit-common",
-  Param: "orbit-common",
-  ParamType: "orbit-common",
-  Query: "orbit-common",
-  Redirect: "orbit-common",
-  Render: "orbit-common",
-  Req: "orbit-common",
-  Request: "orbit-common",
-  Res: "orbit-common",
-  Response: "orbit-common",
+  HEADER_KEY: "orbit-common",
+  HTTP_CODE_KEY: "orbit-common",
+  REDIRECT_KEY: "orbit-common",
+  RENDER_KEY: "orbit-common",
   SecureHeaderOptions: "orbit-common",
-  Session: "orbit-common",
-  ToArray: "orbit-common",
-  ToBoolean: "orbit-common",
-  ToDate: "orbit-common",
-  ToFloat: "orbit-common",
-  ToInt: "orbit-common",
-  ToLowerCase: "orbit-common",
-  ToUpperCase: "orbit-common",
-  Transform: "orbit-common",
   TRANSFORM_METADATA: "orbit-common",
   TransformFn: "orbit-common",
   TransformOptions: "orbit-common",
-  Trim: "orbit-common",
-  UploadedFile: "orbit-common",
-  UploadedFiles: "orbit-common",
-  UseFilters: "orbit-common",
-  UseGuards: "orbit-common",
-  UseInterceptors: "orbit-common",
-  UsePipes: "orbit-common",
   withSecureHeaders: "orbit-common",
   BaseRepository: "orbit-database",
   BunDataSource: "orbit-database",
@@ -312,6 +357,11 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   TokenBucketRateLimiter: "orbit-security",
   unescapeHtml: "orbit-security",
   XssPipe: "orbit-security",
+  encodeRespCommand: "orbit-throttler",
+  ParsedRedisUrl: "orbit-throttler",
+  parseRedisUrl: "orbit-throttler",
+  RespParser: "orbit-throttler",
+  RespValue: "orbit-throttler",
   SkipThrottle: "orbit-throttler",
   Throttle: "orbit-throttler",
   THROTTLE_METADATA: "orbit-throttler",
@@ -362,7 +412,9 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   FieldOptions: "orbit-graphql",
   Float: "orbit-graphql",
   getParamsMetadata: "orbit-graphql",
+  GRAPHQL_OPTIONS: "orbit-graphql",
   GRAPHQL_SCHEMA: "orbit-graphql",
+  GraphQLDateTime: "orbit-graphql",
   GraphQLHandler: "orbit-graphql",
   GraphQLModule: "orbit-graphql",
   GraphQLModuleAsyncOptions: "orbit-graphql",
@@ -506,14 +558,14 @@ var API_SURFACE_SYMBOLS = Object.freeze({
   SwaggerModule: "orbit-swagger",
   SwaggerModuleOptions: "orbit-swagger"
 });
-var API_SURFACE_CONTENT = "### Export surface\nThe complete public surface of every `@galaxy-stack/orbit-*` package, **generated from the declarations of the installed packages** by `scripts/generate-api-surface.mjs`, so it cannot drift from the versions listed at the end. Read the section for the package you need \u2014 or pass `symbol` to jump straight to one symbol \u2014 instead of opening `node_modules/**/*.d.ts`.\n\nEach line is a real declaration: signatures for functions and classes, member names for interfaces (a trailing `?` marks an optional member) and methods for classes. It is an inventory, not a tutorial: wiring recipes, runtime behaviour that differs from these declarations, and the symbols that do **not** exist live in the other topics (`pitfalls`, `absent`, `recipes`).\n\nThe versions *your* project installs \u2014 and whether they differ from the ones below \u2014 come from the `orbit_environment` tool in one call.\n\n### orbit-core\n_@galaxy-stack/orbit-core@0.2.3 \u2014 171 exported symbols, copied from its dist/*.d.ts._\n\n- interface Abstract<T = any> extends Function { prototype }\n- interface ActiveRequest { id, startedAt, path?, method? }\n- const All: (path?: string) => MethodDecorator;\n- interface ArgumentMetadata { type, metatype?, data? }\n- BadGatewayException (re-exported)\n- BadRequestException (re-exported)\n- interface BeforeApplicationShutdown { beforeApplicationShutdown() }\n- const BunFactory: typeof OrbitFactory;\n- interface CallHandler<T = any> { handle() }\n- interface CanActivate { canActivate() }\n- function circuitBreaker<T>(action: () => Promise<T>, options?: CircuitBreakerOptions): Promise<T>;\n- class CircuitBreaker<T> { execute(), reset(), forceOpen(), forceClosed() }\n- interface CircuitBreakerOptions { failureThreshold?, successThreshold?, timeout?, resetTimeout?, volumeThreshold?, onStateChange?, onSuccess?, onFailure?, is...\n- const circuitBreakerRegistry: CircuitBreakerRegistry;\n- class CircuitBreakerRegistry { register(), get(), getOrCreate(), remove(), clear(), getAllStats(), resetAll() }\n- interface CircuitBreakerStats { state, failures, successes, totalCalls, lastFailureTime, lastSuccessTime, consecutiveSuccesses, consecutiveFailures }\n- class CircuitOpenError extends Error\n- type CircuitState\n- class CircuitTimeoutError extends Error\n- interface ClassProvider<T = any> { provide, useClass, scope? }\n- class ClusterManager { start(), broadcast(), sendToWorker(), shutdown(), getStats(), totalWorkers, activeWorkers, crashedWorkers, totalRespawns }\n- interface ClusterMessage { type, workerId?, payload? }\n- interface ClusterOptions { workers?, workerScript?, respawn?, respawnDelay?, maxRespawns?, gracefulTimeout? }\n- interface CompiledModule { metatype, imports, controllers, providers, exports }\n- const CONFIG_OPTIONS: unique symbol;\n- interface ConfigFactory<T = Record<string, any>>\n- class ConfigModule { forRoot(), forFeature() }\n- interface ConfigModuleOptions { isGlobal?, envFilePath?, ignoreEnvFile?, ignoreEnvVars?, validate?, validationSchema?, validationOptions?, allowUnknown?, abo...\n- interface ConfigNamespace<T = Record<string, any>> { KEY, asProvider(), provide, useFactory }\n- class ConfigService<K = Record<string, any>> { get(), getOrThrow(), set(), setEnableCache() }\n- const CONFIGURATION_SERVICE_TOKEN: unique symbol;\n- const CONFIGURATION_TOKEN: unique symbol;\n- ConflictException (re-exported)\n- class Container { register(), registerMany(), has(), resolve(), get(), clear(), getAllInstances() }\n- function Controller(prefix?: string): ClassDecorator;\n- function cors(options?: CorsOptions): CorsMiddleware;\n- class CorsMiddleware implements OrbitMiddleware { use() }\n- interface CorsOptions { origin?, methods?, allowedHeaders?, exposedHeaders?, credentials?, maxAge?, preflightContinue?, optionsSuccessStatus? }\n- function createTimeoutHandler(timeoutMs: number, handler: (request: Request) => Promise<Response>): (request: Request) => Promise<Response>;\n- function createZodDto<T extends ZodSchema>(schema: T): { new (data?: any): any; schema: T; };\n- class DefaultValuePipe<T = any> implements PipeTransform<T | undefined, T> { transform() }\n- const Delete: (path?: string) => MethodDecorator;\n- interface DynamicModule extends ModuleMetadata { module, global? }\n- function emitRequestTelemetry(telemetry: RequestTelemetry): void;\n- interface ExceptionFilter<T = any> { catch() }\n- interface ExecutionContext { getRequest(), getResponse(), getHandler(), getClass(), switchToHttp() }\n- class ExecutionPipeline { hasPipes(), execute(), transformWithPipes() }\n- interface ExistingProvider<T = any> { provide, useExisting }\n- interface FactoryProvider<T = any> { provide, useFactory, inject?, scope? }\n- ForbiddenException (re-exported)\n- function forwardRef<T>(fn: () => T): ForwardReference<T>;\n- interface ForwardReference<T = any> { forwardRef }\n- type GalaxyApplication\n- const GalaxyFactory: typeof OrbitFactory;\n- interface GalaxyInterceptor<T = any, R = any> { intercept() }\n- interface GalaxyMiddleware { use() }\n- GatewayTimeoutException (re-exported)\n- const Get: (path?: string) => MethodDecorator;\n- function getGracefulShutdownManager(options?: GracefulShutdownOptions): GracefulShutdownManager;\n- function getProviderToken<T>(provider: Provider<T>): InjectionToken<T>;\n- GoneException (re-exported)\n- function gracefulShutdown(options?: GracefulShutdownOptions): GracefulShutdownManager;\n- class GracefulShutdownManager { registerServer(), stop, registerShutdownCallback(), trackRequest(), completeRequest(), setupSignalHandlers(), initiateShutdow...\n- interface GracefulShutdownOptions { timeout?, signals?, onShutdown?, forceExitCode? }\n- function hasBeforeApplicationShutdown(instance: any): instance is BeforeApplicationShutdown;\n- function hasConfigureMethod(module: any): module is NestModule;\n- function hasOnApplicationBootstrap(instance: any): instance is OnApplicationBootstrap;\n- function hasOnApplicationShutdown(instance: any): instance is OnApplicationShutdown;\n- function hasOnModuleDestroy(instance: any): instance is OnModuleDestroy;\n- function hasOnModuleInit(instance: any): instance is OnModuleInit;\n- const Head: (path?: string) => MethodDecorator;\n- interface HttpArgumentsHost { getRequest(), getResponse() }\n- HttpException (re-exported)\n- type HttpMethod\n- function Inject(token: InjectionToken): ParameterDecorator;\n- function Injectable(options?: InjectableOptions): ClassDecorator;\n- interface InjectableOptions { scope? }\n- type InjectionToken\n- InternalServerErrorException (re-exported)\n- function isClassProvider<T>(provider: Provider<T>): provider is ClassProvider<T>;\n- function isExistingProvider<T>(provider: Provider<T>): provider is ExistingProvider<T>;\n- function isFactoryProvider<T>(provider: Provider<T>): provider is FactoryProvider<T>;\n- function isForwardReference<T>(ref: any): ref is ForwardReference<T>;\n- function isPrimaryProcess(): boolean;\n- function isValueProvider<T>(provider: Provider<T>): provider is ValueProvider<T>;\n- function isWorkerProcess(): boolean;\n- const METADATA_KEYS: { readonly INJECTABLE: \"orbit:injectable\"; readonly CONTROLLER: \"orbit:controller\"; readonly MODULE: \"orbit:module\"; readonly ROUTE_PATH...\n- type MetadataKey\n- MethodNotAllowedException (re-exported)\n- type Middleware\n- type MiddlewareClass\n- interface MiddlewareConfigProxy { forRoutes(), exclude() }\n- class MiddlewareConfigProxyImpl implements MiddlewareConfigProxy { exclude(), forRoutes() }\n- interface MiddlewareConfiguration { middlewares, forRoutes, excludeRoutes }\n- interface MiddlewareConsumer { apply() }\n- class MiddlewareConsumerImpl implements MiddlewareConsumer { apply(), addConfiguration(), getConfigurations() }\n- type MiddlewareFunction\n- class MiddlewareRegistry { registerGlobal(), registerForModule(), getMiddlewaresForRoute() }\n- function Module(metadata: ModuleMetadata): ClassDecorator;\n- class ModuleCompiler { compile(), getMiddlewareConfigurations() }\n- type ModuleImport\n- interface ModuleMetadata { imports?, controllers?, providers?, exports? }\n- class ModuleScanner { scan(), getGlobalProviders(), getAllModules() }\n- type NestInterceptor\n- interface NestModule { configure() }\n- NotAcceptableException (re-exported)\n- NotFoundException (re-exported)\n- function notifyReady(): void;\n- NotImplementedException (re-exported)\n- interface OnApplicationBootstrap { onApplicationBootstrap() }\n- interface OnApplicationShutdown { onApplicationShutdown() }\n- interface OnModuleDestroy { onModuleDestroy() }\n- interface OnModuleInit { onModuleInit() }\n- function onRequestTelemetry(listener: RequestTelemetryListener): () => void;\n- function onShutdown(callback: () => void | Promise<void>): void;\n- function Optional(): ParameterDecorator;\n- const Options: (path?: string) => MethodDecorator;\n- class OrbitApplication { port, setRoutes(), getRoutes(), modules, setModules(), setMiddlewareConfigurations(), use(), forRoutes?, exclude?, enableCors(), use...\n- interface OrbitApplicationOptions { port?, hostname?, logger?, cors?, security? }\n- class OrbitFactory { create() }\n- type OrbitMiddleware\n- interface ParamMetadata { type, data?, index }\n- class ParseArrayPipe implements PipeTransform<string, any[]> { transform() }\n- class ParseBoolPipe implements PipeTransform<string, boolean> { transform() }\n- class ParseEnumPipe<T extends Record<string, any>> implements PipeTransform<string, string | number> { transform() }\n- class ParseFloatPipe implements PipeTransform<string, number> { transform() }\n- class ParseIntPipe implements PipeTransform<string, number> { transform() }\n- class ParseUUIDPipe implements PipeTransform<string, string> { transform() }\n- const Patch: (path?: string) => MethodDecorator;\n- PayloadTooLargeException (re-exported)\n- interface PipeTransform<T = any, R = any> { transform() }\n- const Post: (path?: string) => MethodDecorator;\n- type Provider\n- const Put: (path?: string) => MethodDecorator;\n- class Reflector { getMetadata(), getOwnMetadata(), defineMetadata(), hasMetadata(), getConstructorParams(), isInjectable(), isController(), isModule(), getCo...\n- function registerAs<T extends Record<string, any>>(namespace: string, factory: () => T): (() => T) & { KEY: string; };\n- class RequestHandler { handle() }\n- interface RequestTelemetry { method, path, status, durationMs, error?, name, message, stack? }\n- class RequestTimeoutError extends Error { elapsed, path, method }\n- interface ResolvedMiddleware { fn, forRoutes, excludeRoutes }\n- interface RouteDefinition { path, method, controller, methodName, handler }\n- class RouteExplorer { explore(), getParamMetadata() }\n- interface RouteInfo { path, method? }\n- type RouteInfoOrController\n- enum Scope\n- function serveStatic(options?: Partial<StaticServeOptions>): StaticMiddleware;\n- ServiceUnavailableException (re-exported)\n- class StaticMiddleware implements OrbitMiddleware { clearCache(), use() }\n- interface StaticServeOptions { root, prefix?, index?, dotFiles?, maxAge?, immutable?, etag?, lastModified?, cacheMaxSize?, cacheTtl?, cacheDebug? }\n- function timeout(options?: TimeoutOptions): TimeoutMiddleware;\n- class TimeoutMiddleware implements OrbitMiddleware { use() }\n- interface TimeoutOptions { timeout?, message?, statusCode?, onTimeout? }\n- class TrimPipe implements PipeTransform<string, string> { transform() }\n- interface Type<T = any> extends Function { new() }\n- UnauthorizedException (re-exported)\n- UnprocessableEntityException (re-exported)\n- UnsupportedMediaTypeException (re-exported)\n- class ValidationPipe implements PipeTransform { transform() }\n- interface ValidationPipeOptions { transform?, whitelist?, forbidNonWhitelisted?, disableErrorMessages?, errorHttpStatusCode?, exceptionFactory?, schema? }\n- interface ValueProvider<T = any> { provide, useValue }\n- function Version(version: string | string[] | typeof VERSION_NEUTRAL): MethodDecorator & ClassDecorator;\n- const VERSION_METADATA = \"versioning:version\";\n- const VERSION_NEUTRAL: unique symbol;\n- const versioningManager: VersioningManager;\n- class VersioningManager { configure(), getOptions(), extractVersion(), matchVersion(), buildVersionedPath() }\n- interface VersioningOptions { type, defaultVersion?, header?, key?, prefix?, extractor? }\n- type VersioningType\n- function withCircuitBreaker<T>(name: string, action: () => Promise<T>, options?: CircuitBreakerOptions): () => Promise<T>;\n- interface WorkerInfo { id, worker, status, startedAt, respawnCount, lastError? }\n- interface ZodSchema { parse(), safeParse(), success, data?, error? }\n- class ZodValidationPipe implements PipeTransform { transform() }\n\n### orbit-common\n_@galaxy-stack/orbit-common@0.1.15 \u2014 79 exported symbols, copied from its dist/*.d.ts._\n\n- function applySecureHeaderRecord(response: Response, secure: Record<string, string>): Response;\n- function applyTransforms<T extends object>(instance: T): T;\n- interface ArgumentMetadata { type, metatype?, data? }\n- interface ArgumentsHost { getArgs(), getArgByIndex(), getType() }\n- class BadGatewayException extends HttpException\n- class BadRequestException extends HttpException\n- const Body: (data?: string) => ParameterDecorator;\n- function buildSecureHeaders(options?: SecureHeaderOptions): Record<string, string>;\n- interface CallHandler<T = any> { handle() }\n- interface CanActivate { canActivate() }\n- function Catch(...exceptions: Type<any>[]): ClassDecorator;\n- class ConflictException extends HttpException\n- function DefaultValue(defaultVal: any): PropertyDecorator;\n- interface ExceptionFilter<T = any> { catch() }\n- interface ExecutionContext { getRequest(), getResponse(), getHandler(), getClass(), switchToHttp() }\n- class ForbiddenException extends HttpException\n- class GatewayTimeoutException extends HttpException\n- function getCatchExceptions(target: Type): Type<any>[];\n- function getFilters(target: Object, propertyKey?: string | symbol): (Type<ExceptionFilter> | ExceptionFilter)[];\n- function getGuards(target: Object, propertyKey?: string | symbol): (GuardClass | CanActivate)[];\n- function getHeaders(target: Object, propertyKey: string | symbol): Record<string, string>;\n- function getHttpCode(target: Object, propertyKey: string | symbol): number | undefined;\n- function getInterceptors(target: Object, propertyKey?: string | symbol): (Type<OrbitInterceptor> | OrbitInterceptor)[];\n- function getParamMetadata(target: Object, propertyKey: string | symbol): ParamMetadata[];\n- function getPipes(target: Object, propertyKey?: string | symbol): (Type<PipeTransform> | PipeTransform)[];\n- function getRedirect(target: Object, propertyKey: string | symbol): { url: string; statusCode: number; } | undefined;\n- class GoneException extends HttpException\n- type GuardClass\n- const GUARDS_METADATA = \"orbit:guards\";\n- function Header(name: string, value: string): MethodDecorator;\n- const Headers: (data?: string) => ParameterDecorator;\n- interface HttpArgumentsHost { getRequest(), getResponse(), getNext() }\n- function HttpCode(statusCode: number): MethodDecorator;\n- class HttpException extends Error { getResponse(), getStatus(), toJSON() }\n- class InternalServerErrorException extends HttpException\n- const Ip: (data?: string) => ParameterDecorator;\n- class MethodNotAllowedException extends HttpException\n- class NotAcceptableException extends HttpException\n- class NotFoundException extends HttpException\n- class NotImplementedException extends HttpException\n- interface OrbitInterceptor<T = any, R = any> { intercept() }\n- const Param: (data?: string) => ParameterDecorator;\n- interface ParamMetadata { type, data?, index }\n- enum ParamType\n- class PayloadTooLargeException extends HttpException\n- interface PipeTransform<T = any, R = any> { transform() }\n- const Query: (data?: string) => ParameterDecorator;\n- function Redirect(url: string, statusCode?: number): MethodDecorator;\n- function Render(template: string): MethodDecorator;\n- const Req: (data?: string) => ParameterDecorator;\n- const Request: (data?: string) => ParameterDecorator;\n- const Res: (data?: string) => ParameterDecorator;\n- const Response: (data?: string) => ParameterDecorator;\n- interface SecureHeaderOptions { hsts?, maxAge?, includeSubDomains?, preload?, frameguard?, noSniff?, referrerPolicy?, crossOriginOpenerPolicy?, crossOriginRe...\n- class ServiceUnavailableException extends HttpException\n- const Session: (data?: string) => ParameterDecorator;\n- function ToArray(): PropertyDecorator;\n- function ToBoolean(): PropertyDecorator;\n- function ToDate(): PropertyDecorator;\n- function ToFloat(): PropertyDecorator;\n- function ToInt(): PropertyDecorator;\n- function ToLowerCase(): PropertyDecorator;\n- function ToUpperCase(): PropertyDecorator;\n- function Transform(transformFn: TransformFn, options?: TransformOptions): PropertyDecorator;\n- const TRANSFORM_METADATA: unique symbol;\n- interface TransformFn\n- interface TransformOptions { toClassOnly?, toPlainOnly?, groups? }\n- function Trim(): PropertyDecorator;\n- interface Type<T = any> extends Function { new() }\n- class UnauthorizedException extends HttpException\n- class UnprocessableEntityException extends HttpException\n- class UnsupportedMediaTypeException extends HttpException\n- const UploadedFile: (data?: string) => ParameterDecorator;\n- const UploadedFiles: (data?: string) => ParameterDecorator;\n- function UseFilters(...filters: (Type<ExceptionFilter> | ExceptionFilter)[]): MethodDecorator & ClassDecorator;\n- function UseGuards(...guards: (GuardClass | CanActivate)[]): MethodDecorator & ClassDecorator;\n- function UseInterceptors(...interceptors: (Type<OrbitInterceptor> | OrbitInterceptor)[]): MethodDecorator & ClassDecorator;\n- function UsePipes(...pipes: (Type<PipeTransform> | PipeTransform)[]): MethodDecorator & ClassDecorator;\n- function withSecureHeaders(response: Response, options?: SecureHeaderOptions): Response;\n\n### orbit-database\n_@galaxy-stack/orbit-database@0.1.10 \u2014 29 exported symbols, copied from its dist/*.d.ts._\n\n- abstract class BaseRepository<T> implements Repository<T> { findAll(), findOne(), findBy(), create(), update(), delete(), count() }\n- class BunDataSource implements DataSource { initialize(), destroy(), registerTable(), getRepository(), transaction(), query(), getDrizzle(), getClient() }\n- function Column(options?: ColumnOptions): PropertyDecorator;\n- const COLUMN_METADATA = \"database:columns\";\n- interface ColumnMetadata { name, type, nullable?, primary?, unique?, default? }\n- interface ColumnOptions { name?, type?, nullable?, unique?, default?, primary? }\n- function createDataSource(options: DatabaseModuleOptions): BunDataSource;\n- const DATA_SOURCE: unique symbol;\n- const DATABASE_OPTIONS: unique symbol;\n- interface DatabaseFeatureOptions { entities, tables }\n- class DatabaseModule { forRoot(), isGlobal?, forRootAsync(), forFeature() }\n- interface DatabaseModuleAsyncOptions { imports?, useFactory, inject?, isGlobal? }\n- interface DatabaseModuleOptions { type, url?, host?, port?, database?, username?, password?, ssl?, pool?, logging? }\n- interface DataSource { isInitialized, initialize(), destroy(), getRepository(), transaction(), query() }\n- class DrizzleRepository<T> extends BaseRepository<T> { findAll(), findOne(), findBy(), create(), update(), delete(), count(), getQueryBuilder(), getRawDb(), ...\n- function Entity(options?: EntityOptions | string): ClassDecorator;\n- const ENTITY_METADATA = \"database:entity\";\n- interface EntityMetadata { name, tableName, columns, primaryKey? }\n- interface EntityOptions { name? }\n- function InjectRepository(entity: any): ParameterDecorator;\n- interface PoolOptions { min?, max?, idleTimeoutMs?, acquireTimeoutMs? }\n- const PRIMARY_KEY_METADATA = \"database:primaryKey\";\n- function PrimaryGeneratedColumn(type?: 'increment' | 'uuid'): PropertyDecorator;\n- function PrimaryKey(): PropertyDecorator;\n- interface Repository<T> { findAll(), findOne(), findBy(), create(), update(), delete(), count() }\n- const REPOSITORY_METADATA = \"database:repository\";\n- function Transactional(options?: TransactionOptions): MethodDecorator;\n- const TRANSACTIONAL_METADATA = \"database:transactional\";\n- interface TransactionOptions { isolationLevel?, readOnly? }\n\n### orbit-security\n_@galaxy-stack/orbit-security@0.1.10 \u2014 41 exported symbols, copied from its dist/*.d.ts._\n\n- class ApiKeyManager { generate(), key, metadata, validate(), rotate(), revoke(), list(), get(), onRotation(), createMiddleware() }\n- interface ApiKeyMetadata { id, name, prefix, hash, createdAt, expiresAt?, lastUsedAt?, scopes?, metadata? }\n- interface ApiKeyOptions { prefix?, length?, charset?, expiresIn?, hashAlgorithm? }\n- class ApiKeyRotationScheduler { schedule(), cancel(), cancelAll() }\n- interface ApiKeyValidation { valid, key?, error? }\n- interface ContentSecurityPolicyOptions { directives?, reportOnly? }\n- function createApiKeyManager(options?: ApiKeyOptions): ApiKeyManager;\n- const CRYPTO_UTILS: unique symbol;\n- class CryptoUtils { randomBytes(), randomUUID(), hash(), hmac(), verifyHmac(), timingSafeEqual(), encrypt(), ciphertext, iv, tag?, decrypt(), generateSecret(...\n- const CSRF_MIDDLEWARE: unique symbol;\n- interface CsrfCookieOptions { name?, path?, httpOnly?, secure?, sameSite?, maxAge? }\n- class CsrfException extends Error\n- class CsrfMiddleware { use(), generateToken() }\n- interface CsrfOptions { cookie?, ignoreMethods?, getToken?, sessionKey? }\n- function detectSqlInjection(str: string): boolean;\n- function detectXss(str: string): boolean;\n- function escapeHtml(str: string): string;\n- type HashAlgorithm\n- const HELMET_MIDDLEWARE: unique symbol;\n- class HelmetMiddleware { use(), getHeaders() }\n- interface HelmetOptions { contentSecurityPolicy?, crossOriginEmbedderPolicy?, policy, crossOriginOpenerPolicy?, crossOriginResourcePolicy?, dnsPrefetchContro...\n- interface HstsOptions { maxAge?, includeSubDomains?, preload? }\n- function rateLimit(options?: RateLimitOptions): SlidingWindowRateLimiter;\n- interface RateLimitInfo { limit, current, remaining, resetTime }\n- interface RateLimitOptions { windowMs?, maxRequests?, keyGenerator?, skipFailedRequests?, skipSuccessfulRequests?, message?, statusCode?, headers?, onLimitRe...\n- type ReferrerPolicy\n- class SanitizationPipe { transform() }\n- function sanitizeHtml(str: string, options?: SanitizerOptions): string;\n- function sanitizeObject<T extends Record<string, unknown>>(obj: T, options?: SanitizerOptions): T;\n- interface SanitizerOptions { stripHtml?, escapeHtml?, trimWhitespace?, normalizeWhitespace?, maxLength?, allowedTags?, allowedAttributes? }\n- function sanitizeString(str: string, options?: SanitizerOptions): string;\n- const SECURITY_MODULE_OPTIONS: unique symbol;\n- class SecurityModule { forRoot(), forRootAsync(), imports?, useFactory, inject?, isGlobal? }\n- interface SecurityModuleOptions { helmet?, csrf?, isGlobal? }\n- class SlidingWindowRateLimiter { getInfo(), increment(), reset(), destroy(), createMiddleware() }\n- class SqlInjectionPipe { transform() }\n- function stripHtml(str: string): string;\n- function tokenBucket(options?: RateLimitOptions): TokenBucketRateLimiter;\n- class TokenBucketRateLimiter { consume(), getInfo(), createMiddleware() }\n- function unescapeHtml(str: string): string;\n- class XssPipe { transform() }\n\n### orbit-throttler\n_@galaxy-stack/orbit-throttler@0.1.10 \u2014 21 exported symbols, copied from its dist/*.d.ts._\n\n- function SkipThrottle(skip?: boolean): MethodDecorator & ClassDecorator;\n- function Throttle(limit: number, ttl: number): MethodDecorator & ClassDecorator;\n- const THROTTLE_METADATA = \"throttle:options\";\n- const THROTTLE_SKIP_METADATA = \"throttle:skip\";\n- interface ThrottleOptions { limit?, ttl? }\n- const THROTTLER_GUARD: unique symbol;\n- const THROTTLER_OPTIONS: unique symbol;\n- const THROTTLER_STORAGE: unique symbol;\n- interface ThrottlerAsyncOptions { imports?, useFactory, inject? }\n- interface ThrottlerContext { getRequest(), getResponse(), getHandler(), getClass() }\n- class ThrottlerException extends Error { retryAfter }\n- class ThrottlerGuard { canActivate(), reset(), getStorage() }\n- class ThrottlerMemoryStorage implements ThrottlerStorage { increment(), get(), reset(), destroy() }\n- class ThrottlerModule { forRoot(), forRootAsync() }\n- interface ThrottlerModuleOptions extends ThrottlerOptions { storage?, errorMessage? }\n- interface ThrottlerOptions { ttl, limit, ignoreUserAgents?, skipIf?, getTracker? }\n- interface ThrottlerRedisOptions { host?, port?, password?, db?, keyPrefix? }\n- class ThrottlerRedisStorage implements ThrottlerStorage { connect(), increment(), get(), reset(), disconnect() }\n- interface ThrottlerRequest { ip?, headers?, url?, method? }\n- interface ThrottlerStorage { increment(), get(), reset() }\n- interface ThrottlerStorageRecord { totalHits, expiresAt, isBlocked, timeToExpire }\n\n### orbit-graphql\n_@galaxy-stack/orbit-graphql@0.1.15 \u2014 80 exported symbols, copied from its dist/*.d.ts._\n\n- function aliasLimit(maxAliases: number): (context: ValidationContext) => ASTVisitor;\n- function Args(): ParameterDecorator;\n- const ARGS_METADATA = \"graphql:args\";\n- const ARGS_TYPE_METADATA = \"graphql:argsType\";\n- interface ArgsOptions { name?, type?, nullable?, defaultValue?, description? }\n- function ArgsType(options?: TypeOptions): ClassDecorator;\n- function blockIntrospection(): (context: ValidationContext) => ASTVisitor;\n- function complexityLimit(options: ComplexityOptions): (context: ValidationContext) => ASTVisitor;\n- interface ComplexityOptions { maxComplexity, defaultFieldCost?, defaultListFactor?, fieldCosts?, listFactors? }\n- const Context: (options?: ArgsOptions | string) => ParameterDecorator;\n- const CONTEXT_METADATA = \"graphql:context\";\n- function createDataLoader<K, V>(batchFn: (keys: K[]) => Promise<(V | Error)[]>, options?: Omit<DataLoaderOptions<K, V>, 'batchFn'>): DataLoader<K, V>;\n- function createDataLoaderContext(): DataLoaderContext;\n- function createSubscriptionServer(options: WebSocketServerOptions): GraphQLWebSocketServer;\n- class DataLoader<K, V> { load(), loadMany(), clear(), clearAll(), prime() }\n- const DATALOADER_METADATA = \"graphql:dataloader\";\n- interface DataLoaderConfig\n- class DataLoaderContext { registerLoader(), getLoader(), clearAll() }\n- interface DataLoaderFactory<K = any, V = any>\n- interface DataLoaderOptions<K, V> { batchFn, cacheKeyFn?, cache?, maxBatchSize?, batchScheduleFn? }\n- const DEFAULT_GRAPHQL_SECURITY: Required<Omit<GraphQLSecurityOptions, 'fieldCosts' | 'listFactors' | 'disableIntrospection'>>;\n- function depthLimit(maxDepth: number): (context: ValidationContext) => ASTVisitor;\n- const ENUM_METADATA = \"graphql:enum\";\n- function Field(): PropertyDecorator;\n- const FIELD_METADATA = \"graphql:field\";\n- interface FieldMetadata extends FieldOptions { propertyKey, typeFn?, isArray? }\n- interface FieldOptions { name?, description?, nullable?, defaultValue?, deprecationReason?, complexity? }\n- const Float: unique symbol;\n- function getParamsMetadata(target: any, methodName: string): ParamMetadata[];\n- const GRAPHQL_SCHEMA: unique symbol;\n- class GraphQLHandler { getSchema(), handle() }\n- class GraphQLModule { forRoot(), forRootAsync() }\n- interface GraphQLModuleAsyncOptions { imports?, useFactory, inject? }\n- interface GraphQLModuleOptions { autoSchemaFile?, secureHeaders?, security?, sortSchema?, playground?, introspection?, path?, context?, request, formatError?...\n- interface GraphQLSecurityOptions { maxDepth?, maxComplexity?, fieldCosts?, listFactors?, maxAliases?, disableIntrospection? }\n- class GraphQLWebSocketServer { handleConnection() }\n- const ID: unique symbol;\n- const Info: (options?: ArgsOptions | string) => ParameterDecorator;\n- const INFO_METADATA = \"graphql:info\";\n- const INPUT_TYPE_METADATA = \"graphql:inputType\";\n- function InputType(options?: TypeOptions): ClassDecorator;\n- const Int: unique symbol;\n- const INTERFACE_TYPE_METADATA = \"graphql:interfaceType\";\n- function InterfaceType(options?: TypeOptions): ClassDecorator;\n- function Loader(loaderName: string): ParameterDecorator;\n- function Mutation(): MethodDecorator;\n- const MUTATION_METADATA = \"graphql:mutation\";\n- interface MutationOptions extends QueryOptions\n- const OBJECT_TYPE_METADATA = \"graphql:objectType\";\n- function ObjectType(options?: TypeOptions): ClassDecorator;\n- interface ParamMetadata { index, type, options? }\n- const Parent: (options?: ArgsOptions | string) => ParameterDecorator;\n- const PARENT_METADATA = \"graphql:parent\";\n- class PubSub implements PubSubEngine { publish(), subscribe(), unsubscribe(), asyncIterator() }\n- interface PubSubEngine { publish(), subscribe(), unsubscribe(), asyncIterator() }\n- function Query(): MethodDecorator;\n- const QUERY_METADATA = \"graphql:query\";\n- interface QueryOptions { name?, description?, nullable?, deprecationReason?, complexity? }\n- function registerEnumType<T extends object>(enumType: T, options: { name: string; description?: string; valuesMap?: Record<keyof T, { description?: string; d...\n- const RESOLVE_FIELD_METADATA = \"graphql:resolveField\";\n- function ResolveField(): MethodDecorator;\n- interface ResolveFieldOptions { name?, description?, nullable?, complexity? }\n- function Resolver(): ClassDecorator;\n- const RESOLVER_METADATA = \"graphql:resolver\";\n- const RESOLVER_NAME_METADATA = \"graphql:resolverName\";\n- interface ResolverMethodMetadata { methodName, typeFn?, options }\n- interface ResolverOptions { isAbstract? }\n- const Root: (options?: ArgsOptions | string) => ParameterDecorator;\n- const ROOT_METADATA = \"graphql:root\";\n- class SchemaBuilder { addResolver(), build(), schemaGraph() }\n- interface SchemaGraph { nodes, edges }\n- interface SchemaGraphEdge { from, to, via }\n- interface SchemaGraphNode { name, kind, fields, type }\n- function Subscription(): MethodDecorator;\n- const SUBSCRIPTION_METADATA = \"graphql:subscription\";\n- type SubscriptionHandler\n- interface SubscriptionOptions extends QueryOptions { filter?, resolve? }\n- interface TypeOptions { name?, description?, isAbstract? }\n- interface WebSocketServerOptions { schema, context?, request, socket, onConnect?, onDisconnect?, keepAlive? }\n- function withFilter<T, TContext = any>(asyncIteratorFn: (rootValue: any, args: any, context: TContext, info: any) => AsyncIterator<T>, filterFn: (payload: T,...\n\n### orbit-validation\n_@galaxy-stack/orbit-validation@0.1.11 \u2014 19 exported symbols, copied from its dist/*.d.ts._\n\n- function applyTransforms<T extends object>(instance: T): T;\n- function createZodDto<T extends ZodSchema>(schema: T): { new (data?: any): any; schema: T; };\n- function DefaultValue(defaultVal: any): PropertyDecorator;\n- function ToArray(): PropertyDecorator;\n- function ToBoolean(): PropertyDecorator;\n- function ToDate(): PropertyDecorator;\n- function ToFloat(): PropertyDecorator;\n- function ToInt(): PropertyDecorator;\n- function ToLowerCase(): PropertyDecorator;\n- function ToUpperCase(): PropertyDecorator;\n- function Transform(transformFn: TransformFn, options?: TransformOptions): PropertyDecorator;\n- const TRANSFORM_METADATA: unique symbol;\n- interface TransformFn\n- interface TransformOptions { toClassOnly?, toPlainOnly?, groups? }\n- function Trim(): PropertyDecorator;\n- class ValidationPipe implements PipeTransform { transform() }\n- interface ValidationPipeOptions { transform?, whitelist?, forbidNonWhitelisted?, disableErrorMessages?, errorHttpStatusCode?, exceptionFactory?, schema? }\n- interface ZodSchema { parse(), safeParse(), success, data?, error? }\n- class ZodValidationPipe implements PipeTransform { transform() }\n\n### orbit-microservices\n_@galaxy-stack/orbit-microservices@0.1.10 \u2014 36 exported symbols, copied from its dist/*.d.ts._\n\n- function Client(options?: ClientOptions): PropertyDecorator;\n- const CLIENT_METADATA: unique symbol;\n- interface ClientAsyncRegistration { name, useFactory, transport?, options?, inject? }\n- interface ClientOptions { transport?, options?, host?, port? }\n- abstract class ClientProxy { connect(), close(), send(), emit() }\n- interface ClientRegistration { name, transport?, options?, host?, port? }\n- class ClientsModule { register(), registerAsync() }\n- interface Closeable { close() }\n- function Ctx(): ParameterDecorator;\n- interface CustomTransportStrategy extends Closeable { listen() }\n- function EventPattern<T = string>(pattern: T): MethodDecorator;\n- function getTransport(transport: Transport): { server: any; client: any; } | undefined;\n- function GrpcMethod(service?: string, method?: string): MethodDecorator;\n- function GrpcStreamMethod(service?: string, method?: string): MethodDecorator;\n- interface IncomingMessage<T = any> { pattern, data, id? }\n- interface MessageContext { getPattern(), getData(), getArgs() }\n- interface MessageHandler<TData = any, TResult = any>\n- function MessagePattern<T = string>(pattern: T): MethodDecorator;\n- class MicroserviceFactory { create() }\n- interface MicroserviceOptions { transport?, options? }\n- interface OutgoingMessage<T = any> { response, id?, err?, isDisposed? }\n- interface PacketId { id }\n- const PATTERN_HANDLER_METADATA: unique symbol;\n- const PATTERN_METADATA: unique symbol;\n- interface PatternMetadata { pattern, isEventHandler?, transport? }\n- function Payload(property?: string): ParameterDecorator;\n- interface PayloadOptions { type? }\n- interface ReadPacket<T = any> { pattern, data }\n- interface RedisOptions extends TransportOptions { host?, port?, password?, db? }\n- function registerTransport(transport: Transport, serverClass: new (options?: any) => Server, clientClass: new (options?: any) => ClientProxy): void;\n- abstract class Server implements CustomTransportStrategy { listen(), close(), addHandler(), getHandlers(), getHandlerByPattern() }\n- interface TcpOptions extends TransportOptions { host?, port? }\n- enum Transport\n- const TRANSPORT_METADATA: unique symbol;\n- interface TransportOptions { host?, port?, retryAttempts?, retryDelay? }\n- interface WritePacket<T = any> { err?, response?, isDisposed? }\n\n### orbit-swagger\n_@galaxy-stack/orbit-swagger@0.1.11 \u2014 58 exported symbols, copied from its dist/*.d.ts._\n\n- const API_BEARER_AUTH_METADATA = \"swagger:bearerAuth\";\n- const API_BODY_METADATA = \"swagger:body\";\n- const API_EXCLUDE_METADATA = \"swagger:exclude\";\n- const API_OPERATION_METADATA = \"swagger:operation\";\n- const API_PARAM_METADATA = \"swagger:param\";\n- const API_PROPERTY_METADATA = \"swagger:property\";\n- const API_RESPONSE_METADATA = \"swagger:response\";\n- const API_SECURITY_METADATA = \"swagger:security\";\n- const API_TAGS_METADATA = \"swagger:tags\";\n- function ApiBadRequestResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiBearerAuth(name?: string): ClassDecorator & MethodDecorator;\n- function ApiBody(options: ApiBodyOptions): MethodDecorator;\n- interface ApiBodyOptions { description?, required?, type?, isArray?, schema? }\n- function ApiCreatedResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiExcludeController(): ClassDecorator;\n- function ApiExcludeEndpoint(): MethodDecorator;\n- function ApiForbiddenResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiInternalServerErrorResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiNotFoundResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiOkResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiOperation(options: ApiOperationOptions): MethodDecorator;\n- interface ApiOperationOptions { summary?, description?, operationId?, deprecated? }\n- function ApiParam(options: ApiParamOptions): MethodDecorator;\n- interface ApiParamOptions { name, description?, required?, type?, enum?, example?, in? }\n- function ApiProperty(options?: ApiPropertyOptions): PropertyDecorator;\n- function ApiPropertyOptional(options?: Omit<ApiPropertyOptions, 'required'>): PropertyDecorator;\n- interface ApiPropertyOptions { description?, required?, type?, isArray?, enum?, default?, example?, minimum?, maximum?, minLength?, maxLength?, pattern?, nul...\n- function ApiQuery(options: ApiQueryOptions): MethodDecorator;\n- interface ApiQueryOptions extends Omit<ApiParamOptions, 'in'>\n- function ApiResponse(options: ApiResponseOptions): MethodDecorator;\n- interface ApiResponseOptions { status, description?, type?, isArray?, schema? }\n- function ApiSecurity(name: string, scopes?: string[]): ClassDecorator & MethodDecorator;\n- function ApiTags(...tags: string[]): ClassDecorator & MethodDecorator;\n- function ApiUnauthorizedResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- class DocumentBuilder { setTitle(), setDescription(), setVersion(), setTermsOfService(), setContact(), setLicense(), addServer(), setExternalDoc(), addTag(),...\n- interface OpenAPIComponents { schemas?, responses?, parameters?, requestBodies?, headers?, securitySchemes? }\n- interface OpenAPIDocument { openapi, info, servers?, paths, components?, security?, tags?, externalDocs? }\n- interface OpenAPIExample { summary?, description?, value?, externalValue? }\n- interface OpenAPIExternalDocs { description?, url }\n- interface OpenAPIHeader { description?, required?, schema? }\n- interface OpenAPIInfo { title, description?, termsOfService?, contact?, name?, url?, email?, license?, name, version }\n- interface OpenAPIMediaType { schema?, example?, examples? }\n- interface OpenAPIOAuthFlow { authorizationUrl?, tokenUrl?, refreshUrl?, scopes }\n- interface OpenAPIOAuthFlows { implicit?, password?, clientCredentials?, authorizationCode? }\n- interface OpenAPIOperation { operationId?, summary?, description?, tags?, parameters?, requestBody?, responses, security?, deprecated? }\n- interface OpenAPIParameter { name, in, description?, required?, deprecated?, schema?, example? }\n- interface OpenAPIPathItem { summary?, description?, get?, post?, put?, patch?, delete?, options?, head?, trace?, parameters? }\n- interface OpenAPIRequestBody { description?, required?, content }\n- interface OpenAPIResponse { description, headers?, content? }\n- interface OpenAPISchema { type?, format?, title?, description?, default?, nullable?, enum?, items?, properties?, required?, additionalProperties?, allOf?, on...\n- interface OpenAPISecurityRequirement\n- interface OpenAPISecurityScheme { type, description?, name?, in?, scheme?, bearerFormat?, flows?, openIdConnectUrl? }\n- interface OpenAPIServer { url, description?, variables?, default, enum? }\n- interface OpenAPITag { name, description?, externalDocs? }\n- interface SwaggerDocumentOptions { include?, exclude?, extraModels?, ignoreGlobalPrefix?, deepScanRoutes?, operationIdFactory? }\n- class SwaggerExplorer { exploreControllers() }\n- class SwaggerModule { createDocument(), setup(), getDocument() }\n- interface SwaggerModuleOptions { path?, useGlobalPrefix?, jsonDocumentUrl?, yamlDocumentUrl?, swaggerUiEnabled? }\n\n### Compiled against\n_Generated from: orbit-core@0.2.3, orbit-common@0.1.15, orbit-database@0.1.10, orbit-security@0.1.10, orbit-throttler@0.1.10, orbit-graphql@0.1.15, orbit-validation@0.1.11, orbit-microservices@0.1.10, orbit-swagger@0.1.11._\n\nIf a project installs a different version, the declarations of *that* install win for the delta. Call `orbit_environment` to see the difference in one call, then report a genuinely missing symbol as a knowledge gap instead of silently re-deriving the whole surface.";
+var API_SURFACE_CONTENT = "### Export surface\nThe complete public surface of every `@galaxy-stack/orbit-*` package, **generated from the declarations of the installed packages** by `scripts/generate-api-surface.mjs`, so it cannot drift from the versions listed at the end. Read the section for the package you need \u2014 or pass `symbol` to jump straight to one symbol \u2014 instead of opening `node_modules/**/*.d.ts`.\n\nEach line is a real declaration: signatures for functions and classes, member names for interfaces (a trailing `?` marks an optional member) and methods for classes. It is an inventory, not a tutorial: wiring recipes, runtime behaviour that differs from these declarations, and the symbols that do **not** exist live in the other topics (`pitfalls`, `absent`, `recipes`).\n\nThe versions *your* project installs \u2014 and whether they differ from the ones below \u2014 come from the `orbit_environment` tool in one call.\n\n### orbit-core\n_@galaxy-stack/orbit-core@0.3.0 \u2014 255 exported symbols, copied from its dist/*.d.ts._\n\n- interface Abstract<T = any> extends Function { prototype }\n- interface ActiveRequest { id, startedAt, path?, method? }\n- const All: (path?: string) => MethodDecorator;\n- APP_ENHANCER_TOKENS (re-exported)\n- APP_FILTER (re-exported)\n- APP_GUARD (re-exported)\n- APP_INTERCEPTOR (re-exported)\n- APP_PIPE (re-exported)\n- interface AppEnhancerProviders { guards, pipes, interceptors, filters }\n- AppEnhancerToken (re-exported)\n- interface AppEnhancerTokens { guards, pipes, interceptors, filters }\n- applyTransforms (re-exported)\n- ArgumentMetadata (re-exported)\n- ArgumentsHost (re-exported)\n- BadGatewayException (re-exported)\n- BadRequestException (re-exported)\n- interface BeforeApplicationShutdown { beforeApplicationShutdown() }\n- Body (re-exported)\n- const BunFactory: typeof OrbitFactory;\n- CACHE_MANAGER (re-exported)\n- CallHandler (re-exported)\n- CanActivate (re-exported)\n- Catch (re-exported)\n- function circuitBreaker<T>(action: () => Promise<T>, options?: CircuitBreakerOptions): Promise<T>;\n- class CircuitBreaker<T> { execute(), reset(), forceOpen(), forceClosed() }\n- interface CircuitBreakerOptions { failureThreshold?, successThreshold?, timeout?, resetTimeout?, volumeThreshold?, onStateChange?, onSuccess?, onFailure?, is...\n- const circuitBreakerRegistry: CircuitBreakerRegistry;\n- class CircuitBreakerRegistry { register(), get(), getOrCreate(), remove(), clear(), getAllStats(), resetAll() }\n- interface CircuitBreakerStats { state, failures, successes, totalCalls, lastFailureTime, lastSuccessTime, consecutiveSuccesses, consecutiveFailures }\n- class CircuitOpenError extends Error\n- type CircuitState\n- class CircuitTimeoutError extends Error\n- interface ClassProvider<T = any> { provide, useClass, scope? }\n- class ClusterManager { start(), broadcast(), sendToWorker(), shutdown(), getStats(), totalWorkers, activeWorkers, crashedWorkers, totalRespawns }\n- interface ClusterMessage { type, workerId?, payload? }\n- interface ClusterOptions { workers?, workerScript?, respawn?, respawnDelay?, maxRespawns?, gracefulTimeout? }\n- CommonInjectable (re-exported)\n- CommonNestModule (re-exported)\n- interface CompiledModule { metatype, imports, controllers, providers, exports }\n- const CONFIG_OPTIONS: unique symbol;\n- interface ConfigFactory<T = Record<string, any>>\n- class ConfigModule { forRoot(), forFeature() }\n- interface ConfigModuleOptions { isGlobal?, envFilePath?, ignoreEnvFile?, ignoreEnvVars?, validate?, validationSchema?, validationOptions?, allowUnknown?, abo...\n- interface ConfigNamespace<T = Record<string, any>> { KEY, asProvider(), provide, useFactory }\n- class ConfigService<K = Record<string, any>> { get(), getOrThrow(), set(), setEnableCache() }\n- const CONFIGURATION_SERVICE_TOKEN: unique symbol;\n- const CONFIGURATION_TOKEN: unique symbol;\n- ConflictException (re-exported)\n- class Container { register(), registerMany(), has(), runWithRequestScope(), getRequestStore(), setRequestValue(), getRequestValue(), isInRequestScope(), reso...\n- function Controller(prefixOrOptions?: string | ControllerOptions): ClassDecorator;\n- interface ControllerOptions { path?, host? }\n- function cors(options?: CorsOptions): CorsMiddleware;\n- class CorsMiddleware implements OrbitMiddleware { use() }\n- interface CorsOptions { origin?, methods?, allowedHeaders?, exposedHeaders?, credentials?, maxAge?, preflightContinue?, optionsSuccessStatus? }\n- function createGlobalEnhancerRegistry(): GlobalEnhancerRegistry;\n- createParamDecorator (re-exported)\n- function createTimeoutHandler(timeoutMs: number, handler: (request: Request) => Promise<Response>): (request: Request) => Promise<Response>;\n- createZodDto (re-exported)\n- DefaultValue (re-exported)\n- DefaultValuePipe (re-exported)\n- const Delete: (path?: string) => MethodDecorator;\n- interface DynamicModule extends ModuleMetadata { module, global? }\n- function emitRequestTelemetry(telemetry: RequestTelemetry): void;\n- ExceptionFilter (re-exported)\n- ExecutionContext (re-exported)\n- class ExecutionContextImpl implements ExecutionContext { getRequest(), getResponse(), getHandler(), getClass(), getArgs(), getArgByIndex(), getType(), switch...\n- class ExecutionPipeline { hasPipes(), execute(), transformWithPipes(), resolveInstance() }\n- interface ExistingProvider<T = any> { provide, useExisting }\n- interface FactoryProvider<T = any> { provide, useFactory, inject?, scope? }\n- FileInterceptor (re-exported)\n- ForbiddenException (re-exported)\n- function forwardRef<T>(fn: () => T): ForwardReference<T>;\n- interface ForwardReference<T = any> { forwardRef }\n- type GalaxyApplication\n- const GalaxyFactory: typeof OrbitFactory;\n- type GalaxyInterceptor\n- interface GalaxyMiddleware { use() }\n- GatewayTimeoutException (re-exported)\n- const Get: (path?: string) => MethodDecorator;\n- getCatchExceptions (re-exported)\n- getFilters (re-exported)\n- function getGracefulShutdownManager(options?: GracefulShutdownOptions): GracefulShutdownManager;\n- getGuards (re-exported)\n- getHeaders (re-exported)\n- getHttpCode (re-exported)\n- getInterceptors (re-exported)\n- getMetadata (re-exported)\n- getParamMetadata (re-exported)\n- getPipes (re-exported)\n- function getProviderToken<T>(provider: Provider<T>): InjectionToken<T>;\n- getRedirect (re-exported)\n- getRender (re-exported)\n- function Global(): ClassDecorator;\n- interface GlobalEnhancerInstances { guards, pipes, interceptors, filters }\n- interface GlobalEnhancerRegistry { tokens, instances }\n- interface GlobalEnhancerTokens { guards, pipes, interceptors, filters }\n- GoneException (re-exported)\n- function gracefulShutdown(options?: GracefulShutdownOptions): GracefulShutdownManager;\n- class GracefulShutdownManager { registerServer(), stop, registerShutdownCallback(), trackRequest(), completeRequest(), setupSignalHandlers(), initiateShutdow...\n- interface GracefulShutdownOptions { timeout?, signals?, onShutdown?, forceExitCode? }\n- GUARDS_METADATA (re-exported)\n- function hasBeforeApplicationShutdown(instance: any): instance is BeforeApplicationShutdown;\n- function hasConfigureMethod(module: any): module is NestModule;\n- function hasOnApplicationBootstrap(instance: any): instance is OnApplicationBootstrap;\n- function hasOnApplicationShutdown(instance: any): instance is OnApplicationShutdown;\n- function hasOnModuleDestroy(instance: any): instance is OnModuleDestroy;\n- function hasOnModuleInit(instance: any): instance is OnModuleInit;\n- const Head: (path?: string) => MethodDecorator;\n- Header (re-exported)\n- Headers (re-exported)\n- HostParam (re-exported)\n- HttpArgumentsHost (re-exported)\n- HttpCode (re-exported)\n- HttpException (re-exported)\n- type HttpMethod\n- function Inject(token: InjectionToken): ParameterDecorator;\n- function Injectable(options?: InjectableOptions): ClassDecorator;\n- interface InjectableOptions { scope? }\n- type InjectionToken\n- InternalServerErrorException (re-exported)\n- Ip (re-exported)\n- isAppEnhancerToken (re-exported)\n- function isClassProvider<T>(provider: Provider<T>): provider is ClassProvider<T>;\n- function isExistingProvider<T>(provider: Provider<T>): provider is ExistingProvider<T>;\n- function isFactoryProvider<T>(provider: Provider<T>): provider is FactoryProvider<T>;\n- function isForwardReference<T>(ref: any): ref is ForwardReference<T>;\n- function isPrimaryProcess(): boolean;\n- function isValueProvider<T>(provider: Provider<T>): provider is ValueProvider<T>;\n- function isWorkerProcess(): boolean;\n- const METADATA_KEYS: { readonly INJECTABLE: \"orbit:injectable\"; readonly CONTROLLER: \"orbit:controller\"; readonly CONTROLLER_HOST: \"orbit:controller:host\"; r...\n- type MetadataKey\n- MethodNotAllowedException (re-exported)\n- type Middleware\n- type MiddlewareClass\n- interface MiddlewareConfigProxy { forRoutes(), exclude() }\n- class MiddlewareConfigProxyImpl implements MiddlewareConfigProxy { exclude(), forRoutes() }\n- interface MiddlewareConfiguration { middlewares, forRoutes, excludeRoutes }\n- interface MiddlewareConsumer { apply() }\n- class MiddlewareConsumerImpl implements MiddlewareConsumer { apply(), addConfiguration(), getConfigurations() }\n- type MiddlewareFunction\n- class MiddlewareRegistry { registerGlobal(), registerForModule(), getMiddlewaresForRoute() }\n- function Module(metadata: ModuleMetadata): ClassDecorator;\n- class ModuleCompiler { compile(), getAppEnhancerProviders(), getMiddlewareConfigurations() }\n- type ModuleImport\n- interface ModuleMetadata { imports?, controllers?, providers?, exports?, global? }\n- class ModuleScanner { scan(), getGlobalProviders(), getAllModules(), collectAppEnhancers() }\n- NestInterceptor (re-exported)\n- NestMiddleware (re-exported)\n- interface NestModule { configure() }\n- NotAcceptableException (re-exported)\n- NotFoundException (re-exported)\n- function notifyReady(): void;\n- NotImplementedException (re-exported)\n- interface OnApplicationBootstrap { onApplicationBootstrap() }\n- interface OnApplicationShutdown { onApplicationShutdown() }\n- interface OnModuleDestroy { onModuleDestroy() }\n- interface OnModuleInit { onModuleInit() }\n- function onRequestTelemetry(listener: RequestTelemetryListener): () => void;\n- function onShutdown(callback: () => void | Promise<void>): void;\n- function Optional(): ParameterDecorator;\n- const Options: (path?: string) => MethodDecorator;\n- class OrbitApplication { port, setRoutes(), getRoutes(), modules, setModules(), setMiddlewareConfigurations(), use(), forRoutes?, exclude?, enableCors(), use...\n- interface OrbitApplicationOptions { port?, hostname?, logger?, cors?, security?, render? }\n- class OrbitFactory { create() }\n- OrbitInterceptor (re-exported)\n- type OrbitMiddleware\n- class OrbitResponse { statusCode, sent, status(), header(), setHeader(), getHeader(), removeHeader(), json(), send(), end(), redirect(), hasHeaders(), forEac...\n- Param (re-exported)\n- ParamDecoratorFactory (re-exported)\n- type ParamMetadata\n- ParamPipe (re-exported)\n- ParamType (re-exported)\n- ParseArrayPipe (re-exported)\n- ParseBoolPipe (re-exported)\n- ParseEnumPipe (re-exported)\n- ParseFloatPipe (re-exported)\n- ParseIntPipe (re-exported)\n- ParseUUIDPipe (re-exported)\n- const Patch: (path?: string) => MethodDecorator;\n- PayloadTooLargeException (re-exported)\n- PipeTransform (re-exported)\n- const Post: (path?: string) => MethodDecorator;\n- type Provider\n- const Put: (path?: string) => MethodDecorator;\n- Query (re-exported)\n- Redirect (re-exported)\n- Reflector (re-exported)\n- function registerAs<T extends Record<string, any>>(namespace: string, factory: () => T): (() => T) & { KEY: string; };\n- Render (re-exported)\n- type RenderHook\n- Req (re-exported)\n- Request (re-exported)\n- REQUEST (re-exported)\n- class RequestHandler { handle() }\n- interface RequestHandlerOptions { render? }\n- RequestMethod (re-exported)\n- interface RequestTelemetry { method, path, status, durationMs, error?, name, message, stack? }\n- class RequestTimeoutError extends Error { elapsed, path, method }\n- Res (re-exported)\n- interface ResolvedMiddleware { fn, forRoutes, excludeRoutes }\n- Response (re-exported)\n- interface RouteDefinition { path, method, controller, methodName, handler }\n- class RouteExplorer { explore(), getParamMetadata() }\n- RouteInfo (re-exported)\n- RouteInfoOrController (re-exported)\n- RouteParamMetadata (re-exported)\n- RpcArgumentsHost (re-exported)\n- enum Scope\n- function serveStatic(options?: Partial<StaticServeOptions>): StaticMiddleware;\n- ServiceUnavailableException (re-exported)\n- Session (re-exported)\n- SetMetadata (re-exported)\n- class StaticMiddleware implements OrbitMiddleware { clearCache(), use() }\n- interface StaticServeOptions { root, prefix?, index?, dotFiles?, maxAge?, immutable?, etag?, lastModified?, cacheMaxSize?, cacheTtl?, cacheDebug? }\n- function timeout(options?: TimeoutOptions): TimeoutMiddleware;\n- class TimeoutMiddleware implements OrbitMiddleware { use() }\n- interface TimeoutOptions { timeout?, message?, statusCode?, onTimeout? }\n- ToArray (re-exported)\n- ToBoolean (re-exported)\n- ToDate (re-exported)\n- ToFloat (re-exported)\n- ToInt (re-exported)\n- ToLowerCase (re-exported)\n- ToNumber (re-exported)\n- ToUpperCase (re-exported)\n- Transform (re-exported)\n- Trim (re-exported)\n- TrimPipe (re-exported)\n- interface Type<T = any> extends Function { new() }\n- UnauthorizedException (re-exported)\n- UnprocessableEntityException (re-exported)\n- UnsupportedMediaTypeException (re-exported)\n- UploadedFile (re-exported)\n- UploadedFiles (re-exported)\n- UseFilters (re-exported)\n- UseGuards (re-exported)\n- UseInterceptors (re-exported)\n- UsePipes (re-exported)\n- ValidationPipe (re-exported)\n- ValidationPipeOptions (re-exported)\n- ValidationScope (re-exported)\n- interface ValueProvider<T = any> { provide, useValue }\n- Version (re-exported)\n- VERSION_METADATA (re-exported)\n- VERSION_NEUTRAL (re-exported)\n- const versioningManager: VersioningManager;\n- class VersioningManager { configure(), getOptions(), extractVersion(), stripVersionFromUri(), path, version, stripVersionFromPath(), matchVersion(), buildVer...\n- type VersioningOptions\n- const VersioningType: { readonly URI: \"uri\"; readonly HEADER: \"header\"; readonly MEDIA_TYPE: \"media\"; readonly CUSTOM: \"custom\"; };\n- VersionValue (re-exported)\n- function withCircuitBreaker<T>(name: string, action: () => Promise<T>, options?: CircuitBreakerOptions): () => Promise<T>;\n- interface WorkerInfo { id, worker, status, startedAt, respawnCount, lastError? }\n- WsArgumentsHost (re-exported)\n- ZodSchema (re-exported)\n- ZodValidationPipe (re-exported)\n\n### orbit-common\n_@galaxy-stack/orbit-common@0.2.0 \u2014 162 exported symbols, copied from its dist/*.d.ts._\n\n- interface Abstract<T = any> extends Function { prototype }\n- const All: (path?: string) => MethodDecorator;\n- const APP_ENHANCER_TOKENS: readonly AppEnhancerToken[];\n- const APP_FILTER = \"APP_FILTER\";\n- const APP_GUARD = \"APP_GUARD\";\n- const APP_INTERCEPTOR = \"APP_INTERCEPTOR\";\n- const APP_PIPE = \"APP_PIPE\";\n- type AppEnhancerToken\n- function applySecureHeaderRecord(response: Response, secure: Record<string, string>): Response;\n- function applyTransforms<T extends object>(instance: T): T;\n- interface ArgumentMetadata { type, metatype?, data? }\n- interface ArgumentsHost { getArgs(), getArgByIndex(), getType(), switchToHttp() }\n- class BadGatewayException extends HttpException\n- class BadRequestException extends HttpException\n- interface BeforeApplicationShutdown { beforeApplicationShutdown() }\n- const Body: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- function buildSecureHeaders(options?: SecureHeaderOptions): Record<string, string>;\n- const CACHE_MANAGER = \"CACHE_MANAGER\";\n- interface CallHandler<T = any> { handle() }\n- interface CanActivate<TContext = ExecutionContext> { canActivate() }\n- function Catch(...exceptions: Type<any>[]): ClassDecorator;\n- const COMMON_METADATA_KEYS: { readonly INJECTABLE: \"orbit:injectable\"; readonly SCOPE: \"orbit:scope\"; readonly CONTROLLER: \"orbit:controller\"; readonly CONTR...\n- class ConflictException extends HttpException\n- function Controller(prefixOrOptions?: string | ControllerOptions): ClassDecorator;\n- interface ControllerOptions { path?, host? }\n- function createParamDecorator<T = any>(factory: ParamDecoratorFactory<T>): (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- function createZodDto<T extends ZodSchema>(schema: T): { new (data?: any): any; schema: T; };\n- function DefaultValue(defaultVal: any): PropertyDecorator;\n- class DefaultValuePipe<T = any> implements PipeTransform<T | undefined, T> { transform() }\n- const Delete: (path?: string) => MethodDecorator;\n- interface DynamicModule extends ModuleMetadata { module, global? }\n- interface ExceptionFilter<T = any> { catch() }\n- interface ExecutionContext extends ArgumentsHost { getRequest(), getResponse(), getHandler(), getClass(), switchToHttp() }\n- function FileInterceptor(fieldName?: string): Type<OrbitInterceptor>;\n- class ForbiddenException extends HttpException\n- function forwardRef<T>(fn: () => T): ForwardReference<T>;\n- interface ForwardReference<T = any> { forwardRef }\n- class GatewayTimeoutException extends HttpException\n- const Get: (path?: string) => MethodDecorator;\n- function getCatchExceptions(target: Type): Type<any>[];\n- function getFilters(target: Object, propertyKey?: string | symbol): (Type<ExceptionFilter> | ExceptionFilter)[];\n- function getGuards(target: Object, propertyKey?: string | symbol): (GuardClass | CanActivate)[];\n- function getHeaders(target: Object, propertyKey: string | symbol): Record<string, string>;\n- function getHttpCode(target: Object, propertyKey: string | symbol): number | undefined;\n- function getInterceptors(target: Object, propertyKey?: string | symbol): (Type<OrbitInterceptor> | OrbitInterceptor)[];\n- function getMetadata<T = any>(metadataKey: any, target: any): T | undefined;\n- function getParamMetadata(target: Object, propertyKey: string | symbol): ParamMetadata[];\n- function getPipes(target: Object, propertyKey?: string | symbol): (Type<PipeTransform> | PipeTransform)[];\n- function getRedirect(target: Object, propertyKey: string | symbol): { url: string; statusCode: number; } | undefined;\n- function getRender(target: Object, propertyKey: string | symbol): string | undefined;\n- function getRouteParamMetadata(target: Object, methodName: string | symbol): import(\"./params.decorator\").ParamMetadata[];\n- function Global(): ClassDecorator;\n- class GoneException extends HttpException\n- type GuardClass\n- const GUARDS_METADATA = \"orbit:guards\";\n- const Head: (path?: string) => MethodDecorator;\n- function Header(name: string, value: string): MethodDecorator;\n- const HEADER_KEY = \"orbit:headers\";\n- const Headers: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- function HostParam(property?: string): ParameterDecorator;\n- const HTTP_CODE_KEY = \"orbit:http-code\";\n- interface HttpArgumentsHost { getRequest(), getResponse(), getNext() }\n- function HttpCode(statusCode: number): MethodDecorator;\n- class HttpException extends Error { getResponse(), getStatus(), toJSON() }\n- type HttpMethod\n- function Inject(token: InjectionToken): ParameterDecorator;\n- function Injectable(options?: { scope?: 'DEFAULT' | 'REQUEST' | 'TRANSIENT' | string; }): ClassDecorator;\n- type InjectionToken\n- class InternalServerErrorException extends HttpException\n- const Ip: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- function isAppEnhancerToken(token: unknown): token is AppEnhancerToken;\n- function isForwardReference<T = any>(ref: any): ref is ForwardReference<T>;\n- class MethodNotAllowedException extends HttpException\n- interface MiddlewareConfigProxy { forRoutes(), exclude() }\n- interface MiddlewareConsumer { apply() }\n- function Module(metadata: ModuleMetadata): ClassDecorator;\n- type ModuleImport\n- interface ModuleMetadata { imports?, controllers?, providers?, exports?, global? }\n- type NestInterceptor\n- interface NestMiddleware { use() }\n- interface NestModule { configure() }\n- class NotAcceptableException extends HttpException\n- class NotFoundException extends HttpException\n- class NotImplementedException extends HttpException\n- interface OnApplicationBootstrap { onApplicationBootstrap() }\n- interface OnApplicationShutdown { onApplicationShutdown() }\n- interface OnModuleDestroy { onModuleDestroy() }\n- interface OnModuleInit { onModuleInit() }\n- function Optional(): ParameterDecorator;\n- const Options: (path?: string) => MethodDecorator;\n- interface OrbitInterceptor<T = any, R = any> { intercept() }\n- const Param: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- type ParamDecoratorFactory\n- interface ParamMetadata { type, data?, index, metatype?, factory?, hostParam?, pipes? }\n- type ParamPipe\n- enum ParamType\n- class ParseArrayPipe implements PipeTransform<string | any[], any[]> { transform() }\n- class ParseBoolPipe implements PipeTransform<string | boolean, boolean> { transform() }\n- class ParseEnumPipe<T extends Record<string, any>> implements PipeTransform<string, string | number> { transform() }\n- class ParseFloatPipe implements PipeTransform<string, number> { transform() }\n- class ParseIntPipe implements PipeTransform<string, number> { transform() }\n- class ParseUUIDPipe implements PipeTransform<string, string> { transform() }\n- const Patch: (path?: string) => MethodDecorator;\n- class PayloadTooLargeException extends HttpException\n- interface PipeTransform<T = any, R = any> { transform() }\n- const Post: (path?: string) => MethodDecorator;\n- const Put: (path?: string) => MethodDecorator;\n- const Query: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- function Redirect(url?: string, statusCode?: number): MethodDecorator;\n- const REDIRECT_KEY = \"orbit:redirect\";\n- class Reflector { get(), getAll(), getAllAndOverride(), getAllAndMerge(), getMetadata(), getOwnMetadata(), defineMetadata(), hasMetadata(), getConstructorPar...\n- function Render(template: string): MethodDecorator;\n- const RENDER_KEY = \"orbit:render\";\n- const Req: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- const Request: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- const REQUEST = \"REQUEST\";\n- enum RequestMethod\n- const Res: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- const Response: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- interface RouteInfo { path, method? }\n- type RouteInfoOrController\n- interface RpcArgumentsHost { getData(), getContext() }\n- enum Scope\n- interface SecureHeaderOptions { hsts?, maxAge?, includeSubDomains?, preload?, frameguard?, noSniff?, referrerPolicy?, crossOriginOpenerPolicy?, crossOriginRe...\n- class ServiceUnavailableException extends HttpException\n- const Session: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- function SetMetadata<K = string, V = any>(metadataKey: K, metadataValue: V): ClassDecorator & MethodDecorator;\n- function ToArray(): PropertyDecorator;\n- function ToBoolean(): PropertyDecorator;\n- function ToDate(): PropertyDecorator;\n- function ToFloat(): PropertyDecorator;\n- function ToInt(): PropertyDecorator;\n- function ToLowerCase(): PropertyDecorator;\n- function ToNumber(): PropertyDecorator;\n- function ToUpperCase(): PropertyDecorator;\n- function Transform(transformFn: TransformFn, options?: TransformOptions): PropertyDecorator;\n- const TRANSFORM_METADATA: unique symbol;\n- interface TransformFn\n- interface TransformOptions { toClassOnly?, toPlainOnly?, groups? }\n- function Trim(): PropertyDecorator;\n- class TrimPipe implements PipeTransform<string, string> { transform() }\n- interface Type<T = any> extends Function { new() }\n- class UnauthorizedException extends HttpException\n- class UnprocessableEntityException extends HttpException\n- class UnsupportedMediaTypeException extends HttpException\n- const UploadedFile: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- const UploadedFiles: (data?: any, ...pipes: ParamPipe[]) => ParameterDecorator;\n- function UseFilters(...filters: (Type<ExceptionFilter> | ExceptionFilter)[]): MethodDecorator & ClassDecorator;\n- function UseGuards(...guards: (GuardClass | CanActivate)[]): MethodDecorator & ClassDecorator;\n- function UseInterceptors(...interceptors: (Type<OrbitInterceptor> | OrbitInterceptor)[]): MethodDecorator & ClassDecorator;\n- function UsePipes(...pipes: (Type<PipeTransform> | PipeTransform)[]): MethodDecorator & ClassDecorator;\n- class ValidationPipe implements PipeTransform { transform() }\n- interface ValidationPipeOptions { transform?, whitelist?, forbidNonWhitelisted?, disableErrorMessages?, errorHttpStatusCode?, exceptionFactory?, schema?, sco...\n- type ValidationScope\n- function Version(version: VersionValue): MethodDecorator & ClassDecorator;\n- const VERSION_METADATA = \"versioning:version\";\n- const VERSION_NEUTRAL: unique symbol;\n- type VersionValue\n- function withSecureHeaders(response: Response, options?: SecureHeaderOptions): Response;\n- interface WsArgumentsHost { getData(), getClient(), getPattern() }\n- interface ZodSchema { safeParse(), success, data?, error? }\n- class ZodValidationPipe implements PipeTransform { scope?, transform() }\n\n### orbit-database\n_@galaxy-stack/orbit-database@0.1.11 \u2014 29 exported symbols, copied from its dist/*.d.ts._\n\n- abstract class BaseRepository<T> implements Repository<T> { findAll(), findOne(), findBy(), create(), update(), delete(), count() }\n- class BunDataSource implements DataSource { initialize(), destroy(), registerTable(), getRepository(), transaction(), query(), getDrizzle(), getClient() }\n- function Column(options?: ColumnOptions): PropertyDecorator;\n- const COLUMN_METADATA = \"database:columns\";\n- interface ColumnMetadata { name, type, nullable?, primary?, unique?, default? }\n- interface ColumnOptions { name?, type?, nullable?, unique?, default?, primary? }\n- function createDataSource(options: DatabaseModuleOptions): BunDataSource;\n- const DATA_SOURCE: unique symbol;\n- const DATABASE_OPTIONS: unique symbol;\n- interface DatabaseFeatureOptions { entities, tables }\n- class DatabaseModule { forRoot(), isGlobal?, forRootAsync(), forFeature() }\n- interface DatabaseModuleAsyncOptions { imports?, useFactory, inject?, isGlobal? }\n- interface DatabaseModuleOptions { type, url?, host?, port?, database?, username?, password?, ssl?, pool?, logging? }\n- interface DataSource { isInitialized, initialize(), destroy(), getRepository(), transaction(), query() }\n- class DrizzleRepository<T> extends BaseRepository<T> { findAll(), findOne(), findBy(), create(), update(), delete(), count(), getQueryBuilder(), getRawDb(), ...\n- function Entity(options?: EntityOptions | string): ClassDecorator;\n- const ENTITY_METADATA = \"database:entity\";\n- interface EntityMetadata { name, tableName, columns, primaryKey? }\n- interface EntityOptions { name? }\n- function InjectRepository(entity: any): ParameterDecorator;\n- interface PoolOptions { min?, max?, idleTimeoutMs?, acquireTimeoutMs? }\n- const PRIMARY_KEY_METADATA = \"database:primaryKey\";\n- function PrimaryGeneratedColumn(type?: 'increment' | 'uuid'): PropertyDecorator;\n- function PrimaryKey(): PropertyDecorator;\n- interface Repository<T> { findAll(), findOne(), findBy(), create(), update(), delete(), count() }\n- const REPOSITORY_METADATA = \"database:repository\";\n- function Transactional(options?: TransactionOptions): MethodDecorator;\n- const TRANSACTIONAL_METADATA = \"database:transactional\";\n- interface TransactionOptions { isolationLevel?, readOnly? }\n\n### orbit-security\n_@galaxy-stack/orbit-security@0.1.11 \u2014 41 exported symbols, copied from its dist/*.d.ts._\n\n- class ApiKeyManager { generate(), key, metadata, validate(), rotate(), revoke(), list(), get(), onRotation(), createMiddleware() }\n- interface ApiKeyMetadata { id, name, prefix, hash, createdAt, expiresAt?, lastUsedAt?, scopes?, metadata? }\n- interface ApiKeyOptions { prefix?, length?, charset?, expiresIn?, hashAlgorithm? }\n- class ApiKeyRotationScheduler { schedule(), cancel(), cancelAll() }\n- interface ApiKeyValidation { valid, key?, error? }\n- interface ContentSecurityPolicyOptions { directives?, reportOnly? }\n- function createApiKeyManager(options?: ApiKeyOptions): ApiKeyManager;\n- const CRYPTO_UTILS: unique symbol;\n- class CryptoUtils { randomBytes(), randomUUID(), hash(), hmac(), verifyHmac(), timingSafeEqual(), encrypt(), ciphertext, iv, tag?, decrypt(), generateSecret(...\n- const CSRF_MIDDLEWARE: unique symbol;\n- interface CsrfCookieOptions { name?, path?, httpOnly?, secure?, sameSite?, maxAge? }\n- class CsrfException extends HttpException\n- class CsrfMiddleware { use(), generateToken() }\n- interface CsrfOptions { cookie?, ignoreMethods?, getToken?, sessionKey? }\n- function detectSqlInjection(str: string): boolean;\n- function detectXss(str: string): boolean;\n- function escapeHtml(str: string): string;\n- type HashAlgorithm\n- const HELMET_MIDDLEWARE: unique symbol;\n- class HelmetMiddleware { use(), getHeaders() }\n- interface HelmetOptions { contentSecurityPolicy?, crossOriginEmbedderPolicy?, policy, crossOriginOpenerPolicy?, crossOriginResourcePolicy?, dnsPrefetchContro...\n- interface HstsOptions { maxAge?, includeSubDomains?, preload? }\n- function rateLimit(options?: RateLimitOptions): SlidingWindowRateLimiter;\n- interface RateLimitInfo { limit, current, remaining, resetTime }\n- interface RateLimitOptions { windowMs?, maxRequests?, keyGenerator?, skipFailedRequests?, skipSuccessfulRequests?, message?, statusCode?, headers?, onLimitRe...\n- type ReferrerPolicy\n- class SanitizationPipe { transform() }\n- function sanitizeHtml(str: string, options?: SanitizerOptions): string;\n- function sanitizeObject<T extends Record<string, unknown>>(obj: T, options?: SanitizerOptions): T;\n- interface SanitizerOptions { stripHtml?, escapeHtml?, trimWhitespace?, normalizeWhitespace?, maxLength?, allowedTags?, allowedAttributes? }\n- function sanitizeString(str: string, options?: SanitizerOptions): string;\n- const SECURITY_MODULE_OPTIONS: unique symbol;\n- class SecurityModule { forRoot(), forRootAsync(), imports?, useFactory, inject?, isGlobal? }\n- interface SecurityModuleOptions { helmet?, csrf?, isGlobal? }\n- class SlidingWindowRateLimiter { getInfo(), increment(), reset(), destroy(), createMiddleware() }\n- class SqlInjectionPipe { transform() }\n- function stripHtml(str: string): string;\n- function tokenBucket(options?: RateLimitOptions): TokenBucketRateLimiter;\n- class TokenBucketRateLimiter { consume(), getInfo(), createMiddleware() }\n- function unescapeHtml(str: string): string;\n- class XssPipe { transform() }\n\n### orbit-throttler\n_@galaxy-stack/orbit-throttler@0.1.11 \u2014 26 exported symbols, copied from its dist/*.d.ts._\n\n- function encodeRespCommand(args: string[]): string;\n- interface ParsedRedisUrl { host, port, password?, db? }\n- function parseRedisUrl(url: string | undefined): ParsedRedisUrl | null;\n- class RespParser { append(), parse(), parseAll(), reset() }\n- type RespValue\n- function SkipThrottle(skip?: boolean): MethodDecorator & ClassDecorator;\n- function Throttle(limit: number, ttl: number): MethodDecorator & ClassDecorator;\n- const THROTTLE_METADATA = \"throttle:options\";\n- const THROTTLE_SKIP_METADATA = \"throttle:skip\";\n- interface ThrottleOptions { limit?, ttl? }\n- const THROTTLER_GUARD: unique symbol;\n- const THROTTLER_OPTIONS: unique symbol;\n- const THROTTLER_STORAGE: unique symbol;\n- interface ThrottlerAsyncOptions { imports?, useFactory, inject? }\n- interface ThrottlerContext { getRequest(), getResponse(), getHandler(), getClass() }\n- class ThrottlerException extends HttpException { retryAfter, toJSON() }\n- class ThrottlerGuard { canActivate(), reset(), getStorage() }\n- class ThrottlerMemoryStorage implements ThrottlerStorage { increment(), get(), reset(), cleanup(), destroy() }\n- class ThrottlerModule { forRoot(), forRootAsync() }\n- interface ThrottlerModuleOptions extends ThrottlerOptions { storage?, errorMessage? }\n- interface ThrottlerOptions { ttl, limit, ignoreUserAgents?, skipIf?, getTracker? }\n- interface ThrottlerRedisOptions { host?, port?, password?, db?, keyPrefix?, url? }\n- class ThrottlerRedisStorage implements ThrottlerStorage { connect(), handleData(), increment(), get(), reset(), disconnect() }\n- interface ThrottlerRequest { ip?, headers?, url?, method? }\n- interface ThrottlerStorage { increment(), get(), reset() }\n- interface ThrottlerStorageRecord { totalHits, expiresAt, isBlocked, timeToExpire }\n\n### orbit-graphql\n_@galaxy-stack/orbit-graphql@0.1.16 \u2014 82 exported symbols, copied from its dist/*.d.ts._\n\n- function aliasLimit(maxAliases: number): (context: ValidationContext) => ASTVisitor;\n- function Args(): ParameterDecorator;\n- const ARGS_METADATA = \"graphql:args\";\n- const ARGS_TYPE_METADATA = \"graphql:argsType\";\n- interface ArgsOptions { name?, type?, nullable?, defaultValue?, description? }\n- function ArgsType(options?: TypeOptions): ClassDecorator;\n- function blockIntrospection(): (context: ValidationContext) => ASTVisitor;\n- function complexityLimit(options: ComplexityOptions): (context: ValidationContext) => ASTVisitor;\n- interface ComplexityOptions { maxComplexity, defaultFieldCost?, defaultListFactor?, fieldCosts?, listFactors? }\n- const Context: (options?: ArgsOptions | string) => ParameterDecorator;\n- const CONTEXT_METADATA = \"graphql:context\";\n- function createDataLoader<K, V>(batchFn: (keys: K[]) => Promise<(V | Error)[]>, options?: Omit<DataLoaderOptions<K, V>, 'batchFn'>): DataLoader<K, V>;\n- function createDataLoaderContext(): DataLoaderContext;\n- function createSubscriptionServer(options: WebSocketServerOptions): GraphQLWebSocketServer;\n- class DataLoader<K, V> { load(), loadMany(), clear(), clearAll(), prime() }\n- const DATALOADER_METADATA = \"graphql:dataloader\";\n- interface DataLoaderConfig\n- class DataLoaderContext { registerLoader(), getLoader(), clearAll() }\n- interface DataLoaderFactory<K = any, V = any>\n- interface DataLoaderOptions<K, V> { batchFn, cacheKeyFn?, cache?, maxBatchSize?, batchScheduleFn? }\n- const DEFAULT_GRAPHQL_SECURITY: Required<Omit<GraphQLSecurityOptions, 'fieldCosts' | 'listFactors' | 'disableIntrospection'>>;\n- function depthLimit(maxDepth: number): (context: ValidationContext) => ASTVisitor;\n- const ENUM_METADATA = \"graphql:enum\";\n- function Field(): PropertyDecorator;\n- const FIELD_METADATA = \"graphql:field\";\n- interface FieldMetadata extends FieldOptions { propertyKey, typeFn?, isArray?, designType? }\n- interface FieldOptions { name?, description?, nullable?, defaultValue?, deprecationReason?, complexity? }\n- const Float: unique symbol;\n- function getParamsMetadata(target: any, methodName: string): ParamMetadata[];\n- const GRAPHQL_OPTIONS: unique symbol;\n- const GRAPHQL_SCHEMA: unique symbol;\n- const GraphQLDateTime: GraphQLScalarType<Date | null, string>;\n- class GraphQLHandler { getSchema(), handle() }\n- class GraphQLModule { forRoot(), forRootAsync() }\n- interface GraphQLModuleAsyncOptions { imports?, useFactory, inject?, resolvers? }\n- interface GraphQLModuleOptions { autoSchemaFile?, secureHeaders?, security?, sortSchema?, playground?, introspection?, path?, context?, request, formatError?...\n- interface GraphQLSecurityOptions { maxDepth?, maxComplexity?, fieldCosts?, listFactors?, maxAliases?, disableIntrospection? }\n- class GraphQLWebSocketServer { handleConnection() }\n- const ID: unique symbol;\n- const Info: (options?: ArgsOptions | string) => ParameterDecorator;\n- const INFO_METADATA = \"graphql:info\";\n- const INPUT_TYPE_METADATA = \"graphql:inputType\";\n- function InputType(options?: TypeOptions): ClassDecorator;\n- const Int: unique symbol;\n- const INTERFACE_TYPE_METADATA = \"graphql:interfaceType\";\n- function InterfaceType(options?: TypeOptions): ClassDecorator;\n- function Loader(loaderName: string): ParameterDecorator;\n- function Mutation(): MethodDecorator;\n- const MUTATION_METADATA = \"graphql:mutation\";\n- interface MutationOptions extends QueryOptions\n- const OBJECT_TYPE_METADATA = \"graphql:objectType\";\n- function ObjectType(options?: TypeOptions): ClassDecorator;\n- interface ParamMetadata { index, type, options? }\n- const Parent: (options?: ArgsOptions | string) => ParameterDecorator;\n- const PARENT_METADATA = \"graphql:parent\";\n- class PubSub implements PubSubEngine { publish(), subscribe(), unsubscribe(), asyncIterator() }\n- interface PubSubEngine { publish(), subscribe(), unsubscribe(), asyncIterator() }\n- function Query(): MethodDecorator;\n- const QUERY_METADATA = \"graphql:query\";\n- interface QueryOptions { name?, description?, nullable?, deprecationReason?, complexity? }\n- function registerEnumType<T extends object>(enumType: T, options: { name: string; description?: string; valuesMap?: Record<keyof T, { description?: string; d...\n- const RESOLVE_FIELD_METADATA = \"graphql:resolveField\";\n- function ResolveField(): MethodDecorator;\n- interface ResolveFieldOptions { name?, description?, nullable?, complexity? }\n- function Resolver(): ClassDecorator;\n- const RESOLVER_METADATA = \"graphql:resolver\";\n- const RESOLVER_NAME_METADATA = \"graphql:resolverName\";\n- interface ResolverMethodMetadata { methodName, typeFn?, options }\n- interface ResolverOptions { isAbstract? }\n- const Root: (options?: ArgsOptions | string) => ParameterDecorator;\n- const ROOT_METADATA = \"graphql:root\";\n- class SchemaBuilder { addResolver(), build(), schemaGraph() }\n- interface SchemaGraph { nodes, edges }\n- interface SchemaGraphEdge { from, to, via }\n- interface SchemaGraphNode { name, kind, fields, type }\n- function Subscription(): MethodDecorator;\n- const SUBSCRIPTION_METADATA = \"graphql:subscription\";\n- type SubscriptionHandler\n- interface SubscriptionOptions extends QueryOptions { filter?, resolve? }\n- interface TypeOptions { name?, description?, isAbstract?, interfaces? }\n- interface WebSocketServerOptions { schema, context?, request, socket, onConnect?, onDisconnect?, keepAlive? }\n- function withFilter<T, TContext = any>(asyncIteratorFn: (rootValue: any, args: any, context: TContext, info: any) => AsyncIterator<T>, filterFn: (payload: T,...\n\n### orbit-validation\n_@galaxy-stack/orbit-validation@0.1.12 \u2014 21 exported symbols, copied from its dist/*.d.ts._\n\n- applyTransforms (re-exported)\n- createZodDto (re-exported)\n- DefaultValue (re-exported)\n- ToArray (re-exported)\n- ToBoolean (re-exported)\n- ToDate (re-exported)\n- ToFloat (re-exported)\n- ToInt (re-exported)\n- ToLowerCase (re-exported)\n- ToNumber (re-exported)\n- ToUpperCase (re-exported)\n- Transform (re-exported)\n- TRANSFORM_METADATA (re-exported)\n- TransformFn (re-exported)\n- TransformOptions (re-exported)\n- Trim (re-exported)\n- ValidationPipe (re-exported)\n- ValidationPipeOptions (re-exported)\n- ValidationScope (re-exported)\n- ZodSchema (re-exported)\n- ZodValidationPipe (re-exported)\n\n### orbit-microservices\n_@galaxy-stack/orbit-microservices@0.1.11 \u2014 36 exported symbols, copied from its dist/*.d.ts._\n\n- function Client(options?: ClientOptions): PropertyDecorator;\n- const CLIENT_METADATA: unique symbol;\n- interface ClientAsyncRegistration { name, useFactory, transport?, options?, inject? }\n- interface ClientOptions { transport?, options?, host?, port? }\n- abstract class ClientProxy { connect(), close(), send(), emit() }\n- interface ClientRegistration { name, transport?, options?, host?, port? }\n- class ClientsModule { register(), registerAsync() }\n- interface Closeable { close() }\n- function Ctx(): ParameterDecorator;\n- interface CustomTransportStrategy extends Closeable { listen() }\n- function EventPattern<T = string>(pattern: T): MethodDecorator;\n- function getTransport(transport: Transport): { server: any; client: any; } | undefined;\n- function GrpcMethod(service?: string, method?: string): MethodDecorator;\n- function GrpcStreamMethod(service?: string, method?: string): MethodDecorator;\n- interface IncomingMessage<T = any> { pattern, data, id? }\n- interface MessageContext { getPattern(), getData(), getArgs() }\n- interface MessageHandler<TData = any, TResult = any>\n- function MessagePattern<T = string>(pattern: T): MethodDecorator;\n- class MicroserviceFactory { create() }\n- interface MicroserviceOptions { transport?, options? }\n- interface OutgoingMessage<T = any> { response, id?, err?, isDisposed? }\n- interface PacketId { id }\n- const PATTERN_HANDLER_METADATA: unique symbol;\n- const PATTERN_METADATA: unique symbol;\n- interface PatternMetadata { pattern, isEventHandler?, transport? }\n- function Payload(property?: string): ParameterDecorator;\n- interface PayloadOptions { type? }\n- interface ReadPacket<T = any> { pattern, data }\n- interface RedisOptions extends TransportOptions { host?, port?, password?, db? }\n- function registerTransport(transport: Transport, serverClass: new (options?: any) => Server, clientClass: new (options?: any) => ClientProxy): void;\n- abstract class Server implements CustomTransportStrategy { listen(), close(), addHandler(), getHandlers(), getHandlerByPattern() }\n- interface TcpOptions extends TransportOptions { host?, port? }\n- enum Transport\n- const TRANSPORT_METADATA: unique symbol;\n- interface TransportOptions { host?, port?, retryAttempts?, retryDelay? }\n- interface WritePacket<T = any> { err?, response?, isDisposed? }\n\n### orbit-swagger\n_@galaxy-stack/orbit-swagger@0.1.12 \u2014 58 exported symbols, copied from its dist/*.d.ts._\n\n- const API_BEARER_AUTH_METADATA = \"swagger:bearerAuth\";\n- const API_BODY_METADATA = \"swagger:body\";\n- const API_EXCLUDE_METADATA = \"swagger:exclude\";\n- const API_OPERATION_METADATA = \"swagger:operation\";\n- const API_PARAM_METADATA = \"swagger:param\";\n- const API_PROPERTY_METADATA = \"swagger:property\";\n- const API_RESPONSE_METADATA = \"swagger:response\";\n- const API_SECURITY_METADATA = \"swagger:security\";\n- const API_TAGS_METADATA = \"swagger:tags\";\n- function ApiBadRequestResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiBearerAuth(name?: string): ClassDecorator & MethodDecorator;\n- function ApiBody(options: ApiBodyOptions): MethodDecorator;\n- interface ApiBodyOptions { description?, required?, type?, isArray?, schema? }\n- function ApiCreatedResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiExcludeController(): ClassDecorator;\n- function ApiExcludeEndpoint(): MethodDecorator;\n- function ApiForbiddenResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiInternalServerErrorResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiNotFoundResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiOkResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- function ApiOperation(options: ApiOperationOptions): MethodDecorator;\n- interface ApiOperationOptions { summary?, description?, operationId?, deprecated? }\n- function ApiParam(options: ApiParamOptions): MethodDecorator;\n- interface ApiParamOptions { name, description?, required?, type?, enum?, example?, in? }\n- function ApiProperty(options?: ApiPropertyOptions): PropertyDecorator;\n- function ApiPropertyOptional(options?: Omit<ApiPropertyOptions, 'required'>): PropertyDecorator;\n- interface ApiPropertyOptions { description?, required?, type?, isArray?, enum?, default?, example?, minimum?, maximum?, minLength?, maxLength?, pattern?, nul...\n- function ApiQuery(options: ApiQueryOptions): MethodDecorator;\n- interface ApiQueryOptions extends Omit<ApiParamOptions, 'in'>\n- function ApiResponse(options: ApiResponseOptions): MethodDecorator;\n- interface ApiResponseOptions { status, description?, type?, isArray?, schema? }\n- function ApiSecurity(name: string, scopes?: string[]): ClassDecorator & MethodDecorator;\n- function ApiTags(...tags: string[]): ClassDecorator & MethodDecorator;\n- function ApiUnauthorizedResponse(options?: Omit<ApiResponseOptions, 'status'>): MethodDecorator;\n- class DocumentBuilder { setTitle(), setDescription(), setVersion(), setTermsOfService(), setContact(), setLicense(), addServer(), setExternalDoc(), addTag(),...\n- interface OpenAPIComponents { schemas?, responses?, parameters?, requestBodies?, headers?, securitySchemes? }\n- interface OpenAPIDocument { openapi, info, servers?, paths, components?, security?, tags?, externalDocs? }\n- interface OpenAPIExample { summary?, description?, value?, externalValue? }\n- interface OpenAPIExternalDocs { description?, url }\n- interface OpenAPIHeader { description?, required?, schema? }\n- interface OpenAPIInfo { title, description?, termsOfService?, contact?, name?, url?, email?, license?, name, version }\n- interface OpenAPIMediaType { schema?, example?, examples? }\n- interface OpenAPIOAuthFlow { authorizationUrl?, tokenUrl?, refreshUrl?, scopes }\n- interface OpenAPIOAuthFlows { implicit?, password?, clientCredentials?, authorizationCode? }\n- interface OpenAPIOperation { operationId?, summary?, description?, tags?, parameters?, requestBody?, responses, security?, deprecated? }\n- interface OpenAPIParameter { name, in, description?, required?, deprecated?, schema?, example? }\n- interface OpenAPIPathItem { summary?, description?, get?, post?, put?, patch?, delete?, options?, head?, trace?, parameters? }\n- interface OpenAPIRequestBody { description?, required?, content }\n- interface OpenAPIResponse { description, headers?, content? }\n- interface OpenAPISchema { type?, format?, title?, description?, default?, nullable?, enum?, items?, properties?, required?, additionalProperties?, allOf?, on...\n- interface OpenAPISecurityRequirement\n- interface OpenAPISecurityScheme { type, description?, name?, in?, scheme?, bearerFormat?, flows?, openIdConnectUrl? }\n- interface OpenAPIServer { url, description?, variables?, default, enum? }\n- interface OpenAPITag { name, description?, externalDocs? }\n- interface SwaggerDocumentOptions { include?, exclude?, extraModels?, ignoreGlobalPrefix?, deepScanRoutes?, operationIdFactory? }\n- class SwaggerExplorer { exploreControllers() }\n- class SwaggerModule { createDocument(), setup(), getDocument() }\n- interface SwaggerModuleOptions { path?, useGlobalPrefix?, jsonDocumentUrl?, yamlDocumentUrl?, swaggerUiEnabled? }\n\n### Compiled against\n_Generated from: orbit-core@0.3.0, orbit-common@0.2.0, orbit-database@0.1.11, orbit-security@0.1.11, orbit-throttler@0.1.11, orbit-graphql@0.1.16, orbit-validation@0.1.12, orbit-microservices@0.1.11, orbit-swagger@0.1.12._\n\nIf a project installs a different version, the declarations of *that* install win for the delta. Call `orbit_environment` to see the difference in one call, then report a genuinely missing symbol as a knowledge gap instead of silently re-deriving the whole surface.";
 
 // src/knowledge.ts
 var KNOWLEDGE = [
   {
     id: "module-pattern",
     title: "Module pattern",
-    summary: "Organize features into@Module classes with imports/providers/controllers/exports.",
+    summary: "Organize features into @Module classes with imports/providers/controllers/exports.",
     content: `Every Orbit feature lives in a class decorated with @Module(). The module wires up its own controllers, providers, and child modules:
 
 \`\`\`ts
@@ -522,7 +574,7 @@ import { UserController } from './user.controller';
 import { UserService } from './user.service';
 
 @Module({
-  imports: [DatabaseModule.forRoot({ filename: 'app.db' })],
+  imports: [DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })],
   controllers: [UserController],
   providers: [UserService],
   exports: [UserService],
@@ -534,12 +586,14 @@ Rules:
 - providers list everything the module instantiates (services, repositories).
 - exports must list providers that other modules may inject.
 - imports list other modules (or dynamic modules such as CacheModule.forRoot(...)).
-- The root AppModule imports every feature module and nothing else.`
+- The root AppModule imports every feature module and nothing else.
+- Dynamic modules built from the same module class collide: the module scanner caches compiled modules by their \`module\` metatype, so two dynamic modules whose \`.module\` is the same class keep only the first one's providers (measured with DatabaseModule.forRoot + forFeature, and with two forFeature calls, still on orbit-core 0.3.0). See topic "pitfalls".
+- \`@Global()\` on a module class (from @galaxy-stack/orbit-core), or \`global: true\` on a dynamic module, exports its providers to every module in the tree transitively (measured on 0.3.0: a \`@Global()\` helper imported by a feature module resolved in the root module). Global enhancer providers use the \`APP_GUARD\` / \`APP_PIPE\` / \`APP_INTERCEPTOR\` / \`APP_FILTER\` tokens from orbit-core (see topic "recipes").`
   },
   {
     id: "controller-pattern",
     title: "Controller and route decorators",
-    summary: "@Controller for path prefix; @Get/@Post/@Put/@Patch/@Delete for routes; @Body/@Param/@Query for inputs.",
+    summary: "@Controller for the path prefix; @Get/@Post/@Put/@Patch/@Delete for routes; @Body/@Param/@Query from orbit-common for inputs.",
     content: `Controllers declare REST routes. Method argument decorators extract request data:
 
 \`\`\`ts
@@ -568,67 +622,134 @@ export class UserController {
 }
 \`\`\`
 
-Return values are serialized to JSON automatically. Throwing HttpException subclasses sets the status code.`
+- Route and DI decorators (\`Controller/Get/Post/Put/Patch/Delete/Module/Injectable/Inject/Optional/Scope\`) come from @galaxy-stack/orbit-core. Parameter/method decorators (\`Body/Param/Query/Headers/Req/Res/HttpCode/UsePipes/UseGuards/UseFilters/UseInterceptors/Catch\`) come from @galaxy-stack/orbit-common; on orbit-core 0.3.0 they are ALSO re-exported from @galaxy-stack/orbit-core (measured: \`core.Body === common.Body\`), so either import works there. On 0.2.4 and earlier importing \`Body\` from orbit-core throws \`Export named 'Body' not found\` \u2014 importing from orbit-common works on all versions.
+- Both \`@Controller('users')\` and \`@Controller('/users')\` match \`/users\`. Prefixing belongs on the controller path; Orbit has no \`app.setGlobalPrefix()\`.
+- Return values are serialized to JSON automatically. Throwing an HttpException subclass (or a common exception such as NotFoundException) sets the status code; see topic "pitfalls" for @HttpCode version differences.
+- \`@Res() res\` injects an \`OrbitResponse\` controller (\`status(code)\`, \`header(name, value)\`, \`setHeader\`, \`getHeader\`, \`removeHeader\`, \`json(body)\`, \`send(body)\`, \`end()\`, \`redirect(url, status?)\`, \`sent\`). Returning \`undefined\` after \`res.status(202)\` answers 202; returning a JSON object with \`@Res()\` answers 200 and only the headers set on \`res\` are merged (measured on 0.3.0). Method decorators \`@HttpCode(n)\`, \`@Header(name, value)\`, \`@Redirect(url?, statusCode?)\` and \`@Render(template)\` are re-exported from orbit-core on 0.3.0; \`@Render\` answers 501 unless a view engine is configured.
+- Use \`@Req() request: Request\` (orbit-common) plus \`@Inject(DATA_SOURCE)\` when a handler needs raw request data or the database.`
   },
   {
     id: "di-pattern",
     title: "Dependency injection",
-    summary: "@Injectable classes are resolved by constructor; three scopes: singleton (default), request, transient.",
-    content: `Mark providers with @Injectable() and inject them through constructor parameters:
+    summary: "@Injectable classes are resolved by constructor; scopes are DEFAULT, REQUEST and TRANSIENT \u2014 since orbit-core 0.3.0 REQUEST is per HTTP request (shared within one request, fresh across requests) and @Inject(REQUEST) resolves the Web Request.",
+    content: `Mark providers with @Injectable() and inject them through constructor parameters, or with @Inject(token) for string/symbol tokens:
 
 \`\`\`ts
-@Injectable({ scope: Scope.REQUEST }) // optional scoping
+import { Injectable, Inject, Scope } from '@galaxy-stack/orbit-core';
+import { DATA_SOURCE, BunDataSource } from '@galaxy-stack/orbit-database';
+
+@Injectable({ scope: Scope.DEFAULT }) // default: one instance per container
 export class UserService {
-  constructor(private readonly db: DatabaseService) {}
+  constructor(@Inject(DATA_SOURCE) private readonly db: BunDataSource) {}
 }
 \`\`\`
 
-Scope semantics:
-- singleton (default): one instance per application.
-- request: one instance per HTTP request.
-- transient: a new instance per injection site.
+Scope semantics measured on the published @galaxy-stack/orbit-core@0.3.0:
+- \`Scope.DEFAULT\` \u2014 one instance per container; repeated \`resolve()\` returns the same object. A DEFAULT provider that depends (directly or transitively) on a REQUEST-scoped provider becomes effectively REQUEST-scoped (\`Container.getEffectiveScope\`).
+- \`Scope.REQUEST\` \u2014 inside an HTTP request the container uses a per-request store (\`AsyncLocalStorage\`, entered by \`RequestHandler\`): the controller, its injected providers and \`@Inject(REQUEST)\` share one instance, and the next request gets a fresh one. Outside a request scope \`container.resolve()\` creates a fresh instance on each call.
+- \`Scope.TRANSIENT\` \u2014 a fresh instance on every injection / resolve.
 
-Register providers on a module; import that module elsewhere to gain access to its exported providers.`
+\`@Inject(REQUEST)\` works on 0.3.0: inside a request it resolves to the Web \`Request\` object (measured: \`request instanceof Request === true\` and the URL matched the request); outside a request scope resolving \`REQUEST\` throws "The REQUEST token is only available inside a request scope.". On 0.2.4 and earlier there was no per-request store \u2014 two \`resolve()\` calls in the same request returned different \`Scope.REQUEST\` instances \u2014 so keep request data as method arguments if the app must also run on those versions.
+
+- Constructor parameter types come from \`emitDecoratorMetadata\`. A project without that compiler option must use explicit \`@Inject(token)\` decorators.
+- \`@Optional()\` marks a parameter whose missing provider resolves to \`undefined\` (measured: no boot error for an unregistered optional dependency).
+- An unregistered class decorated with \`@Injectable()\` is auto-registered on first resolution (measured on 0.3.0: a controller injecting an unregistered \`@Injectable()\` service answered 200). An unregistered class WITHOUT \`@Injectable()\`, or an unknown token, throws \`No provider found for ...\` (measured: 500 / boot error). Register providers in a module and export them to share them across modules.
+- \`@Global()\` class modules (and dynamic modules with \`global: true\`) are visible transitively: a provider exported by a \`@Global()\` module resolves from any module in the tree (verified on 0.3.0).`
   },
   {
     id: "graphql-pattern",
     title: "GraphQL resolvers and security",
-    summary: "@Resolver/@Query/@Mutation build the schema; GraphQLModule.forRoot({ security }) enables depth/complexity/alias/introspection guards.",
-    content: `Define resolvers with class decorators; Orbit generates the executable schema:
+    summary: "@Resolver/@Query/@Mutation build the schema; GraphQLModule provides GraphQLHandler but does not mount HTTP. orbit-graphql 0.1.16 fixes resolver DI, @ResolveField, @InputType naming and ID/Int/Float symbols; 0.1.15 and earlier had those traps.",
+    content: `GraphQLModule.forRoot() builds an executable schema and registers a \`GraphQLHandler\` provider. It does NOT attach HTTP routes itself \u2014 resolve the handler and forward \`/graphql\` requests from \`main.ts\`:
 
 \`\`\`ts
-import { Resolver, Query, Mutation, Args } from '@galaxy-stack/orbit-graphql';
+// app.module.ts
+import { Module } from '@galaxy-stack/orbit-core';
+import { GraphQLModule } from '@galaxy-stack/orbit-graphql';
+import { AppResolver } from './app.resolver';
+
+@Module({
+  imports: [
+    GraphQLModule.forRoot({
+      path: '/graphql',
+      playground: process.env.NODE_ENV !== 'production',
+      introspection: process.env.NODE_ENV !== 'production',
+      security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 },
+      resolvers: [AppResolver],
+    }),
+  ],
+})
+export class AppModule {}
+\`\`\`
+
+\`\`\`ts
+// main.ts \u2014 GraphQLModule does not mount itself
+import { OrbitFactory } from '@galaxy-stack/orbit-core';
+import type { GraphQLHandler } from '@galaxy-stack/orbit-graphql';
+import { AppModule } from './app.module';
+
+const app = await OrbitFactory.create(AppModule, { port: 3000, logger: true });
+const handler = await app.getContainer().resolve<GraphQLHandler>('GraphQLHandler');
+app.use(async (request, next) => {
+  if (new URL(request.url).pathname !== '/graphql') return next();
+  return handler.handle(request);
+});
+await app.listen();
+\`\`\`
+
+Resolver shape that works on published orbit-graphql@0.1.16:
+
+\`\`\`ts
+import { Resolver, Query, Mutation, Args, ObjectType, Field, InputType, ID } from '@galaxy-stack/orbit-graphql';
+
+@ObjectType()
+export class Greeting {
+  @Field(() => ID) id: string;   // exported ID/Int/Float symbols work on 0.1.16
+  @Field() message: string;
+}
+
+@InputType()                       // bare @InputType() keeps the class name: CreateGreetingInput
+export class CreateGreetingInput {
+  @Field() message: string;
+}
 
 @Resolver()
-export class UserResolver {
-  @Query(() => [User])
-  users() { return this.userService.list(); }
+export class AppResolver {
+  private readonly items: Greeting[] = [{ id: '1', message: 'Hello' }];
 
-  @Mutation(() => User)
-  createUser(@Args('input') input: CreateUserInput) {
-    return this.userService.create(input);
+  @Query(() => [Greeting])
+  greetings() { return this.items; }
+
+  @Mutation(() => Greeting)
+  createGreeting(@Args('input', { type: () => CreateGreetingInput }) input: CreateGreetingInput) {
+    const greeting = { id: String(this.items.length + 1), message: input.message };
+    this.items.push(greeting);
+    return greeting;
   }
 }
 \`\`\`
 
-Production hardening (built into GraphQLModule):
-
-\`\`\`ts
-GraphQLModule.forRoot({
-  introspection: process.env.NODE_ENV !== 'production',
-  security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 },
-})
-\`\`\`
-
-Rules run during validation before any resolver executes: depthLimit, complexityLimit (list fan-out multiplier), aliasLimit, blockIntrospection.`
+Measured behaviour and traps (orbit-graphql@0.1.16):
+- **HTTP is not mounted for you.** POST /graphql with \`{ query, variables }\` works only after the \`GraphQLHandler\` mount above. GET /graphql serves the GraphQL Playground HTML (200) while \`playground\` is enabled and answers 405 when it is false.
+- **Introspection off returns 400** \`"GraphQL introspection is disabled."\` when \`introspection: false\`.
+- **Defaults:** introspection true, playground true, secureHeaders true, and \`DEFAULT_GRAPHQL_SECURITY = { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 }\`. Limits run during validation before any resolver executes: \`depthLimit\`, \`complexityLimit\` (list fan-out multiplier), \`aliasLimit\`, \`blockIntrospection\`.
+- **Resolver DI works on 0.1.16 when resolvers are listed in \`GraphQLModule.forRoot({ resolvers: [...] })\`:** forRoot registers every entry as a provider, injects the resolved instances into the schema factory, and passes instances to \`buildSchema\` (a plain class you pass yourself to \`buildSchema\` is constructed with \`new\`, but forRoot-provided resolvers are container instances). Constructor injection resolved services from the resolver's own module and from imported modules (measured: resolver in forRoot + \`ProductModule\` exporting the service \u2192 \`listProduct\` returned the service-backed rows). Keep the \`= new Service()\` default if the resolver may also be instantiated outside DI. On 0.1.15 and earlier resolvers were constructed with \`new Resolver()\` and constructor DI was NOT injected.
+- **\`@ResolveField\` is wired on 0.1.16 for fields DECLARED on the \`@ObjectType\` with \`@Field()\`:** the resolver method replaces that field's resolver (measured: declared nullable \`label\` returned \`resolved:<id>\`). An undeclared field name is ignored. Resolver arguments are NOT added to the schema (querying \`args\` fails with \`Unknown argument\`), but \`@Parent()\` and \`@Loader()\` work. On 0.1.15 and earlier \`@ResolveField\` was not wired at all.
+- **\`@Field()\` without a type function:** on 0.1.16 \`design:type\` IS read \u2014 \`string\` \u2192 String, \`number\` \u2192 Float, \`boolean\` \u2192 Boolean, \`Date\` \u2192 DateTime (serialized ISO-8601, measured \`"2024-01-02T03:04:05.000Z"\`). Array properties are NOT turned into lists by \`design:type\` (measured: \`@Field() tags: string[]\` typed as String and failed on a list value) \u2014 write \`@Field(() => [String])\` or \`@Field(() => [SomeObjectType])\` explicitly. On 0.1.15 and earlier \`design:type\` was ignored and every untyped \`@Field()\` was String.
+- **Type functions:** \`() => SomeObjectType\`, \`() => [SomeObjectType]\`, \`() => ID\` / \`Int\` / \`Float\` (exported symbols work on 0.1.16), \`() => 'ID'\` / \`'Int'\` / \`'Float'\` string literals also work, and \`String\` / \`Number\` (Float) / \`Boolean\`. Passing the exported \`ID\` / \`Int\` / \`Float\` symbols crashed schema building on 0.1.15 (\`Reflect.getMetadata\` TypeError) \u2014 use the literals only if you must support <= 0.1.15.
+- **\`@InputType()\` naming on 0.1.16:** bare \`@InputType()\` keeps the class name (\`CreateGreetingInput\` \u2192 \`CreateGreetingInput\`), and \`@InputType('CreateGreeting')\` exposes exactly \`CreateGreeting\` (no suffix added). On 0.1.15 and earlier both appended \`Input\` (\`@InputType()\` on \`CreateXInput\` became \`CreateXInputInput\`, \`@InputType('CreateX')\` became \`CreateXInput\`).
+- **\`@Args('input', { type: () => CreateGreetingInput })\`** is required to expose an input object; \`@Args('id', { type: () => ID })\` is ID. \`@Args('text')\` with no type infers from \`design:paramtypes\` (String when unknown).
+- **Never give a resolver instance property the same name as a query/mutation method.** The builder dispatches \`resolver[metadata.methodName]\`; a same-named array property breaks the call. Keep storage under a different name (e.g. \`items\`).
+- **DataLoader:** use \`createDataLoader(batchFn)\` in \`loaders\` and \`@Loader('name') loader: DataLoader\`. The exported \`DataLoader\` class constructor expects an options object (\`new DataLoader({ batchFn })\`), so \`new DataLoader(batchFn)\` inside a loader factory does not work. Loader factories run per request.
+- **\`@Context()\`** receives \`{ request, loaders }\` (measured keys: \`request\`, \`loaders\`); \`@Loader\` resolves from that per-request context.`
   },
   {
     id: "validation-pattern",
     title: "Validation with Zod",
-    summary: "Bind a Zod schema with ZodValidationPipe (or ValidationPipe); @Body has no pipe argument.",
-    content: `Validate request payloads with Zod. The CLI installs zod@4; the framework pipes accept both the Zod v4 \`issues\` and the legacy v3 \`errors\` error shape.
+    summary: "Bind a Zod schema with ZodValidationPipe (or ValidationPipe) via @UsePipes or an inline parameter pipe; @HttpCode masking is fixed since orbit-core 0.2.4.",
+    content: `Validate request payloads with Zod. The CLI installs zod@4; both pipes accept the Zod v4 \`issues\` and the legacy v3 \`errors\` shape.
 
-Import sources: decorators \`Controller/Get/Post/Module\` and the pipe classes \`ValidationPipe/ZodValidationPipe\` come from \`@galaxy-stack/orbit-core\`; parameter and method decorators \`Body/Param/Query/HttpCode/UsePipes/UseGuards\` come from \`@galaxy-stack/orbit-common\`. Importing \`Body\` from orbit-core throws "Export named 'Body' not found".
+Import sources: route decorators \`Controller/Get/Post/Module\` and the pipe classes \`ValidationPipe/ZodValidationPipe\` come from @galaxy-stack/orbit-core; parameter and method decorators \`Body/Param/Query/HttpCode/UsePipes/UseGuards/UseFilters/Catch\` come from @galaxy-stack/orbit-common. On orbit-core 0.3.0 those decorators are also re-exported from @galaxy-stack/orbit-core, so importing \`Body\` from core works there; on 0.2.4 and earlier only @galaxy-stack/orbit-common exports them (\`Export named 'Body' not found\` from core). Importing from orbit-common works on every version.
 
 Simple handler \u2014 bind the schema to the pipe at method level:
 
@@ -642,119 +763,226 @@ const CreateMemberSchema = z.object({ name: z.string().min(2), email: z.string()
 @Controller('members')
 export class MembersController {
   @Post()
-  @UsePipes(new ZodValidationPipe(CreateMemberSchema))
+  @UsePipes(new ZodValidationPipe(CreateMemberSchema, 'body'))
   create(@Body() dto: z.infer<typeof CreateMemberSchema>) { return this.members.create(dto); }
 }
 \`\`\`
 
+Two pipes accept Zod schemas:
+- \`new ZodValidationPipe(schema, scope?)\` \u2014 throws \`BadRequestException("Validation failed: <path>: <message>")\`. \`scope\` is optional (\`'body' | 'query' | 'param' | 'custom'\` or an array); only argument kinds matching the scope are transformed.
+- \`new ValidationPipe({ schema, scope?, transform?, ... })\` \u2014 reads \`options.schema\` or \`metadata.metatype?.schema\` (\`createZodDto(schema)\` attaches \`.schema\`); \`transform\` defaults to true.
+
 Rules:
-- Do NOT write \`@Body(new ZodValidationPipe(...))\`: \`@Body\` accepts only a field name (\`@Body('name')\`).
-- \`@UsePipes\` is method/class level and runs for EVERY argument of the method. When a handler mixes a validated body with \`@Param\`/\`@Query\` strings, write one scoped pipe that checks \`metadata.type === 'body'\` and returns other argument kinds untouched.
-- **\`@HttpCode(n)\` masks failure statuses in \`@galaxy-stack/orbit-core\` <= 0.2.3.** The shipped build does
-  \`status: httpCode || response.status\`, so a handler decorated \`@HttpCode(201)\` answers **201** even when a pipe
-  rejected the body or \`ThrottlerGuard\` rejected the request \u2014 the body still carries \`400\`/\`429\` while the
-  status says success. Measured on 0.2.3: \`POST\` with a rejecting pipe and no \`@HttpCode\` -> **400**; the same
-  handler with \`@HttpCode(201)\` -> **201**; throttling on \`@Get()\` without \`@HttpCode\` -> \`200,200,429,429\`;
-  with \`@HttpCode\` -> all 201. The fix (\`response.status >= 400 ? response.status : httpCode\`) is already in
-  \`orbit-core/src/router/route-explorer.ts\` but is **not in the published 0.2.3 dist**. Workaround until it ships:
-  keep \`@HttpCode\` off any handler that can fail and return an explicit \`Response\` with the success status.
-  Do not conclude that \`ZodValidationPipe\` or \`ValidationPipe\` is broken \u2014 it is not. The earlier
-  "unreliable on Bun" note here was a misdiagnosis of exactly this symptom.
+- **Inline parameter pipes work on orbit-core 0.3.0 + orbit-common 0.2.0:** the parameter decorators take \`(data?, ...pipes)\`. \`@Body(undefined, new ZodValidationPipe(schema))\`, \`@Body('name', new ZodValidationPipe(nameSchema))\` and \`@Param('id', new ZodValidationPipe(idSchema))\` all validated correctly (measured: 200 valid, 400 \`Validation failed: ...\` invalid; \`@Body('name', pipe)\` received the property value, not the body). On 0.2.4 and earlier the parameter decorators accepted only the field name, so \`@Body(new ZodValidationPipe(...))\` passed the pipe instance as the data selector and silently disabled validation (measured on 0.3.0: the handler ran with \`undefined\`). Use \`@UsePipes\` at method/class level if the app must run on <= 0.2.4.
+- Do NOT write \`@Body(new ZodValidationPipe(schema))\`: the first argument is the field selector \u2014 a pipe there is treated as a field name and validation is skipped. To validate the whole body inline write \`@Body(undefined, new ZodValidationPipe(schema))\`.
+- \`@UsePipes\` is method/class level and runs for EVERY argument. When a handler mixes a validated body with \`@Param\`/\`@Query\` strings, pass the scope (\`new ZodValidationPipe(schema, 'body')\`) or write one pipe that checks \`metadata.type === 'body'\` and returns other kinds untouched.
+- **\`@HttpCode(n)\` masked failure statuses in @galaxy-stack/orbit-core <= 0.2.3:** the shipped build used \`status: httpCode || response.status\`, so a handler decorated \`@HttpCode(201)\` answered 201 even when a pipe rejected the body or \`ThrottlerGuard\` rejected the request. Measured on 0.2.3: a rejecting pipe without \`@HttpCode\` answered 400; the same handler with \`@HttpCode(201)\` answered 201; throttling answered \`200,200,429,429\` without \`@HttpCode\` and 201,201,201 with it.
+  **Fixed in 0.2.4 (still fixed in 0.3.0):** published \`orbit-core/dist/index.js\` computes \`const status = response.status >= 400 ? response.status : httpCode || response.status;\` \u2014 verify your install with \`orbit_environment\`. On 0.2.4+ use \`@HttpCode(201)\` normally; if you must support 0.2.3 or older, keep \`@HttpCode\` off any handler that can fail and return an explicit \`Response\` with the success status. Do not conclude that \`ZodValidationPipe\` or \`ValidationPipe\` is broken \u2014 it is not; the earlier "unreliable on Bun" note was a misdiagnosis of exactly this symptom.
 - Invalid input returns 400 through \`BadRequestException\`.`
   },
   {
     id: "security-checklist",
     title: "Security checklist",
-    summary: "Helmet headers, CSRF, rate limiting, validation, GraphQL query limits, JWT auth.",
-    content: `Minimum hardening for an Orbit backend:
+    summary: "Built-in secure headers, SecurityModule caveats, rate limiting, validation, GraphQL limits, AuthGuard wiring, sanitizers \u2014 verified against orbit-core@0.3.0, orbit-security@0.1.11, orbit-throttler@0.1.11 and orbit-auth@0.1.11.",
+    content: `Minimum hardening for an Orbit backend, verified against orbit-core@0.3.0, orbit-security@0.1.11, orbit-throttler@0.1.11 and orbit-auth@0.1.11 (0.1.x/0.2.4-era differences called out where a package changed):
 
-1. SecurityModule.forRoot({ helmet: {}, csrf: { ignoreMethods: ['GET', 'HEAD'] } }) \u2014 sets OWASP-recommended headers (HSTS, nosniff, frameguard, COOP/CORP) and double-submit CSRF. Both options are objects-or-false, never \`true\`: \`helmet?: HelmetOptions | false\`, \`csrf?: CsrfOptions | false\`. Writing \`{ helmet: true, csrf: true }\` is a type error.
-   The members of every option interface are in the generated surface: read \`{ symbol: 'SecurityModuleOptions' }\`, \`{ symbol: 'CsrfOptions' }\`, \`{ symbol: 'HelmetOptions' }\` or \`{ symbol: 'CorsOptions' }\` \u2014 do not grep \`node_modules/**/dist/*.js\` to find them (measured: 49 such commands in one run, all of them for options that were already in the surface).
-2. ThrottlerModule \u2014 per-route or global rate limiting.
-3. ValidationPipe with Zod schemas on every @Body input.
-4. GraphQLModule: introspection off in production + security limits (depth/complexity/aliases).
-5. AuthModule JWT guards on protected controllers: @UseGuards(JwtAuthGuard).
-6. Never log secrets; Logger redacts by default.
-7. Sanitize any stored HTML (Sanitizer from orbit-security strips script/style).`
+1. **Secure headers are already on by default.** \`OrbitFactory.create(AppModule, { security: false })\` disables them; \`OrbitFactory.create(AppModule, { security: { frameguard: 'DENY', hsts: { maxAge: 31536000 } } })\` customizes them. Defaults: \`X-Frame-Options: SAMEORIGIN\`, \`Strict-Transport-Security: max-age=15552000; includeSubDomains\`, \`X-Content-Type-Options: nosniff\`, \`Referrer-Policy: no-referrer\`, \`Cross-Origin-Opener-Policy: same-origin\`, \`Cross-Origin-Resource-Policy: same-origin\`, \`X-Permitted-Cross-Domain-Policies: none\`, \`X-DNS-Prefetch-Control: off\`, \`Origin-Agent-Cluster: ?1\`. This option uses \`SecureHeaderOptions\` from orbit-common, where \`frameguard\` is the string \`'DENY' | 'SAMEORIGIN' | false\` \u2014 passing \`{ action: 'deny' }\` (the Helmet shape) writes the literal \`[object Object]\` header. Keep \`frameguard\` a string here.
+2. **SecurityModule.forRoot(...) does not apply middleware for you.** It only registers providers (\`SECURITY_MODULE_OPTIONS\`, \`CryptoUtils\`, \`HelmetMiddleware\`, \`CsrfMiddleware\`). Nothing calls \`HelmetMiddleware.use\` or \`CsrfMiddleware.use\`, so passing \`helmet\` or \`csrf\` options changes no response until you mount the middleware yourself. \`helmet\` and \`csrf\` take an options object or \`false\`, never \`true\` (\`helmet?: HelmetOptions | false\`, \`csrf?: CsrfOptions | false\`). Option members are in the generated surface: \`{ symbol: 'SecurityModuleOptions' }\`, \`{ symbol: 'CsrfOptions' }\`, \`{ symbol: 'HelmetOptions' }\`, \`{ symbol: 'CorsOptions' }\`.
+3. **\`HelmetMiddleware\` and \`CsrfMiddleware\` still cannot be mounted as-is in 0.1.11.** Both implement a 3-argument \`use(req, res, next)\`, but the core middleware pipeline calls middleware as \`(request, next)\` and expects a \`Response\`. \`app.use(new HelmetMiddleware())\` and \`consumer.apply(HelmetMiddleware).forRoutes('*')\` throw \`TypeError: next is not a function\` and answer **500** (measured on 0.1.11). The built-in core secure headers above already cover the OWASP headers; for extra headers write a 2-arg middleware (a class with \`use(request, next)\` or a function \`(request, next) => Promise<Response>\`), which does work via \`app.use\` and \`consumer.apply\`.
+4. **App-level rate limiting works through \`rateLimit()\`.** \`const limiter = rateLimit({ windowMs: 60_000, maxRequests: 100 })\` then \`app.use(limiter.createMiddleware())\` or \`consumer.apply(limiter.createMiddleware()).forRoutes('*')\` \u2014 both verified. Without a key it returns 429 \`{ statusCode: 429, message: 'Too many requests, please try again later.', error: 'Too Many Requests' }\` with \`Retry-After\`. \`tokenBucket()\` exposes the same \`createMiddleware()\`.
+5. **Per-route throttling:** \`ThrottlerModule.forRoot({ ttl: 60, limit: 100 })\` (global) plus \`@UseGuards(ThrottlerGuard)\` and \`@Throttle(limit, ttl)\` from @galaxy-stack/orbit-throttler. **On 0.1.11 \`ThrottlerException\` extends \`HttpException\` (status 429), so the pipeline maps it automatically:** measured 429 \`{"statusCode":429,"message":"Too Many Requests"}\` with no filter. A \`@UseFilters\` filter is optional and only needed for a custom 429 body; with one, keep the shape \`@Catch()\` catch-all + \`instanceof ThrottlerException\` + \`return undefined\` (that works both on 0.3.0, which matches \`@Catch(T)\` via \`instanceof\`, and on 0.2.4 and earlier, which ignored \`@Catch\` metadata and ran every attached filter). On throttler 0.1.10 \`ThrottlerException\` extended \`Error\`, so a filter was mandatory to avoid a 500. The default tracker on 0.1.11 reads Web \`Request\` \`Headers\` and the first \`x-forwarded-for\` IP (then \`x-real-ip\`) \u2014 measured: different \`X-Forwarded-For\` clients get separate buckets, same IP hits 429, and \`X-RateLimit-Limit\`, \`X-RateLimit-Remaining\`, \`X-RateLimit-Reset\` and \`Retry-After\` are written on the response (0.1.10's tracker read \`headers['x-forwarded-for']\` on a \`Headers\` object, so every client shared one \`'unknown'\` bucket). Pass \`getTracker\` only for a custom key.
+6. **Validation:** \`@UsePipes(new ZodValidationPipe(schema, 'body'))\` or \`new ValidationPipe({ schema, scope: 'body' })\` on every write handler, or an inline parameter pipe \`@Body(undefined, new ZodValidationPipe(schema))\` on orbit-core 0.3.0. Never \`@Body(new ZodValidationPipe(schema))\` \u2014 the first argument is the field selector, so validation is skipped. Details in topic \`validation-pattern\`.
+7. **GraphQL:** introspection and playground off in production, \`security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 }\`, and mount the handler explicitly (see topic \`graphql-pattern\`).
+8. **JWT auth on orbit-auth@0.1.11:** \`AuthModule.forRoot({ jwt: { secret: process.env.JWT_SECRET } })\`, then \`@UseGuards(AuthGuard)\` (or the DI-provided \`JwtAuthGuard\`, both exported by orbit-auth 0.1.11; the strategy subclasses \`LocalAuthGuard\` / \`GoogleAuthGuard\` do not exist). **The default \`extractToken\` now reads Web \`Request\` headers** (\`Authorization: Bearer <token>\` worked with no custom extractor \u2014 measured 200 on a protected route; on 0.1.10 the default returned \`'No token provided'\`, so a custom \`extractToken\` was needed there). \`UnauthorizedException\` and \`ForbiddenException\` from orbit-auth extend core \`HttpException\` on 0.1.11, so the pipeline maps them to 401/403 with no filter (measured; on 0.1.10 they extended \`Error\` and answered 500 without a filter). \`@Public()\` and \`@Roles('admin')\` work (verified: public 200, admin 200, wrong role 403 "Insufficient permissions", bad token 401 "Invalid token", no token 401). \`@CurrentUser()\` resolves \`request.user\` on 0.1.11 (measured: the decoded payload arrived in the handler; on 0.1.10 it was metadata-only and \`undefined\`). \`jose\` is a peer dependency of @galaxy-stack/orbit-auth and must be installed.
+9. **Never log secrets; store JWT secrets in env (\`ConfigModule\` / \`process.env\`).**
+10. **Sanitize stored HTML with orbit-security functions:** \`sanitizeHtml(input, options)\`, \`stripHtml(input)\`, \`escapeHtml\`, \`sanitizeString\`, \`sanitizeObject\`, or the pipes \`SanitizationPipe\`, \`XssPipe\`, \`SqlInjectionPipe\`. Measured: \`new SanitizationPipe().transform('<script>alert(1)</script>hello')\` returns \`'hello'\`; \`SqlInjectionPipe\` throws \`'SQL injection attempt detected'\`. There is no \`Sanitizer\` export and no \`ApiKeyGuard\`; API keys use \`createApiKeyManager().createMiddleware()\` (see the recipes topic).`
   },
   {
     id: "database-pattern",
     title: "Database and repository",
-    summary: "DatabaseModule (Drizzle + bun:sqlite) with Repository pattern and transactions.",
-    content: `Register the database once, then use repositories per feature:
+    summary: "DatabaseModule (Drizzle) with BunDataSource, DrizzleRepository and @Transactional \u2014 plus the module-cache trap (through 0.1.11 / core 0.3.0) that breaks forFeature alongside forRoot.",
+    content: `Orbit database is a Drizzle data source wrapped in \`BunDataSource\`. \`drizzle-orm\` is a peer dependency and is required at runtime even for SQLite (without it: \`SQLite initialization failed: Cannot find package 'drizzle-orm'\`). Install \`@galaxy-stack/orbit-database drizzle-orm\`.
 
 \`\`\`ts
-DatabaseModule.forRoot({ filename: 'app.db' })
+// app.module.ts
+import { Module } from '@galaxy-stack/orbit-core';
+import { DatabaseModule } from '@galaxy-stack/orbit-database';
 
-@Injectable()
-export class UserRepository extends Repository<User> {
-  constructor(db: DatabaseService) { super(db, usersTable); }
+@Module({
+  imports: [DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })],
+  controllers: [MembersController],
+  providers: [MembersService, MemberRepository],
+})
+export class AppModule {}
+\`\`\`
+
+\`\`\`ts
+// member.entity.ts \u2014 decorators describe the entity; the Drizzle table drives the queries
+import { Entity, PrimaryGeneratedColumn, Column } from '@galaxy-stack/orbit-database';
+import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core';
+
+export const membersTable = sqliteTable('members', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  name: text('name').notNull(),
+});
+
+@Entity('members')
+export class Member {
+  @PrimaryGeneratedColumn('increment') id!: number;
+  @Column() name!: string;
 }
 \`\`\`
 
-- bun:sqlite driver by default \u2014 no external database needed for local development.
-- Transactions: await this.db.transaction(async tx => { ... }).
-- Migrations live in drizzle/ directory; run via CLI.`
+\`\`\`ts
+// member.repository.ts \u2014 preferred concrete repository shape
+import { Inject, Injectable } from '@galaxy-stack/orbit-core';
+import { DATA_SOURCE, DrizzleRepository, type BunDataSource } from '@galaxy-stack/orbit-database';
+import { Member, membersTable } from './member.entity';
+
+@Injectable()
+export class MemberRepository extends DrizzleRepository<Member> {
+  constructor(@Inject(DATA_SOURCE) ds: BunDataSource) {
+    super(ds.getDrizzle(), membersTable, Member);
+  }
+}
+\`\`\`
+
+**Critical trap in orbit-database@0.1.11 + orbit-core@0.3.0 (unchanged since 0.1.10/0.2.4): do NOT combine \`DatabaseModule.forRoot()\` with \`DatabaseModule.forFeature()\`.** The module scanner caches compiled modules by their \`module\` metatype, and every \`DatabaseModule\` dynamic module shares the \`DatabaseModule\` class, so only the first one is compiled. Measured on 0.3.0/0.1.11: with \`forRoot()\` and \`forFeature([Member], map)\` in one app, resolving \`'REPOSITORY_Member'\` fails with \`No provider found\` (also when \`forFeature\` is in an imported feature module); \`forFeature\` alone fails on missing \`Symbol(DATA_SOURCE)\`; two \`forFeature\` calls lose both repositories. \`DatabaseModule.forFeature(entities, tableMapping)\` also requires a \`Map\` (a plain object fails on \`.get\`). Working alternatives:
+- Register the repository with a factory provider: \`{ provide: 'REPOSITORY_Member', useFactory: (ds: BunDataSource) => { ds.registerTable(Member, membersTable); return ds.getRepository(Member); }, inject: [DATA_SOURCE] }\` \u2014 verified end to end (resolve, \`create\`, \`update\`, \`findOne\`, HTTP list).
+- Or inject \`DATA_SOURCE\` and construct \`new DrizzleRepository(ds.getDrizzle(), membersTable, Member)\` yourself \u2014 verified (\`findAll\` / \`create\`).
+- \`@InjectRepository(Member)\` is metadata-only; the core container ignores it (\`Cannot resolve dependency at index 0\`). Use \`@Inject(DATA_SOURCE)\` or \`@Inject('REPOSITORY_Member')\`.
+
+Other verified facts:
+- \`DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })\` \u2014 SQLite uses \`database\` (or \`url\`), not \`filename\`; \`':memory:'\` works. Types: \`'postgres' | 'mysql' | 'sqlite' | 'libsql' | 'mongodb'\`, each lazy-loading its driver (\`pg\`/\`postgres\`, \`mysql2\`, \`@libsql/client\`, \`mongodb\`).
+- \`BunDataSource\` methods: \`isInitialized\`, \`initialize()\`, \`destroy()\`, \`registerTable(entity, table)\`, \`getRepository(entity)\` (requires a registered table, else \`No table registered for entity\`), \`transaction(fn, options)\`, \`query(sql, params)\`, \`getDrizzle()\`, \`getClient()\`. Inject with \`@Inject(DATA_SOURCE)\`; \`BunDataSource\` is registered as \`useExisting: DATA_SOURCE\`.
+- \`ds.transaction(fn, options)\` creates a separate \`BunDataSource\` wrapping the Drizzle transaction (verified: \`tx !== ds\`, \`tx.getDrizzle()\` exists) and passes it to \`fn\`; \`options\` supports \`isolationLevel\` and \`readOnly\`.
+- \`@Transactional()\` on a service method reads \`this.dataSource || this._dataSource\`, opens a transaction and swaps \`this.dataSource\` to the tx datasource for the duration of the method. You must inject \`DATA_SOURCE\` and assign it to \`this.dataSource\` yourself \u2014 verified (\`@Transactional() async createTwice()\` returned the rows).
+- \`DrizzleRepository<T>\` extends \`BaseRepository<T>\`: constructor \`(db, table, entityClass)\`; methods \`findAll/findOne/findBy/create/update/delete/count\` plus \`getQueryBuilder()\`, \`getRawDb()\`, \`getTable()\`. \`BaseRepository\`'s own constructor takes only \`entityClass\` and its \`db\` / \`table\` are abstract.
+- Entities: \`@Entity('members')\` (or options), \`@PrimaryGeneratedColumn('increment' | 'uuid')\`, \`@PrimaryKey()\`, \`@Column(options)\`. Metadata keys \`ENTITY_METADATA\`, \`COLUMN_METADATA\`, \`PRIMARY_KEY_METADATA\`, \`REPOSITORY_METADATA\`, \`TRANSACTIONAL_METADATA\`.
+- There is no \`DatabaseService\` export and no \`Repository<User>\` injectable class. \`createDataSource(options)\` returns a \`BunDataSource\` directly.
+- Migrations are not automatic; see the migrations recipe in the recipes topic.`
   },
   {
     id: "testing-pattern",
     title: "Testing",
-    summary: "OrbitFactory.create(AppModule, { port: 0 }) boots a real HTTP server; bun:test for unit, e2e via fetch on app.port.",
-    content: `Unit-test providers directly; integration-test through a REAL HTTP server. There is no separate test factory and OrbitApplication has no handle() \u2014 OrbitFactory boots Bun.serve and you fetch it on the ephemeral port:
+    summary: "OrbitFactory.create(AppModule, { port: 0 }) boots a real HTTP server; bun:test for unit tests, fetch on app.port for e2e. OrbitApplication has no handle().",
+    content: `Unit-test providers directly; integration-test through a REAL HTTP server. There is no separate test factory and \`OrbitApplication\` has no \`handle()\` \u2014 OrbitFactory boots Bun.serve and you fetch it on the ephemeral port:
 
 \`\`\`ts
-import { describe, test, expect } from 'bun:test';
+import { describe, test, expect, afterAll } from 'bun:test';
 import { OrbitFactory } from '@galaxy-stack/orbit-core';
 
-const app = await OrbitFactory.create(AppModule, { port: 0 });
+const app = await OrbitFactory.create(AppModule, { port: 0, logger: false });
 await app.listen(0);
-const base = \`http://127.0.0.1:\${app.port}\`;
+const base = 'http://127.0.0.1:' + app.port;
+afterAll(async () => { await app.close(); });
 
-const res = await fetch(\`\${base}/api/users\`);
-expect(res.status).toBe(200);
-\`\`\``
+test('GET /users', async () => {
+  const res = await fetch(base + '/users');
+  expect(res.status).toBe(200);
+});
+\`\`\`
+
+- \`app.port\` is the OS-assigned port after \`listen(0)\` (the constructor's \`port: 0\` alone does not start the server).
+- Resolve providers with \`app.getContainer().resolve(Token)\`, e.g. \`JwtService\` to sign tokens or \`DATA_SOURCE\` to prepare tables.
+- GraphQL e2e: mount \`GraphQLHandler\` with \`app.use(...)\` before \`listen\` (see topic graphql-pattern), then POST \`{ query, variables }\` to \`/graphql\`.
+- Microservice e2e: import the transport package, create \`TcpServer\` via \`MicroserviceFactory.create\` on a FIXED port, bind handlers, and use \`TcpClient.send\` / \`emit\`. Close the client and server when done.
+- Any script or test that boots a server or opens SQLite must call \`app.close()\` / \`server.close()\` and (for scripts) \`process.exit()\`, or the process stays alive.
+- A dev server is not verification evidence: test through \`fetch\` against \`app.port\` in the test process.`
   },
   {
     id: "package-map",
     title: "Package map",
-    summary: "All @galaxy-stack/orbit-* packages and what they provide. For the export surface of orbit-core/common/database/security/throttler see the api-surface topic.",
-    content: `Export surface: see the **api-surface** topic \u2014 it lists what each package exports and the key signatures, so the declarations in node_modules do not have to be read for that.
+    summary: "Orbit packages and what they provide; generated export inventory lives in the api-surface topic.",
+    content: `Export surface: see the **api-surface** topic \u2014 it carries the declarations of orbit-core, orbit-common, orbit-database, orbit-security, orbit-throttler, orbit-graphql, orbit-validation, orbit-microservices and orbit-swagger, so \`node_modules\` does not have to be opened for them.
 
-Core: orbit-core (DI, modules, controllers, pipeline), orbit-common (shared utils), orbit-platform-bun (Bun.serve adapter), orbit-config (@galaxy-stack/orbit-config env/config loader), orbit-validation (Zod pipe).
+Core: orbit-core (DI, modules, controllers, pipeline, OrbitFactory, OrbitApplication, built-in secure headers), orbit-common (parameter/method decorators, exceptions, guards/pipes/filters/interceptors metadata, secure-header helpers), orbit-platform-bun (Bun adapter), orbit-config (env/config loader), orbit-validation (Zod DTO helpers/transforms).
 
-Data: orbit-database (Drizzle + bun:sqlite), orbit-cache (in-memory/Redis cache manager).
+Data: orbit-database (Drizzle data source + repositories, SQLite/Postgres/MySQL/LibSQL/Mongo drivers), orbit-cache (in-memory/Redis cache manager).
 
-API: orbit-graphql (schema builder + security rules), orbit-graphql-federation (Apollo Federation gateway + subgraphs), orbit-swagger (OpenAPI UI), orbit-websockets (gateway + pubsub).
+API: orbit-graphql (schema builder, GraphQLHandler, security rules, DataLoader context), orbit-graphql-federation, orbit-swagger (OpenAPI UI), orbit-websockets (gateway + pubsub).
 
-Microservices: orbit-microservices core plus transports orbit-microservices-{tcp,redis,nats,rmq,kafka,grpc}.
+Microservices: orbit-microservices (Server/ClientProxy/ClientsModule/MicroserviceFactory, @MessagePattern/@EventPattern) plus transports orbit-microservices-{tcp,redis,nats,rmq,kafka,grpc}.
 
-Quality: orbit-auth (JWT), orbit-security (helmet/CSRF/API-key/sanitizer), orbit-throttler, orbit-terminus (health), orbit-schedule (cron), orbit-logger, orbit-telemetry (OTel), orbit-observability (metrics/tracing).
+Quality: orbit-auth (AuthModule, JwtService, AuthGuard, @Public/@Roles/@CurrentUser; jose peer), orbit-security (SecurityModule providers, Helmet/Csrf middleware, rateLimit, tokenBucket, ApiKeyManager, sanitizers), orbit-throttler, orbit-terminus (health), orbit-schedule (cron), orbit-logger, orbit-telemetry (OTel), orbit-observability (metrics/tracing), orbit-queue (job queue, memory + Redis drivers), orbit-event-bus (@OnEvent in-process bus, wildcards, priorities).
 
-Tooling: orbit-cli (scaffold), orbit-testing, orbit-devtools (dashboard), orbit-mcp (AI guidance server), orbit-docs, vscode-snippets.`
+Tooling: orbit-cli (scaffold/generate/migrate), orbit-testing, orbit-devtools (dashboard), orbit-mcp (this AI guidance server), orbit-docs, vscode-snippets.
+
+Note: only the packages listed in the api-surface topic have generated declaration sections; call \`orbit_knowledge_read({ symbol: "..." })\` to confirm whether a name is exported, and treat any package absent from the surface as a knowledge gap rather than guessing.`
   },
   {
     id: "microservices-pattern",
     title: "Microservices transports",
-    summary: "ClientProxy for RPC/events across 6 transports; server decorators expose handlers.",
-    content: `Server side:
+    summary: "MessagePattern/EventPattern handlers on a Server; ClientsModule + ClientProxy for TCP and 5 other transports. No Nest MessageHandler/EventHandler.",
+    content: `Server side \u2014 decorators come from @galaxy-stack/orbit-microservices, and the transport package must be imported first so it registers itself:
 
 \`\`\`ts
-@MessageHandler('user.created')
-handleUserCreated(payload: any) { ... }
+import 'reflect-metadata';
+import '@galaxy-stack/orbit-microservices-tcp';
+import { Injectable } from '@galaxy-stack/orbit-core';
+import { MessagePattern, EventPattern, Payload, Ctx } from '@galaxy-stack/orbit-microservices';
 
-@EventHandler('audit.*')
-handleAudit(pattern: string, payload: any) { ... }
+@Injectable()
+export class AppHandler {
+  @MessagePattern('user.get')
+  async getUser(data: { id: string }, @Ctx() context: any) {
+    return { id: data.id };
+  }
+
+  @EventPattern('user.created')
+  async onCreated(data: { id: string }) { console.log('created', data.id); }
+}
+\`\`\`
+
+\`\`\`ts
+// main.ts \u2014 there is no Orbit DI bootstrap for microservices (through orbit-microservices 0.1.11)
+import '@galaxy-stack/orbit-microservices-tcp';
+import { MicroserviceFactory, Transport } from '@galaxy-stack/orbit-microservices';
+import type { TcpServer } from '@galaxy-stack/orbit-microservices-tcp';
+import { AppHandler } from './app.handler';
+
+const server = MicroserviceFactory.create({
+  transport: Transport.TCP,
+  options: { host: process.env.HOST ?? '0.0.0.0', port: Number(process.env.PORT ?? 3001) },
+}) as TcpServer;
+
+// bindHandlers is protected on Server; cast until Orbit bootstraps microservices.
+(server as unknown as { bindHandlers(instance: unknown): void }).bindHandlers(new AppHandler());
+
+await new Promise<void>((resolve) => server.listen(resolve));
+console.log('TCP microservice listening on ' + server.getHost() + ':' + server.getPort());
 \`\`\`
 
 Client side:
 
 \`\`\`ts
-constructor(@Inject('USER_CLIENT') private client: ClientProxy) {}
-send = this.client.send('user.get', { id: 1 });  // RPC (observable)
-emit = this.client.emit('user.created', data);   // fire-and-forget
+import { Module } from '@galaxy-stack/orbit-core';
+import { ClientsModule, Transport, ClientProxy } from '@galaxy-stack/orbit-microservices';
+
+@Module({
+  imports: [
+    ClientsModule.register([
+      { name: 'USER_CLIENT', transport: Transport.TCP, options: { host: '127.0.0.1', port: 3001 } },
+    ]),
+  ],
+})
+export class ClientsModuleHost {}
+
+@Injectable()
+export class UsersClient {
+  constructor(@Inject('USER_CLIENT') private readonly client: ClientProxy) {}
+  get(id: string) { return this.client.send('user.get', { id }); } // RPC, resolves the handler result
+  emitCreated(data: { id: string }) { return this.client.emit('user.created', data); } // fire-and-forget
+}
 \`\`\`
 
-Transports: TCP (zero deps), Redis, NATS, RabbitMQ, Kafka, gRPC \u2014 each in its own @galaxy-stack/orbit-microservices-* package.`
+Measured on published orbit-microservices@0.1.11 and orbit-microservices-tcp@0.1.10 (0.1.10/0.1.9 behaviour unchanged for the items below):
+- **Register the transport before creating a server/client:** \`MicroserviceFactory.create\` and \`ClientsModule.register\` resolve from a transport registry populated by importing \`@galaxy-stack/orbit-microservices-<transport>\`. Without that import they throw \`Transport TCP is not registered\`.
+- **\`bindHandlers\` is protected** on \`Server\` and no Orbit module wires handlers automatically (the root module is not booted for microservices). Cast to call it, or call \`server.addHandler(pattern, fn)\` directly. \`Server\` public methods are \`addHandler/getHandlers/getHandlerByPattern/handleMessage\`.
+- **\`@Payload()\` and \`@Ctx()\` are metadata-only:** \`Server.handleMessage\` invokes the bound handler positionally as \`handler(data, context)\` where \`context = { getPattern(), getData(), getArgs() }\`. A plain first parameter already receives the payload; the context object is the second argument.
+- **Use fixed ports.** \`MicroserviceFactory.create({ options: { port: 0 } })\` records \`getPort() === 0\` (the configured port, not the bound one) and a client cannot connect (EADDRNOTAVAIL). Fixed ports work end to end (verified \`send\` response and \`emit\` delivery).
+- **\`TcpClient\`** from @galaxy-stack/orbit-microservices-tcp is the direct alternative to \`ClientsModule\`: \`new TcpClient({ host, port })\`, \`send(pattern, data)\`, \`emit(pattern, data)\`, \`close()\`.
+- Transports: TCP (zero deps), Redis, NATS, RabbitMQ, Kafka, gRPC \u2014 each in its own @galaxy-stack/orbit-microservices-* package. There is no \`MessageHandler\`, \`EventHandler\` or \`TcpTransport\` export in Orbit.`
   },
   {
     id: "api-surface",
@@ -765,83 +993,79 @@ Transports: TCP (zero deps), Redis, NATS, RabbitMQ, Kafka, gRPC \u2014 each in i
   {
     id: "recipes",
     title: "Wiring recipes - verified against a real install",
-    summary: "How the pieces fit together: application surface, middleware/CORS/static, security and throttling wiring, database install and migrations, request pipeline contracts.",
-    content: `These recipes were verified end to end against a real install. The generated export inventory lives in the api-surface topic; when a signature here disagrees with your installed declarations, orbit_environment tells you in one call whether your version differs.
+    summary: "How the pieces fit together: application surface, global enhancers, middleware/CORS/static, security and throttling wiring, database install and migrations, request pipeline contracts.",
+    content: `These recipes were verified end to end against a real install (orbit-core@0.3.0, orbit-common@0.2.0, orbit-security@0.1.11, orbit-throttler@0.1.11, orbit-database@0.1.11, orbit-auth@0.1.11, orbit-graphql@0.1.16). The generated export inventory lives in the api-surface topic; when a signature here disagrees with your installed declarations, orbit_environment tells you in one call whether your version differs.
 
 ### Application API and global registration
 
-- \`OrbitApplication\` (from \`OrbitFactory.create\`) exposes exactly: \`use(middleware, { forRoutes?, exclude? })\`, \`enableCors(CorsOptions?)\`, \`useStaticAssets(Partial<StaticServeOptions>)\`, \`listen(port?)\`, \`close(signal?)\`, \`enableShutdownHooks()\`, \`onShutdown(cb)\`, \`getContainer()\`, \`getServer()\`, \`getRoutes()\`, \`setRoutes()\`, \`setModules()\`, \`setMiddlewareConfigurations()\`.
-- There is NO \`useGlobalPipes\`, \`useGlobalGuards\` or \`useGlobalFilters\`: apply \`@UsePipes\`/\`@UseGuards\`/\`@UseFilters\` on the controller (or a shared base controller) or register the class in the module providers. CORS and static assets are app-level calls.
+- \`OrbitApplication\` (from \`OrbitFactory.create\`) exposes: \`use(middleware, { forRoutes?, exclude? })\`, \`enableCors(CorsOptions?)\`, \`useStaticAssets(Partial<StaticServeOptions>)\`, \`listen(port?)\`, \`close(signal?)\`, \`enableShutdownHooks()\`, \`onShutdown(cb)\`, \`useGlobalGuards(...guards)\`, \`useGlobalPipes(...pipes)\`, \`useGlobalInterceptors(...interceptors)\`, \`useGlobalFilters(...filters)\`, \`getGlobalEnhancers()\`, \`getContainer()\`, \`getServer()\`, \`getRoutes()\`, \`setRoutes()\`, \`setModules()\`, \`setMiddlewareConfigurations()\`.
+- **Global enhancers are supported on orbit-core 0.3.0** (they did not exist on 0.2.4 and earlier). Two registration styles, both verified: provider tokens from @galaxy-stack/orbit-core \u2014 \`{ provide: APP_GUARD, useClass: AuthGuard }\` (also \`APP_PIPE\`, \`APP_INTERCEPTOR\`, \`APP_FILTER\`) \u2014 and the imperative \`app.useGlobalGuards(...)\` / \`useGlobalPipes(...)\` / \`useGlobalInterceptors(...)\` / \`useGlobalFilters(...)\`. Execution order is \`APP_*\` providers first, then \`useGlobal*()\` instances, then controller-level, then method-level (measured with two guards: \`APP_GUARD\` \u2192 \`useGlobalGuards\` \u2192 \`@UseGuards\`). A guard returning false from an \`APP_GUARD\` answered 403; an \`APP_PIPE\` transformed a query string; an \`APP_FILTER\` handled the exception and its \`@Catch(...)\` list was honoured.
+- \`OrbitFactory.create(AppModule, { port, hostname?, logger?, cors?, security?, render? })\`: \`security\` is \`boolean | SecureHeaderOptions\` (defaults ON); \`security: false\` turns the built-in headers off. \`app.listen(port?)\` starts Bun.serve and sets \`app.port\`; \`port: 0\` lets the OS pick the port.
+- \`app.getContainer()\` exposes \`resolve(token)\` / \`get(token)\` / \`has(token)\`. Useful for \`JwtService\`, \`DATA_SOURCE\`, \`GraphQLHandler\`, \`BunDataSource\`. Inside a request the container also exposes \`runWithRequestScope(fn)\`, \`getRequestStore()\`, \`setRequestValue(token, value)\`, \`getRequestValue(token)\`, \`isInRequestScope()\`.
 ### Middleware, CORS and static serving
 
-- A module registers middleware by implementing \`NestModule\`: \`configure(consumer: MiddlewareConsumer)\` then \`consumer.apply(HelmetMiddleware).forRoutes('*')\`, narrowed with \`.exclude(...)\`; \`apply\` takes \`MiddlewareFunction | MiddlewareClass | GalaxyMiddleware\`.
-- Middleware class: \`GalaxyMiddleware.use(request: Request, next: () => Promise<Response>): Promise<Response>\` (alias \`OrbitMiddleware\`).
-- \`CorsOptions = { origin?: string | string[] | boolean | ((origin: string) => boolean), methods?, allowedHeaders?, exposedHeaders?, credentials?, maxAge?, preflightContinue?, optionsSuccessStatus? }\`, passed as \`OrbitFactory.create(AppModule, { cors: { ... } })\`.
-- \`StaticServeOptions = { root, prefix?, index?, dotFiles?: 'allow'|'deny'|'ignore', maxAge?, immutable?, etag?, lastModified?, cacheMaxSize?, cacheTtl?, cacheDebug? }\`.
+- A module registers middleware by implementing \`NestModule\`: \`configure(consumer: MiddlewareConsumer)\` then \`consumer.apply(...).forRoutes('*')\`, narrowed with \`.exclude(...)\`. \`apply\` accepts \`MiddlewareFunction | MiddlewareClass | GalaxyMiddleware\`.
+- **Working shapes (verified):** a function \`(request, next) => Promise<Response>\` (such as \`rateLimit({...}).createMiddleware()\` or \`createApiKeyManager().createMiddleware()\`), an instance/class whose \`use(request, next)\` returns a \`Response\`, or \`app.use(fn)\`. \`consumer.apply(TwoArgClass).forRoutes('*')\` resolves the class and calls \`use(request, next)\`.
+- **Still broken in orbit-security 0.1.11:** \`HelmetMiddleware\` and \`CsrfMiddleware\` have \`use(req, res, next)\` \u2014 the pipeline passes \`(request, next)\`, so both throw \`TypeError: next is not a function\` and answer 500 from \`app.use(...)\` and from \`consumer.apply(...)\`. The core built-in secure headers already cover \`X-Frame-Options\`, \`HSTS\`, \`X-Content-Type-Options\`, \`Referrer-Policy\`, COOP, CORP, \`X-Permitted-Cross-Domain-Policies\` and \`X-DNS-Prefetch-Control\`; write a 2-arg middleware for anything else.
+- \`CorsOptions = { origin?: string | string[] | boolean | ((origin: string) => boolean), methods?, allowedHeaders?, exposedHeaders?, credentials?, maxAge?, preflightContinue?, optionsSuccessStatus? }\`, passed as \`OrbitFactory.create(AppModule, { cors: { ... } })\` or \`app.enableCors(options)\` (which calls \`app.use(new CorsMiddleware(options))\`; the 2-arg \`CorsMiddleware\` works).
+- \`StaticServeOptions = { root, prefix?, index?: string[], dotFiles?: 'allow'|'deny'|'ignore', maxAge?, immutable?, etag?, lastModified?, cacheMaxSize?, cacheTtl?, cacheDebug? }\`; \`app.useStaticAssets({ root: './public' })\`.
+
 ### Security and throttling wiring - trust the declarations, not the package READMEs
 
-- \`orbit-security/README.md\` shows \`csrf: { enabled, tokenKey, cookieName }\`, but \`CsrfOptions\` is \`{ cookie?: { name?, path?, httpOnly?, secure?, sameSite?, maxAge? }, ignoreMethods?, getToken?, sessionKey? }\` - there is no \`enabled\` flag (omit \`csrf\` to disable) and the cookie name lives in \`cookie.name\`.
-- \`orbit-throttler/README.md\` shows \`new RedisThrottlerStorage(...)\` (the export is \`ThrottlerRedisStorage\`) and a \`throttlers: [...]\` list, but \`ThrottlerModuleOptions\` extends \`ThrottlerOptions\` with only \`storage?\` / \`errorMessage?\` and requires \`ttl\` + \`limit\`.
-- Accurate: \`SecurityModule.forRoot({ helmet: { frameguard: { action: 'deny' } }, csrf: { cookie: { name: 'XSRF-TOKEN', httpOnly: true }, ignoreMethods: ['GET'] } })\` and \`ThrottlerModule.forRoot({ ttl: 60, limit: 100, storage: new ThrottlerMemoryStorage() })\`.
-- Guards: \`@UseGuards(ApiKeyGuard)\` with \`CanActivate.canActivate(context): boolean | Promise<boolean>\`. Filters: \`@Catch(ThrottlerException)\` + \`ExceptionFilter.catch(exception, host)\` applied with \`@UseFilters\` - without it a throttled request becomes a 500.
-- Middleware: a module implements \`configure(consumer: MiddlewareConsumer)\` then \`consumer.apply(HelmetMiddleware).forRoutes('*')\`, narrowed with \`.exclude(...)\`.
+- \`orbit-security/README.md\` shows \`csrf: { enabled, tokenKey, cookieName }\`, but \`CsrfOptions\` is \`{ cookie?: { name?, path?, httpOnly?, secure?, sameSite?, maxAge? }, ignoreMethods?, getToken?, sessionKey? }\` \u2014 there is no \`enabled\` flag (omit \`csrf\` to disable) and the cookie name lives in \`cookie.name\`.
+- \`orbit-throttler/README.md\` shows \`new RedisThrottlerStorage(...)\` (the export is \`ThrottlerRedisStorage\`) and a \`throttlers: [...]\` list, but \`ThrottlerModuleOptions\` extends \`ThrottlerOptions\` with only \`storage?\` / \`errorMessage?\` / \`getTracker?\` / \`skipIf?\` / \`ignoreUserAgents?\` and requires \`ttl\` + \`limit\`.
+- \`SecurityModule.forRoot({ helmet: {...}, csrf: {...} })\` declares the option types above but **applies nothing**: the module only registers providers (\`SECURITY_MODULE_OPTIONS\`, \`CryptoUtils\`, \`HelmetMiddleware\`, \`CsrfMiddleware\`). Mounting those middlewares is broken in 0.1.11 (see above), so configure headers with the core \`security\` option and protect against CSRF with same-site cookies / an explicit 2-arg middleware.
+- Guards: there is NO \`ApiKeyGuard\`. API keys are middleware: \`const manager = createApiKeyManager(); const { key } = await manager.generate('ci'); app.use(manager.createMiddleware())\` \u2014 verified 401 without \`x-api-key\` and 200 with it. \`ApiKeyManager\` also has \`validate\`, \`rotate\`, \`revoke\`, \`list\`, \`get\`, \`onRotation\`.
+- Filters: on throttler 0.1.11 \`ThrottlerException\` extends \`HttpException\` (status 429), so a throttled request already answers 429 without a filter. Add a shared \`@UseFilters\` filter only to customize the body; keep it selective \u2014 on orbit-core 0.3.0 \`@Catch(T)\` matches via \`instanceof\` (non-matching filters are skipped), while 0.2.4 and earlier ignored \`@Catch\` metadata and ran every attached filter. The \`@Catch()\` catch-all + \`instanceof ThrottlerException\` + \`return undefined\` shape works on both.
 - Custom throttler storage implements \`ThrottlerStorage { increment(key, ttl), get(key), reset(key) }\`.
+
 ### Database wiring \u2014 the concrete pattern
 
-- SQLite lives in \`database\`, not \`url\`: \`DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })\` (\`:memory:\` accepted).
-- Feature module: \`DatabaseModule.forFeature([Member], new Map([[Member, 'members']]))\` \u2014 entities plus the entity-to-table map, second argument required.
-- Entities: \`@Entity('members')\`, \`@PrimaryGeneratedColumn('increment' | 'uuid')\`, \`@Column({ nullable?: boolean, ... })\`.
-- Repositories: prefer the concrete \`DrizzleRepository<T>\` (\`new DrizzleRepository(db, table, Member)\`) over hand-implementing \`BaseRepository<T>\`; the base also declares \`count(where?)\` as abstract, and \`DrizzleRepository\` exposes \`getQueryBuilder()\`, \`getRawDb()\`, \`getTable()\`.
-- Transactions: \`@Transactional()\` on a service method wraps the repository calls inside it.
-- Data source: \`createDataSource(options)\` / \`BunDataSource\`; inject with the \`DATA_SOURCE\` token for the raw handle.
+- SQLite lives in \`database\`, not \`url\`: \`DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })\` (\`':memory:'\` accepted), and \`drizzle-orm\` must be installed.
+- **Do not use \`DatabaseModule.forFeature()\` together with \`DatabaseModule.forRoot()\` on orbit-database 0.1.11 + orbit-core 0.3.0 (the trap from 0.1.10/0.2.4 is still present).** Every \`DatabaseModule\` dynamic module shares the \`DatabaseModule\` class, and the scanner caches compiled modules by \`.module\`, so only the first one is compiled: \`No provider found for REPOSITORY_<Entity>\` (measured on 0.3.0/0.1.11: \`forRoot()\` + \`forFeature([Member], map)\` in one module, and \`forRoot()\` in the root module plus \`forFeature()\` in an imported feature module, both lose the repository; \`forFeature\` alone fails on \`Symbol(DATA_SOURCE)\`; two \`forFeature\` calls drop both). Register repositories explicitly instead:
+  \`{ provide: 'REPOSITORY_Member', useFactory: (ds: BunDataSource) => { ds.registerTable(Member, membersTable); return ds.getRepository(Member); }, inject: [DATA_SOURCE] }\` (verified CRUD + HTTP), or \`new DrizzleRepository(ds.getDrizzle(), membersTable, Member)\` in a provider.
+- Entities: \`@Entity('members')\`, \`@PrimaryGeneratedColumn('increment' | 'uuid')\`, \`@Column({ nullable?: boolean, ... })\`; the Drizzle table (\`sqliteTable(...)\`) is what queries run against.
+- Repositories: prefer the concrete \`DrizzleRepository<T>\` (constructor \`(db, table, entityClass)\`) over hand-implementing \`BaseRepository<T>\`; it exposes \`findAll/findOne/findBy/create/update/delete/count\` plus \`getQueryBuilder()\`, \`getRawDb()\`, \`getTable()\`.
+- Transactions: \`@Transactional()\` on a service method reads \`this.dataSource || this._dataSource\` and swaps it to the tx datasource for the method body (inject \`DATA_SOURCE\` and assign it to \`this.dataSource\`). Verified: \`@Transactional() async createTwice()\` returned committed rows. \`ds.transaction(fn, { isolationLevel?, readOnly? })\` passes a separate \`BunDataSource\` wrapping the Drizzle tx (\`tx !== ds\`).
+- Data source: \`BunDataSource\` / \`createDataSource(options)\`; inject with \`@Inject(DATA_SOURCE)\`. \`@InjectRepository(Entity)\` is metadata-only and the core container ignores it (\`Cannot resolve dependency at index 0\`).
+- See topic \`database-pattern\` for the full detail.
+
 ### Request pipeline contracts (guards, pipes, interceptors, filters)
 
-These are the exact interfaces the pipeline passes around (from
-\`orbit-core/dist/pipeline/execution-pipeline.d.ts\`, re-exported by \`orbit-common\`):
+These are the exact interfaces the pipeline passes around (from \`orbit-core/dist/pipeline/execution-pipeline.d.ts\`; on orbit-core 0.3.0 both packages re-export the same \`@galaxy-stack/orbit-common\` contracts):
 
 \`\`\`ts
-interface ExecutionContext {
+interface ArgumentsHost {
+  getArgs<T extends any[] = any[]>(): T;
+  getArgByIndex<T = any>(index: number): T;
+  getType<T extends string = string>(): T;   // 'http' in the HTTP pipeline
+  switchToHttp(): { getRequest<T>(): T; getResponse<T>(): T; getNext<T>(): T };
+}
+interface ExecutionContext extends ArgumentsHost {
   getRequest<T = any>(): T;
-  getResponse<T = any>(): T;
+  getResponse<T = any>(): T;                 // OrbitResponse controller (NOT null on 0.3.0)
   getHandler(): Function;
-  getClass(): Type;
-  switchToHttp(): HttpArgumentsHost;      // { getRequest<T>(): T; getResponse<T>(): T }
+  getClass<T = any>(): Type<T>;
 }
 interface CanActivate { canActivate(context: ExecutionContext): boolean | Promise<boolean>; }
 interface PipeTransform<T = any, R = any> { transform(value: T, metadata: ArgumentMetadata): R | Promise<R>; }
 interface CallHandler<T = any> { handle(): Promise<T>; }
-interface GalaxyInterceptor<T = any, R = any> { intercept(context: ExecutionContext, next: CallHandler<T>): Promise<R> | R; }
-interface ExceptionFilter<T = any> { catch(exception: T, context: ExecutionContext): any; }
+interface OrbitInterceptor<T = any, R = any> { intercept(context: ExecutionContext, next: CallHandler<T>): Promise<R> | R; }
+interface ExceptionFilter<T = any> { catch(exception: T, host: ArgumentsHost): any; }
 interface ArgumentMetadata { type: 'body' | 'query' | 'param' | 'custom'; metatype?: Type; data?: string; }
 \`\`\`
 
-- The runtime pipeline hands an **\`ExecutionContext\`** to guards, interceptors and the filters it
-  resolves \u2014 read the request/response with \`context.getRequest()\` / \`context.getResponse()\` (or
-  \`context.switchToHttp().getResponse()\`), and the handler/class with \`getHandler()\` / \`getClass()\`.
-  The runtime never calls \`getArgs()\` / \`getArgByIndex()\`.
-- **Two \`ExceptionFilter\` interfaces ship and they disagree \u2014 pick deliberately, there is no third.**
-  \`@galaxy-stack/orbit-core\` (\`dist/pipeline/execution-pipeline.d.ts\`) declares
-  \`catch(exception, context: ExecutionContext)\`, which is what the pipeline actually passes.
-  \`@galaxy-stack/orbit-common\` (\`dist/decorators/catch.decorator.d.ts\`, next to \`Catch\`/\`UseFilters\`)
-  declares \`catch(exception, host: ArgumentsHost)\` and that \`ArgumentsHost\` **does** declare
-  \`getArgs()\`, \`getArgByIndex()\`, \`getType()\` \u2014 calling them throws at runtime. Safe shape: type the
-  second parameter \`any\` (or \`ExecutionContext\`) and use only \`getRequest()\`/\`getResponse()\`.
-- **Guard context types differ per guard.** A hand-written guard receives \`ExecutionContext\`, but
-  \`ThrottlerGuard\` receives its own \`ThrottlerContext\` (\`{ getRequest(): ThrottlerRequest;\`
-  \`getResponse(): any; getHandler(): Function; getClass(): any }\`) where
-  \`ThrottlerRequest = { ip?: string; headers?: Record<string,string>; url?: string; method?: string }\` \u2014
-  a plain object, so \`context.getRequest().headers['x-api-key']\` works and \`.body\` does not exist.
-- A filter's \`catch(exception, context)\` **returns whatever becomes the response** (status/body are
-  derived from what you return, e.g. \`new Response(JSON.stringify({ error }), { status: 429 })\` for a
-  \`ThrottlerException\`).
-- Registration: \`@UseGuards/@UsePipes/@UseInterceptors/@UseFilters\` on the handler or controller, or
-  provider-level classes; \`ExecutionPipeline\` resolves them per controller and caches the metadata.
+- The runtime hands an \`ExecutionContextImpl\` (one unified contract on 0.3.0). Measured: \`getArgs()\` returns the request/response/controller/handler list, \`getArgByIndex()\` and \`getType() === 'http'\` work \u2014 the earlier "two disagreeing ExceptionFilter interfaces / getArgs throws at runtime" trap is gone. Still type filter/host parameters as \`ArgumentsHost\` or \`any\` rather than relying on positional indexes.
+- **\`getResponse()\` returns an \`OrbitResponse\` controller on 0.3.0, not \`null\`** (measured in guards, interceptors and filters; \`switchToHttp().getResponse() === getResponse()\`). It has \`status(code)\`, \`header(name, value)\`, \`setHeader\`, \`getHeader\`, \`removeHeader\`, \`json(body)\`, \`send(body)\`, \`end()\`, \`redirect(url, status?)\`, \`hasHeaders()\`, \`forEachHeader\`, \`toResponse()\`. Measured merge rules: headers set on it in a guard, interceptor or filter DO reach the response; a guard's \`status(202)\` did NOT override a handler returning 200; a filter that returns \`undefined\` lets built-in handling produce the status (e.g. 500 for a plain Error, 400 for BadRequestException) and ignores the status set on the controller. \`ThrottlerGuard\` writes \`X-RateLimit-*\` / \`Retry-After\` through it, so those headers now reach clients. On 0.2.4 and earlier it was always \`null\` \u2014 write code that tolerates both (\`context.getResponse()?.header?.(...)\`) if the app must run on <= 0.2.4.
+- **\`@Catch(...types)\` matching on 0.3.0:** a filter whose \`@Catch(T1, T2)\` list matches the thrown error via \`instanceof\` runs; a non-matching filter is skipped (measured: \`@Catch(RangeError)\` ran for a RangeError only; a TypeError skipped it and hit \`@Catch(TypeError)\`; an empty \`@Catch()\` or no \`@Catch\` is a catch-all). On 0.2.4 and earlier the core never read \`@Catch\` metadata: every attached filter ran for every exception. A filter that returns \`undefined\` falls through to the next matching filter and then the built-in \`HttpException\` mapping (measured: plain Error -> 500, HttpException -> its status). For one shared filter that works on both versions use \`@Catch()\` + \`instanceof\` + \`return undefined\`. Check the install with \`orbit_environment\`.
+- A filter's \`catch(exception, context)\` return value becomes the response: a \`Response\` is used verbatim; any other value is JSON-serialized (measured: a plain object returned 200); \`undefined\` falls through. Headers set on \`context.getResponse()\` are merged even when a \`Response\` is returned (measured: filter \`res.header('X-Filter', 'yes')\` + returned Response 409 kept the header and the returned status).
+- **Guard context types differ per guard.** A hand-written guard receives \`ExecutionContext\` (Web \`Request\`, \`request.headers instanceof Headers\`); \`ThrottlerGuard\` is typed with its own \`ThrottlerContext\` (\`{ getRequest(): ThrottlerRequest; getResponse(): any; getHandler(): Function; getClass(): any }\`) but the core pipeline calls \`canActivate(executionContext)\`, so at runtime it receives the same \`ExecutionContext\` (measured: \`getRequest() instanceof Request\` and \`headers instanceof Headers\` are true). Read headers with \`request.headers.get(...)\`, not \`headers['x-...']\`.
+- Registration: \`@UseGuards/@UsePipes/@UseInterceptors/@UseFilters\` on the handler or controller, or provider-level classes; \`ExecutionPipeline\` resolves them per controller and caches the metadata. On 0.3.0 global enhancers run first: \`APP_*\` providers, then \`app.useGlobal*()\`, then controller, then method (measured order: app -> global -> ctrl). Inline parameter pipes run after method-level pipes.
+- The pipeline passes the exception through filters in order: global -> controller -> method; a filter returning \`undefined\` continues to the next filter and then the built-in mapping (\`HttpException\` -> its status/body; anything else -> 500).
 
 ### Installing and wiring the database layer
 
-\`orbit new\` does **not** install a database layer. When a task needs one, add both
-packages \u2014 \`drizzle-orm\` is a **peer dependency** (>=0.29) of \`orbit-database@0.1.x\` and
-nothing works without it:
+\`orbit new\` does **not** install a database layer. When a task needs one, add both packages \u2014 \`drizzle-orm\` is a **peer dependency** (>=0.29) of \`orbit-database@0.1.x\` and nothing works without it:
 
 \`\`\`sh
 bun add @galaxy-stack/orbit-database drizzle-orm
@@ -849,53 +1073,37 @@ bun add @galaxy-stack/orbit-database drizzle-orm
 
 Two legitimate shapes:
 
-- **orbit-database + Drizzle** \u2014 \`@Entity\`/\`@Column\`, \`DatabaseModule.forRoot/forFeature\`,
-  \`DrizzleRepository\`, \`@Transactional\`.
-- **Plain \`bun:sqlite\`** \u2014 \`import { Database } from 'bun:sqlite'\` behind a token provider
-  plus SQL migrations; no peer dependency. Pick one deliberately and say which in the report.
+- **orbit-database + Drizzle** \u2014 \`@Entity\`/\`@Column\`, \`DatabaseModule.forRoot\`, \`DrizzleRepository\`, \`@Transactional\`.
+- **Plain \`bun:sqlite\`** \u2014 \`import { Database } from 'bun:sqlite'\` behind a token provider plus SQL migrations; no peer dependency. Pick one deliberately and say which in the report.
 
-Complete orbit-database wiring, matching the declarations:
+Complete orbit-database wiring for 0.1.11 (do NOT use \`forFeature\` \u2014 see the cache trap above and topic \`database-pattern\`):
 
 \`\`\`ts
-// tables.ts \u2014 Drizzle tables come from drizzle-orm; the entity decorators point at them
-import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core';
-export const membersTable = sqliteTable('members', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
-  name: text('name').notNull(),
-});
-
-// member.entity.ts
-@Entity('members')
-export class Member {
-  @PrimaryGeneratedColumn('increment') id!: number;
-  @Column() name!: string;
-}
-
 // members.module.ts
+import { Module } from '@galaxy-stack/orbit-core';
+import { DATA_SOURCE, DatabaseModule, DrizzleRepository, type BunDataSource } from '@galaxy-stack/orbit-database';
+
 @Module({
-  imports: [DatabaseModule.forFeature([Member], new Map([[Member, membersTable]]))],
+  imports: [DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })],
   controllers: [MembersController],
   providers: [
     MembersService,
-    { provide: MemberRepository, useFactory: (db: any) => new MemberRepository(db, membersTable), inject: [DATA_SOURCE] },
+    {
+      provide: 'REPOSITORY_Member',
+      useFactory: (ds: BunDataSource) => {
+        ds.registerTable(Member, membersTable);   // membersTable from drizzle-orm/sqlite-core
+        return ds.getRepository(Member);          // -> DrizzleRepository(db, table, Member)
+      },
+      inject: [DATA_SOURCE],
+    },
   ],
 })
 export class MembersModule {}
-
-// member.repository.ts \u2014 DrizzleRepository(db, table, entityClass)
-export class MemberRepository extends DrizzleRepository<Member> {
-  constructor(db: any, table: any) { super(db, table, Member); }
-}
 \`\`\`
 
-App module: \`DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })\` (\`database\`, not
-\`url\`, for SQLite; \`:memory:\` works for tests).
+\`orbit new\` scaffolds no database dependency and no \`forFeature\`; use the provider above (verified end to end: resolve, \`create\`, \`update\`, \`findOne\`, HTTP list).
 
 ### Migrations with drizzle-kit and the bun:sqlite migrator
-
-Measured gap: agents that picked the Drizzle shape still opened \`orbit-database/dist/**\` and
-\`drizzle-orm/bun-sqlite/migrator.d.ts\` because nothing here said how migrations are generated or applied.
-This is the whole workflow, and it is what a real GymFlow backend used.
 
 1. Config file at the backend root \u2014 \`drizzle-kit\` reads it when you run \`bunx drizzle-kit generate\`:
 
@@ -907,7 +1115,7 @@ export default defineConfig({
   dialect: 'sqlite',
   schema: './src/database/schema.ts',   // your sqliteTable definitions
   out: './drizzle',                     // timestamped .sql files land here
-  dbCredentials: { url: process.env.DATABASE_FILE ?? \`./app.db\` },
+  dbCredentials: { url: process.env.DATABASE_FILE ?? './app.db' },
   verbose: true,
   strict: true,
 });
@@ -932,7 +1140,7 @@ if (import.meta.main) {
   const connection = createDatabase();
   try {
     applyMigrations(connection);
-    console.log(\`Migrated \${databaseFile()}\`);
+    console.log('Migrated ' + databaseFile());
   } finally {
     connection.sqlite.close();   // bun:sqlite keeps the process alive without this
   }
@@ -940,66 +1148,42 @@ if (import.meta.main) {
 \`\`\`
 
 - Wrap the file in \`if (import.meta.main)\` so importing it in a test does not migrate anything.
-- Expose the handle as \`{ db, sqlite }\` from your client module: \`drizzle(sqlite)\` gives the
-  drizzle instance, and \`sqlite.close()\` is what lets the process exit.
+- Expose the handle as \`{ db, sqlite }\` from your client module: \`drizzle(sqlite)\` gives the drizzle instance, and \`sqlite.close()\` is what lets the process exit.
 - Scripts: \`"db:generate": "bunx drizzle-kit generate"\`, \`"db:migrate": "bun run src/database/migrate.ts"\`.
-- \`orbit-database\` is optional for this shape. \`DatabaseModule.forRoot/forFeature\` + \`DrizzleRepository\` is the
-  other legitimate shape; pick one deliberately and say which in the report.
-- A probe or script that boots a server or opens the database must close it and call
-  \`process.exit()\` before it ends, or \`run_command\` waits until its timeout. Measured: a boot probe without a
-  close burned the full 120s timeout.
+- \`orbit-database\` is optional for this shape. \`DatabaseModule.forRoot\` + \`DrizzleRepository\` is the other legitimate shape; pick one deliberately and say which in the report.
+- A probe or script that boots a server or opens the database must close it and call \`process.exit()\` before it ends, or the harness waits until its timeout.
 
 ### Rate limiting and throttling recipes \u2014 the complete wiring
 
-**Pick the mechanism first.** The app-level limiter protects every route in one place; the guard gives
-per-route budgets and a 429 with Retry-After.
+**Pick the mechanism first.** The app-level limiter protects every route in one place; the guard gives per-route budgets.
 
-- App-level limiter (no guard): \`const limiter = rateLimit({ windowMs: 60_000, maxRequests: 100 })\`
-  then mount \`limiter.createMiddleware()\` through the middleware machinery
-  (\`consumer.apply(limiter.createMiddleware()).forRoutes('*')\` or \`app.use(...)\`).
-  \`SlidingWindowRateLimiter\` exposes \`increment(key): boolean\`, \`getInfo(key)\`, \`reset(key)\`,
-  \`destroy()\`; \`tokenBucket()\` returns a \`TokenBucketRateLimiter\` with \`consume(key, tokens?)\`.
-
-**Route-level throttling \u2014 the whole DI story is one import.** \`ThrottlerModule.forRoot()\` is
-\`global: true\` and already registers \`{ provide: THROTTLER_OPTIONS, useValue: options }\`, \`THROTTLER_STORAGE\`,
-\`{ provide: THROTTLER_GUARD, useFactory: (options, storage) => new ThrottlerGuard({ ...options, storage }), inject: [THROTTLER_OPTIONS, THROTTLER_STORAGE] }\`
-and \`{ provide: ThrottlerGuard, useExisting: THROTTLER_GUARD }\`. **Do not hand-write that factory and do not
-construct the guard yourself** \u2014 \`@UseGuards(ThrottlerGuard)\` resolves from the container as soon as the
-module is imported by the root module:
+- App-level limiter (no guard): \`const limiter = rateLimit({ windowMs: 60_000, maxRequests: 100 })\` then \`app.use(limiter.createMiddleware())\` or \`consumer.apply(limiter.createMiddleware()).forRoutes('*')\` \u2014 both verified (200, 200, then 429 \`{"statusCode":429,"message":"Too many requests, please try again later.","error":"Too Many Requests"}\` with \`Retry-After\`). \`SlidingWindowRateLimiter\` also exposes \`increment(key): boolean\`, \`getInfo(key)\`, \`reset(key)\`, \`destroy()\`; \`tokenBucket()\` returns a \`TokenBucketRateLimiter\` with \`consume(key, tokens?)\` and the same \`createMiddleware()\`.
+- Route-level throttling \u2014 \`ThrottlerModule.forRoot()\` is \`global: true\` and already registers \`THROTTLER_OPTIONS\`, \`THROTTLER_STORAGE\`, \`THROTTLER_GUARD\` and \`{ provide: ThrottlerGuard, useExisting: THROTTLER_GUARD }\`. **Do not hand-write that factory or construct the guard yourself** \u2014 \`@UseGuards(ThrottlerGuard)\` resolves from the container as soon as the module is imported by the root module.
 
 \`\`\`ts
 // app.module.ts
 @Module({
   imports: [
-    SecurityModule.forRoot({
-      helmet: { frameguard: { action: 'deny' } },
-      csrf: { cookie: { name: 'XSRF-TOKEN', httpOnly: true, sameSite: 'lax' }, ignoreMethods: ['GET', 'HEAD'] },
-    }),
     ThrottlerModule.forRoot({ ttl: 60, limit: 100 }),
-    MembersModule, PackagesModule, PaymentsModule, CheckinsModule,
+    MembersModule,
   ],
 })
 export class AppModule {}
-\`\`\`
 
-**Attach the guard and the 429 filter once, via a shared base controller.** Orbit has no
-\`useGlobalGuards\`/\`useGlobalFilters\`, but \`Reflect.getMetadata\` walks the prototype chain, so a
-class-level decorator on an abstract base class is inherited by every subclass \u2014 one file instead of
-re-editing every controller:
-
-\`\`\`ts
 // common/guarded.controller.ts
 import { Catch, UseFilters, UseGuards, type ExceptionFilter } from '@galaxy-stack/orbit-common';
 import { ThrottlerException, ThrottlerGuard } from '@galaxy-stack/orbit-throttler';
 
-/** ThrottlerException extends Error and carries statusCode = 429, but the orbit-core pipeline only
- *  maps HttpException \u2014 without this filter a throttled request answers 500. */
-@Catch(ThrottlerException)
+// Catch-all + instanceof + return undefined works on orbit-core 0.3.0 (which matches @Catch(T)
+// via instanceof) and on 0.2.4 and earlier (which ignored @Catch and ran every filter).
+// The filter is optional on throttler 0.1.11: ThrottlerException already extends HttpException.
+@Catch()
 export class ThrottlerExceptionFilter implements ExceptionFilter<ThrottlerException> {
   catch(exception: ThrottlerException, context: any) {
+    if (!(exception instanceof ThrottlerException)) return undefined;
     return new Response(
       JSON.stringify({ statusCode: 429, message: exception.message, retryAfter: exception.retryAfter }),
-      { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(exception.retryAfter ?? 60) } },
+      { status: 429, headers: { 'Content-Type': 'application/json' } },
     );
   }
 }
@@ -1018,48 +1202,77 @@ export class MembersController extends GuardedController {
 \`\`\`
 
 - \`Throttle(limit, ttl)\` \u2014 **limit first**; \`Throttle({ limit, ttl })\` and \`SkipThrottle(skip?)\` also exist. \`ttl\` is **seconds**.
-- A filter \`catch(exception, context)\` may return a \`Response\` (used verbatim) or any value that becomes the
-  response body via \`transformToResponse\` \u2014 return a \`Response\` when you need status 429.
-- Custom throttler storage implements \`ThrottlerStorage { increment(key, ttl), get(key), reset(key) }\`;
-  memory storage is the default and \`ThrottlerRedisStorage\` targets Redis (the README name
-  \`RedisThrottlerStorage\` does not exist).
-- Enabling CSRF makes every non-GET request need the token, including your own e2e suite \u2014 keep
-  \`ignoreMethods: ['GET', 'HEAD']\` and give \`getToken(req)\` when API clients cannot carry cookies.
-
-`
+- \`ThrottlerGuard\` default tracker on 0.1.11 reads Web \`Request\` \`Headers\` and reduces \`x-forwarded-for\` to its first (client) IP, then \`x-real-ip\`, then \`'unknown'\` (measured: different \`X-Forwarded-For\` clients got separate buckets; same IP answered 429 on the third request). It writes \`X-RateLimit-Limit\`, \`X-RateLimit-Remaining\`, \`X-RateLimit-Reset\` and \`Retry-After\` through \`context.getResponse()\` (an \`OrbitResponse\` on 0.3.0). On 0.1.10 the tracker read \`headers['x-forwarded-for']\` on a \`Headers\` object, so every client shared one \`'unknown'\` bucket. Pass \`getTracker\` only for a custom key.
+- \`ThrottlerException\` extends \`HttpException\` (status 429) on 0.1.11 and carries \`retryAfter\`; the core pipeline maps it with no filter (measured 429 \`{"statusCode":429,"message":"Too Many Requests"}\`). On throttler 0.1.10 it extended \`Error\` and a \`@UseFilters\` filter was mandatory to avoid a 500. With a filter, \`@Catch()\` + \`instanceof\` + \`return undefined\` works on 0.3.0 (matches \`@Catch(T)\` via \`instanceof\`) and on 0.2.4 and earlier (every attached filter ran).
+- A filter returning \`undefined\` falls through to the next filter / core handling; returning a \`Response\` uses it verbatim. On 0.3.0 headers set on \`context.getResponse()\` are merged even when a \`Response\` is returned (measured with a filter-set header); on 0.2.4 \`getResponse()\` was null.
+- Custom throttler storage implements \`ThrottlerStorage { increment(key, ttl), get(key), reset(key) }\`; memory storage is the default and \`ThrottlerRedisStorage\` targets Redis (the README name \`RedisThrottlerStorage\` does not exist).
+- CSRF: \`CsrfMiddleware\` is 3-arg and still unmountable in 0.1.11; \`SecurityModule.forRoot({ csrf: ... })\` alone does nothing (see topic \`security-checklist\`). If you need CSRF tokens, implement a 2-arg middleware that validates a header/cookie token for non-GET methods.`
   },
   {
     id: "pitfalls",
     title: "Pitfalls - runtime behaviour the declarations do not tell you",
-    summary: "Measured traps: status codes masked by @HttpCode, the two ExceptionFilter interfaces, throttler DI, missing global registration, and version-specific bugs.",
+    summary: "Measured traps: HttpCode (fixed in 0.2.4), @Catch matching (0.3.0 matches via instanceof; 0.2.4 ignored it), getResponse (OrbitResponse on 0.3.0), global enhancers + request scope (0.3.0), SecurityModule/Helmet/Csrf, GraphQL/Auth/DB quirks.",
     content: `Runtime behaviour that contradicts the declarations, plus bugs that are version specific. Every line here was measured against a real install - nothing is inferred. When a signature is missing from the generated surface, report it as a knowledge gap instead of silently reading the declarations.
 
-### HttpCode masks failure statuses (orbit-core <= 0.2.3)
-The shipped build does \`status: httpCode || response.status\`, so a handler decorated \`@HttpCode(201)\` answers 201 even when a pipe rejected the body or \`ThrottlerGuard\` rejected the request. Measured on 0.2.3: a rejecting pipe without \`@HttpCode\` answers 400 correctly; the same handler with \`@HttpCode(201)\` answers 201; throttling answers \`200,200,429,429\` without \`@HttpCode\` and 201,201,201 with it. Workaround until the runtime fix ships: keep \`@HttpCode\` off any handler that can fail and return an explicit \`Response\` with the success status. Do not blame \`ZodValidationPipe\`.
+### HttpCode masks failure statuses (orbit-core <= 0.2.3, fixed in 0.2.4, still fixed in 0.3.0)
+The shipped <= 0.2.3 build did \`status: httpCode || response.status\`, so a handler decorated \`@HttpCode(201)\` answered 201 even when a pipe rejected the body or \`ThrottlerGuard\` rejected the request. **Fixed in 0.2.4:** the published build computes \`const status = response.status >= 400 ? response.status : httpCode || response.status;\`. Measured on 0.2.4 and 0.3.0: an invalid body with \`@HttpCode(201)\` answers 400, and a throttled handler answers 429. Keep \`@HttpCode\` off any handler that can fail only if you must support <= 0.2.3; check your version with \`orbit_environment\`. Do not blame \`ZodValidationPipe\`.
 
-### There are two ExceptionFilter interfaces
-\`orbit-core\` types a filter against an \`ExecutionContext\` (\`getRequest()\`, \`getResponse()\`, \`getHandler()\`, \`getClass()\`); \`orbit-common\` exports one typed against a Nest \`ArgumentsHost\` that declares \`getArgs()\` / \`getArgByIndex()\` / \`getType()\`. The runtime hands the core interface. Type the second parameter \`any\` and use only the four methods above.
+### @Catch matching changed in 0.3.0: 0.2.4 and earlier ignored it
+In published orbit-core 0.2.4 and earlier the core never reads \`getCatchExceptions()\` / the \`CATCH_KEY\` metadata: a filter attached with \`@UseFilters\` runs for EVERY exception, in order, whether its \`@Catch(...)\` list matches or not (verified on 0.2.4: a \`@Catch(ThrottlerException)\` filter also handled \`NotFoundException\` and a plain \`Error\`). **On orbit-core 0.3.0 the matcher is live** (measured on the published tarball): \`@Catch(RangeError)\` only runs for a RangeError, a TypeError skips that filter and reaches a \`@Catch(TypeError)\` filter, an empty \`@Catch()\` or no \`@Catch\` is a catch-all, matching is \`instanceof\`, and a filter that returns \`undefined\` falls through to the next matching filter and then the built-in \`HttpException\` mapping. Write every filter to test \`instanceof\` and \`return undefined\` for anything it does not handle, and use a catch-all \`@Catch()\` when one filter must serve several exception types \u2014 that shape is correct on BOTH versions. Check the installed version with \`orbit_environment\`.
+
+### getResponse() returns an OrbitResponse on 0.3.0 (it was null on 0.2.4)
+On 0.3.0 guards, interceptors and filters receive an \`ExecutionContext\` whose \`getResponse()\` is the \`OrbitResponse\` controller (\`status/header/setHeader/getHeader/json/send/end/redirect\`), not \`null\` (measured; \`switchToHttp().getResponse()\` is the same object). Headers set on it in a guard or filter do reach the response; a guard's \`status()\` does not override a handler's returned status; a filter that returns \`undefined\` lets built-in handling decide the status. \`ThrottlerGuard\` writes \`X-RateLimit-*\` and \`Retry-After\` through it. On 0.2.4 and earlier it was always \`null\`, so write \`context.getResponse()?.header?.(...)\` if the app must run on <= 0.2.4.
+
+### One ExceptionFilter contract on 0.3.0
+\`orbit-core\` and \`orbit-common\` now share the \`@galaxy-stack/orbit-common\` contracts (\`ExecutionContext\` extends \`ArgumentsHost\`, with \`getArgs()\` / \`getArgByIndex()\` / \`getType()\` / \`switchToHttp()\` / \`switchToRpc()\` / \`switchToWs()\`). Measured on 0.3.0: \`getType() === 'http'\`, \`getArgs()\` works, \`getResponse()\` is the \`OrbitResponse\`. The earlier "two disagreeing interfaces / getArgs throws" trap is gone; still type filter parameters as \`ArgumentsHost\` or \`any\` rather than reading positional indexes.
 
 ### A filter's return value becomes the response
-Return a \`Response\` when you need a specific status; returning a plain object yields 200/204.
+Return a \`Response\` when you need a specific status; returning a plain object yields 200 (measured on 0.3.0); returning \`undefined\` falls through. On 0.3.0 headers set on \`context.getResponse()\` are merged even when a \`Response\` is returned.
 
-### ThrottlerGuard needs DI and a 429 filter
-\`ThrottlerModule.forRoot()\` is \`global: true\` and already provides \`THROTTLER_OPTIONS\`, \`THROTTLER_STORAGE\` and \`THROTTLER_GUARD\` - do not hand-write the factory. \`ThrottlerException\` extends \`Error\` and the pipeline only maps \`HttpException\`, so an uncaught rejection answers 500: add one \`@Catch(ThrottlerException)\` filter on a shared base controller. \`@Throttle(limit, ttl)\` takes the limit first and \`ttl\` is seconds.
+### ThrottlerGuard needs DI; the 429 is automatic on 0.1.11
+\`ThrottlerModule.forRoot()\` is \`global: true\` and already provides \`THROTTLER_OPTIONS\`, \`THROTTLER_STORAGE\` and \`THROTTLER_GUARD\` - do not hand-write the factory. On throttler 0.1.11 \`ThrottlerException\` extends \`HttpException\` (status 429) and the pipeline maps it without any filter (measured 429 body); on 0.1.10 it extended \`Error\` and an uncaught rejection answered 500, so a filter was mandatory. \`@Throttle(limit, ttl)\` takes the limit first and \`ttl\` is seconds. On 0.1.11 the default tracker reads Web \`Headers\` and the first \`x-forwarded-for\` IP (then \`x-real-ip\`), so per-IP buckets work out of the box; on 0.1.10 \`req.headers?.['x-forwarded-for']\` was undefined on a Web \`Request\` and all clients shared \`'unknown'\` unless \`getTracker\` was passed.
 
-### No global pipes, guards or filters
-There is no \`useGlobalPipes\` / \`useGlobalGuards\` / \`useGlobalFilters\`. Use \`@UsePipes\` / \`@UseGuards\` / \`@UseFilters\` on a shared abstract base controller - \`Reflect.getMetadata\` walks the prototype chain, so class-level decorators are inherited and you edit one file instead of every controller.
+### The SecurityModule does not apply Helmet or CSRF, and both middlewares are broken
+\`SecurityModule.forRoot({ helmet: ..., csrf: ... })\` only registers providers; no response changes until middleware is mounted. \`new HelmetMiddleware().use\` and \`new CsrfMiddleware().use\` take \`(req, res, next)\` while the pipeline calls \`(request, next)\` and expects a \`Response\` \u2014 \`app.use(new HelmetMiddleware())\` and \`consumer.apply(HelmetMiddleware).forRoutes('*')\` both throw \`TypeError: next is not a function\` and return 500 (re-measured on orbit-security 0.1.11). The core built-in secure headers (\`OrbitFactory.create(AppModule, { security })\`, on by default) are what actually protect responses. Use \`rateLimit({...}).createMiddleware()\`, \`createApiKeyManager().createMiddleware()\` or a 2-arg middleware via \`app.use\` / \`consumer.apply\`.
+
+### AuthGuard: JwtAuthGuard exists on 0.1.11; custom extractToken only needed on 0.1.10
+- Published orbit-auth@0.1.11 exports \`AuthGuard\` AND \`JwtAuthGuard\` (DI-provided by \`AuthModule.forRoot({ jwt: { secret } })\`); \`LocalAuthGuard\` does not exist. Configure with \`AuthModule.forRoot({ jwt: { secret } })\`; a custom \`guard.extractToken\` is optional.
+- On 0.1.11 the default \`extractToken\` reads Web \`Request\` \`Headers\`: measured 200 on a protected route with \`Authorization: Bearer <token>\` and no custom extractor. On 0.1.10 the default read \`request.headers?.['authorization']\` (undefined on a Web \`Request\`), so every protected request answered 401 "No token provided"; there, pass \`extractToken: (req) => req.headers?.get?.('authorization')?.split(' ')[1] ?? null\`.
+- On 0.1.11 \`UnauthorizedException\` and \`ForbiddenException\` from orbit-auth extend \`HttpException\` (from orbit-core), so the pipeline maps them to 401/403 with no filter (measured: no token 401 "No token provided", bad token 401 "Invalid token", wrong role 403 "Insufficient permissions"). On 0.1.10 they extended \`Error\` (500 without a filter).
+- \`@Public()\` and \`@Roles('admin')\` work. \`@CurrentUser()\` resolves \`request.user\` on 0.1.11 (measured: the handler received the decoded payload); on 0.1.10 it was metadata-only and \`undefined\`.
+- \`jose\` is a required peer dependency (\`npm i jose\`).
+
+### GraphQL 0.1.16 fixed resolver DI, @ResolveField, @InputType naming and ID/Int/Float symbols
+- \`GraphQLModule.forRoot(...)\` provides \`GraphQLHandler\` but still does NOT attach routes; mount it with \`app.use\` in \`main.ts\` (GET /graphql stays 404 before the mount; 200 Playground after; 405 with \`playground: false\`).
+- **Resolver DI works on 0.1.16:** resolvers listed in \`GraphQLModule.forRoot({ resolvers: [...] })\` are registered as providers and injected instances are passed to \`buildSchema\` (measured: a resolver injecting a service from an imported module worked, as did an unregistered \`@Injectable()\` dependency). On 0.1.15 and earlier resolvers were constructed with \`new Resolver()\` and constructor DI was NOT injected. Keep \`= new Service()\` defaults if the resolver may also be constructed outside DI.
+- **\`@ResolveField\` is wired on 0.1.16** for fields DECLARED with \`@Field()\` on the \`@ObjectType\`: the resolver method replaces that field's resolver (measured: declared nullable \`label\` returned the resolver value; an undeclared field is ignored). Its arguments are NOT added to the schema (querying an argument fails with \`Unknown argument\`), while \`@Parent()\` and \`@Loader()\` work. On 0.1.15 and earlier it was not wired at all.
+- **\`@InputType()\` naming on 0.1.16:** bare \`@InputType()\` keeps the class name (\`CreateXInput\` -> \`CreateXInput\`); \`@InputType('CreateX')\` exposes exactly \`CreateX\` (no suffix). On 0.1.15 and earlier both appended \`Input\` (\`CreateXInput\` -> \`CreateXInputInput\`; \`@InputType('CreateX')\` -> \`CreateXInput\`).
+- **\`@Field(() => ID)\` / \`Int\` / \`Float\` exported symbols work on 0.1.16** (0.1.15 crashed schema building with a \`Reflect.getMetadata\` TypeError; use \`'ID'\` / \`'Int'\` / \`'Float'\` literals only for <= 0.1.15).
+- **\`@Field()\` without a type function:** 0.1.16 reads \`design:type\` \u2014 \`string\` -> String, \`number\` -> Float, \`boolean\` -> Boolean, \`Date\` -> DateTime (ISO-8601 string, measured \`"2024-01-02T03:04:05.000Z"\`). Arrays are NOT inferred as lists \u2014 write \`@Field(() => [String])\`; an untyped array field was typed String and failed on list values. On 0.1.15 and earlier \`design:type\` was ignored (always String, and Date serialized as epoch-ms).
+- Resolver instance properties must not share a name with query/mutation methods (the builder uses \`resolver[methodName]\`).
+- Loaders: use \`createDataLoader(batchFn)\`; \`new DataLoader(batchFn)\` fails because the exported \`DataLoader\` expects an options object. \`@Context()\` receives \`{ request, loaders }\`.
+- \`introspection: false\` answers 400 "GraphQL introspection is disabled."; defaults are introspection/playground true and \`security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 }\`. A plain introspection query exceeds the 1000 complexity budget by default (measured 1111) \u2014 raise \`maxComplexity\` when introspecting.
+
+### DatabaseModule dynamic modules collide
+Every \`DatabaseModule\` dynamic module uses the same \`module\` class, and the scanner caches compiled modules by \`.module\`, so only the first one is compiled (still true on orbit-core 0.3.0 + orbit-database 0.1.11). \`forRoot()\` + \`forFeature()\` loses the repositories (\`No provider found for REPOSITORY_X\`, in the same module or an imported feature module); two \`forFeature()\` calls drop both; \`forFeature()\` alone misses \`DATA_SOURCE\`. \`forFeature(entities, tableMapping)\` requires a \`Map\`. Register repositories with factory providers (\`@Inject(DATA_SOURCE)\`) instead. Also \`drizzle-orm\` must be installed or SQLite throws \`SQLite initialization failed: Cannot find package 'drizzle-orm'\`. \`@InjectRepository\` metadata is ignored by the core container.
+
+### Metadata the core reads, and metadata it ignores
+The core pipeline reads \`UseGuards\`, \`UsePipes\`, \`UseInterceptors\`, \`UseFilters\`, \`Catch\` and \`HttpCode\` metadata off the class/prototype chain, plus \`APP_*\` provider tokens and \`app.useGlobal*()\` on 0.3.0; the module scanner reads \`imports/controllers/providers/exports\` plus \`configure()\` on \`NestModule\` and \`@Global()\`. Anything else (e.g. \`@InjectRepository\`) must be wired by hand.
+
+### Request scope is per-request on 0.3.0
+On orbit-core 0.3.0 the container has a per-request store (\`AsyncLocalStorage\`, entered by the request handler): inside one HTTP request a \`Scope.REQUEST\` provider and \`@Inject(REQUEST)\` resolve to the same instance across the controller and its injected services, and the next request gets a fresh instance (measured: same id in controller + service + \`REQUEST\`; cross-request ids differ; \`Scope.TRANSIENT\` stays fresh per injection). Outside a request scope \`container.resolve()\` creates a fresh REQUEST-scoped instance per call. On 0.2.4 and earlier there was no per-request store \u2014 every \`resolve()\` created a fresh instance \u2014 so keep request data as handler arguments if the app must run on <= 0.2.4.
+
+### Global enhancers exist on 0.3.0 (they did not on 0.2.4)
+\`OrbitApplication\` has \`useGlobalGuards\`, \`useGlobalPipes\`, \`useGlobalInterceptors\`, \`useGlobalFilters\` and \`getGlobalEnhancers()\`; modules can provide \`APP_GUARD\`, \`APP_PIPE\`, \`APP_INTERCEPTOR\`, \`APP_FILTER\` from @galaxy-stack/orbit-core. Order: \`APP_*\` providers, then \`useGlobal*()\` instances, then controller, then method (measured). On 0.2.4 and earlier only \`@UseGuards/@UsePipes/@UseInterceptors/@UseFilters\` on controllers/methods (or an inherited abstract base controller) existed; still avoid per-controller duplication with a shared base controller when targeting old versions.
 
 ### The scaffold tools return text
 \`orbit_scaffold_module\` and \`orbit_scaffold_graphql\` generate copy-paste-ready code; they never write files. The module scaffold wires no database on purpose - follow the recipes topic for the real wiring.
 
-### Never run bunx @galaxy-stack/orbit-cli@latest
-\`bunx\` re-resolves from the registry on every call and stalls for minutes when it is slow. The \`orbit\` and \`nebula\` binaries are already on \`PATH\`.
-
 ### Processes that boot a server or open the database must exit
-Close the handle (\`sqlite.close()\`) and call \`process.exit()\` in any script or probe that boots the app, or \`run_command\` waits until its timeout - measured: a boot probe without a close burned the full 120s.
+Close the handle (\`app.close()\`, \`server.close()\`, \`sqlite.close()\`) and call \`process.exit()\` in any script or probe that boots the app, or the command waits until its timeout - measured: a boot probe without a close burned the full 120s.
 
 ### The package READMEs contradict their own types
-\`trust the declarations, not the READMEs\` is literal: \`security/README.md\` teaches \`csrf: { enabled, tokenKey, cookieName }\` and \`throttler/README.md\` teaches \`throttlers: [...]\` and \`RedisThrottlerStorage\`; none of those exist. The generated api-surface topic is the authority.`
+'Trust the declarations, not the READMEs' is literal: \`security/README.md\` teaches \`csrf: { enabled, tokenKey, cookieName }\` and \`throttler/README.md\` teaches \`throttlers: [...]\` and \`RedisThrottlerStorage\`; none of those exist. The generated api-surface topic is the authority.`
   },
   {
     id: "absent",
@@ -1069,22 +1282,33 @@ Close the handle (\`sqlite.close()\`) and call \`process.exit()\` in any script 
 
 ### APIs that are NestJS, not Orbit
 - \`app.setGlobalPrefix(...)\` - the prefix belongs to the controller path: \`@Controller('api/v1/members')\`.
-- \`app.useGlobalPipes\` / \`app.useGlobalGuards\` / \`app.useGlobalFilters\` - decorate a shared abstract base controller instead.
+- \`app.setGlobalPrefix\` is still absent (see above). \`app.useGlobalPipes\` / \`app.useGlobalGuards\` / \`app.useGlobalInterceptors\` / \`app.useGlobalFilters\` DO exist on orbit-core 0.3.0 (they did not on 0.2.4) \u2014 along with the \`APP_GUARD\` / \`APP_PIPE\` / \`APP_INTERCEPTOR\` / \`APP_FILTER\` provider tokens.
 - \`app.handle(Request)\` for e2e - \`OrbitApplication\` has no public \`handle()\`; boot with \`OrbitFactory.create(AppModule, { port: 0 })\` and \`fetch\` the real port.
+- \`app.getHttpServer()\` - use \`app.getServer()\` (or \`app.port\` after \`listen\`).
+- \`NestFactory\` / \`NestExpressApplication\` / \`NestFastifyApplication\` - \`OrbitFactory\` / \`OrbitApplication\`.
+- \`@nestjs/class-validator\` DTOs - Zod schemas + \`ZodValidationPipe\` / \`ValidationPipe\`.
+- \`PartialType\` / \`OmitType\` / \`PickType\` / \`IntersectionType\` - not exported by orbit-graphql; write Zod or a plain class.
 
 ### Symbol names that look right but are wrong
-- \`NotFoundError\` - the class is \`NotFoundException\` (orbit-common).
+- \`NotFoundError\` - the class is \`NotFoundException\` (orbit-common / orbit-core).
+- \`Sanitizer\` - no such export; use \`sanitizeHtml\`, \`stripHtml\`, \`sanitizeString\`, \`sanitizeObject\`, \`escapeHtml\` or the pipes \`SanitizationPipe\`, \`XssPipe\`, \`SqlInjectionPipe\` from orbit-security.
+- \`ApiKeyGuard\` - API keys are middleware: \`createApiKeyManager().createMiddleware()\`.
+- \`LocalAuthGuard\` (and other strategy subclasses) - orbit-auth 0.1.11 exports \`AuthGuard\` and \`JwtAuthGuard\` only. Configure \`AuthModule.forRoot({ jwt: { secret } })\` and use \`@UseGuards(AuthGuard)\` or \`@UseGuards(JwtAuthGuard)\`. On 0.1.10 only \`AuthGuard\` existed.
+- \`DatabaseService\` / \`Repository<User>\` as an injectable - use \`BunDataSource\`, \`DrizzleRepository\`, \`DATA_SOURCE\` and repository tokens.
+- \`MessageHandler\` / \`EventHandler\` / \`TcpTransport\` - use \`@MessagePattern\` / \`@EventPattern\` and \`Transport.TCP\`.
 - \`RedisThrottlerStorage\` - the export is \`ThrottlerRedisStorage\`.
 - \`throttlers: [...]\` and \`csrf: { enabled, tokenKey, cookieName }\` - README-only shapes; the real option interfaces are in the generated api-surface topic.
 - \`ThrottlerModuleOptions.ttl\` / \`.limit\` are not own members - they are inherited from \`ThrottlerOptions\` via \`extends\`.
 
 ### Imports that will not resolve
-- \`Body\`, \`Param\`, \`Query\`, \`HttpCode\`, \`UseGuards\`, \`UsePipes\`, \`Catch\` from \`@galaxy-stack/orbit-core\` - these live in \`@galaxy-stack/orbit-common\`; importing them from core throws \`Export named '...' not found\`.
-- \`@Body(new ZodValidationPipe(schema))\` - \`@Body\` takes an optional field name only; put the pipe at method level with \`@UsePipes(...)\`.
+- \`Body\`, \`Param\`, \`Query\`, \`Headers\`, \`Req\`, \`Res\`, \`HttpCode\`, \`UseGuards\`, \`UsePipes\`, \`UseFilters\`, \`UseInterceptors\`, \`Catch\` from \`@galaxy-stack/orbit-core\` - on **0.2.4 and earlier** these live only in \`@galaxy-stack/orbit-common\` and importing them from core throws \`Export named '...' not found\`. **On orbit-core 0.3.0 they are re-exported from core too** (measured: \`core.Body === common.Body\`), so either import works; \`@galaxy-stack/orbit-common\` works on every version. \`Controller/Get/Post/Module/Injectable/Inject/Optional/Scope/OrbitFactory\` and the exception classes are in core.
+- \`@Body(new ZodValidationPipe(schema))\` - the first argument is the field selector, not a pipe: the pipe object is treated as a field name and validation is silently skipped (measured on 0.3.0: handler ran with \`undefined\`). Use \`@Body(undefined, new ZodValidationPipe(schema))\` (inline pipe, orbit-core 0.3.0) or \`@UsePipes(...)\` at method level (works on all versions).
+- \`jose\` is required at runtime for orbit-auth JWT signing/verification; \`drizzle-orm\` is required for orbit-database even with SQLite.
 
-### Capabilities this CLI does not have
-- There is no \`manage_session\`, \`preview\` or browser/perception tool in the catalog. To exercise a running app, start it detached with \`run_command\` and probe it with \`curl\`, then stop it.
-- The scaffold flag \`withDatabase\` does not exist (it never did anything); wire the database with \`DatabaseModule\` + \`DrizzleRepository\` per the recipes topic.`
+### Capability notes
+- There is no \`manage_session\`, \`preview\` or browser/perception tool in the catalog. To exercise a running app, start it detached and probe it with \`curl\`, then stop it.
+- The scaffold flag \`withDatabase\` does not exist (it never did anything); wire the database with \`DatabaseModule\` + \`DrizzleRepository\` per the recipes topic.
+- \`orbit new --template\` exists in the CLI: \`api\` (default), \`graphql\`, \`microservice\`. There is no \`--template nest\` or \`--template fullstack\`.`
   }
 ];
 function sectionsOf(entry) {
@@ -1188,13 +1412,19 @@ var RECIPE_TASKS = {
   filters: { topic: "recipes", section: SECTION_ALIASES["pipeline"] },
   guards: { topic: "recipes", section: SECTION_ALIASES["pipeline"] },
   "request-pipeline": { topic: "recipes", section: SECTION_ALIASES["pipeline"] },
-  "zod-validation": { topic: "validation-pattern", section: "validation-pattern" },
-  "e2e-test": { topic: "testing-pattern", section: "testing-pattern" },
-  graphql: { topic: "graphql-pattern", section: "graphql-pattern" },
-  microservices: { topic: "microservices-pattern", section: "microservices-pattern" },
-  "status-code-bug": { topic: "pitfalls", section: "httpcode-masks-failure-statuses-orbit-core-0-2-3" },
+  "zod-validation": { topic: "validation-pattern", section: "validation-with-zod" },
+  "e2e-test": { topic: "testing-pattern", section: "testing" },
+  graphql: { topic: "graphql-pattern", section: "graphql-resolvers-and-security" },
+  microservices: { topic: "microservices-pattern", section: "microservices-transports" },
+  "status-code-bug": { topic: "pitfalls", section: "httpcode-masks-failure-statuses-orbit-core-0-2-3-fixed-in-0-2-4" },
   "wrong-import": { topic: "absent", section: "imports-that-will-not-resolve" },
-  "nest-apis-that-do-not-exist": { topic: "absent", section: "apis-that-are-nestjs-not-orbit" }
+  "nest-apis-that-do-not-exist": { topic: "absent", section: "apis-that-are-nestjs-not-orbit" },
+  auth: { topic: "security-checklist", section: "security-checklist" },
+  "jwt-auth": { topic: "security-checklist", section: "security-checklist" },
+  "api-key": { topic: "security-checklist", section: "security-checklist" },
+  "graphql-handler": { topic: "graphql-pattern", section: "graphql-resolvers-and-security" },
+  "database-repository": { topic: "database-pattern", section: "database-and-repository" },
+  transactional: { topic: "database-pattern", section: "database-and-repository" }
 };
 function sectionAliases() {
   return [...new Set([...Object.keys(SECTION_ALIASES), ...Object.keys(TOPIC_ALIASES), ...Object.keys(RECIPE_TASKS)])].sort();
@@ -1244,12 +1474,12 @@ var TOOLS = [
   {
     name: "orbit_scaffold_module",
     annotations: { title: "orbit scaffold module", readOnlyHint: true },
-    description: 'Generate an in-memory Orbit feature module (module, controller with Zod validation, service, optional test) as copy-paste-ready code. This is a starting shape only \u2014 it wires NO database. For a real database follow the api-surface topic section "installing-and-wiring-the-database-layer" (DatabaseModule + DrizzleRepository) instead of adapting this output.',
+    description: 'Generate an in-memory Orbit feature module (module, controller with Zod validation, service, optional test) as copy-paste-ready code. This is a starting shape only \u2014 it wires NO database. For a real database call orbit_recipe({ task: "database-wiring" }) (DatabaseModule + DATA_SOURCE provider + DrizzleRepository) instead of adapting this output.',
     inputSchema: {
       type: "object",
       properties: {
         name: { type: "string", description: 'Feature name in kebab-case, e.g. "user"' },
-        withTests: { type: "boolean", description: "Include a bun:test unit test file" }
+        withTests: { type: "boolean", description: "Include bun:test service and controller test files" }
       },
       required: ["name"]
     }
@@ -1304,8 +1534,11 @@ var TOOLS = [
     }
   }
 ];
+function kebab(name) {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/[_\s]+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
+}
 function pascal(name) {
-  return name.split(/[-_]/).map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join("");
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").split(/[-_\s]+/).filter((part) => part.length > 0).map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join("");
 }
 var DOCS_STAMP = `> orbit-mcp docs - the generated **api-surface** topic carries every export of the \`@galaxy-stack/orbit-*\` packages (signatures, interface members, class methods).
 Read one package section, or one symbol with \`{ symbol: "ThrottlerGuard" }\`, instead of opening \`node_modules/**/*.d.ts\`.
@@ -1469,6 +1702,9 @@ ${section.body}`);
         return `- ${entry.name}${entry.version ? "@" + entry.version : ""} \u2014 ${state}`;
       });
       const absent = API_SURFACE_PACKAGES.filter((entry) => !installed.some((item) => item.name === entry.name)).map((entry) => entry.name);
+      const compared = installed.filter((entry) => generated.has(entry.name));
+      const mismatched = compared.filter((entry) => generated.get(entry.name) !== entry.version).map((entry) => entry.name);
+      const deltaLine = compared.length === 0 ? "No installed @galaxy-stack package is part of the generated surface \u2014 the delta is total: read the installed declarations." : mismatched.length === 0 ? `All ${compared.length} compared packages match the generated surface.` : `Version delta (${mismatched.length}/${compared.length}): ${mismatched.map((name) => `${name}@${installed.find((item) => item.name === name).version} (surface: ${generated.get(name)})`).join(", ")}. The declarations of THAT install win for these packages.`;
       return text([
         `# Orbit environment (${root})`,
         "",
@@ -1477,6 +1713,7 @@ ${section.body}`);
         ...rows.length === 0 ? ["- no @galaxy-stack packages found"] : rows,
         ...absent.length === 0 ? [] : ["", `Not installed here: ${absent.join(", ")}.`],
         "",
+        deltaLine,
         `Generated surface: ${API_SURFACE_PACKAGES.map((entry) => entry.name + "@" + entry.version).join(", ")}.`,
         'A different version means the declarations of THAT install win for the delta: read the package section with orbit_knowledge_read({ id: "api-surface", section: "<package>" }) and report a genuinely missing symbol as a knowledge gap.'
       ].join(`
@@ -1484,13 +1721,13 @@ ${section.body}`);
     }
     case "orbit_scaffold_module": {
       const name = String(args.name || "feature");
-      const kebab = name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-      const cls = pascal(name);
+      const kebabName = kebab(name) || "feature";
+      const cls = pascal(name) || "Feature";
       const files = [];
-      files.push(`// src/${kebab}/${kebab}.module.ts
+      files.push(`// src/${kebabName}/${kebabName}.module.ts
 import { Module } from '@galaxy-stack/orbit-core';
-import { ${cls}Controller } from './${kebab}.controller';
-import { ${cls}Service } from './${kebab}.service';
+import { ${cls}Controller } from './${kebabName}.controller';
+import { ${cls}Service } from './${kebabName}.service';
 
 @Module({
   controllers: [${cls}Controller],
@@ -1498,7 +1735,7 @@ import { ${cls}Service } from './${kebab}.service';
   exports: [${cls}Service],
 })
 export class ${cls}Module {}`);
-      files.push(`// src/${kebab}/${kebab}.service.ts
+      files.push(`// src/${kebabName}/${kebabName}.service.ts
 import { Injectable } from '@galaxy-stack/orbit-core';
 
 export interface Create${cls}Input {
@@ -1519,16 +1756,17 @@ export class ${cls}Service {
     return item;
   }
 }`);
-      files.push(`// src/${kebab}/${kebab}.controller.ts
+      files.push(`// src/${kebabName}/${kebabName}.controller.ts
 import { Controller, Get, Post, ZodValidationPipe } from '@galaxy-stack/orbit-core';
 import { Body, HttpCode, NotFoundException, Param, UsePipes } from '@galaxy-stack/orbit-common';
 import { z } from 'zod';
-import { ${cls}Service } from './${kebab}.service';
+import { ${cls}Service } from './${kebabName}.service';
 
-/** @Body accepts only a field name, so the schema is bound with @UsePipes at method level. */
+/** @Body takes only a field name, so the schema is bound with @UsePipes at method level
+ *  (on orbit-core 0.3.0+ @Body(undefined, new ZodValidationPipe(schema)) also works inline). */
 export const Create${cls}Schema = z.object({ name: z.string().min(1) });
 
-@Controller('${kebab}')
+@Controller('${kebabName}')
 export class ${cls}Controller {
   constructor(private readonly service: ${cls}Service) {}
 
@@ -1548,15 +1786,31 @@ export class ${cls}Controller {
   create(@Body() body: z.infer<typeof Create${cls}Schema>) { return this.service.create(body); }
 }`);
       if (args.withTests) {
-        files.push(`// src/${kebab}/${kebab}.service.test.ts
+        files.push(`// src/${kebabName}/${kebabName}.service.test.ts
 import { describe, test, expect } from 'bun:test';
-import { ${cls}Service } from './${kebab}.service';
+import { ${cls}Service } from './${kebabName}.service';
 
 describe('${cls}Service', () => {
   test('creates and finds items', () => {
     const service = new ${cls}Service();
     const created = service.create({ name: 'demo' });
     expect(service.find(created.id)?.name).toBe('demo');
+  });
+});`);
+        files.push(`// src/${kebabName}/${kebabName}.controller.test.ts
+import { describe, test, expect } from 'bun:test';
+import { ${cls}Controller, Create${cls}Schema } from './${kebabName}.controller';
+import { ${cls}Service } from './${kebabName}.service';
+
+describe('${cls}Controller', () => {
+  test('rejects an empty name with the Zod schema', () => {
+    expect(Create${cls}Schema.safeParse({ name: '' }).success).toBe(false);
+    expect(Create${cls}Schema.safeParse({ name: 'demo' }).success).toBe(true);
+  });
+
+  test('creates through the service', () => {
+    const controller = new ${cls}Controller(new ${cls}Service());
+    expect(controller.create({ name: 'demo' }).name).toBe('demo');
   });
 });`);
       }
@@ -1566,36 +1820,92 @@ describe('${cls}Service', () => {
     }
     case "orbit_scaffold_graphql": {
       const name = String(args.name || "feature");
-      const kebab = name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-      const cls = pascal(name);
-      const loader = args.withLoaders ? `
-  @ResolveField(() => Author)
-  author(@Parent() parent: ${cls}, @Loader('authorLoader') loader: DataLoader) {
-    return loader.load(parent.authorId);
+      const kebabName = kebab(name);
+      const cls = pascal(name) || "Feature";
+      const camel = kebabName.replace(/-([a-z0-9])/g, (_, char) => char.toUpperCase()) || "feature";
+      const imports = [
+        "Resolver",
+        "Query",
+        "Mutation",
+        "Args",
+        "ObjectType",
+        "Field",
+        "InputType",
+        "ID",
+        ...args.withLoaders ? ["ResolveField", "Parent", "Loader", "createDataLoader", "type DataLoader"] : []
+      ];
+      const loaderMethod = args.withLoaders ? `
+  // Working loader usage: the loader factory runs per request and receives keys.
+  @Query(() => String)
+  async ${camel}Label(@Args('id') id: string, @Loader('labelLoader') loader: DataLoader<string, string>) {
+    return loader.load(id);
+  }
+
+  // orbit-graphql 0.1.16 wires @ResolveField only for fields DECLARED with @Field() on the
+  // @ObjectType (\`@Field({ nullable: true }) label?: string\`); an undeclared field is ignored.
+  // Resolver arguments are NOT added to the schema, so @Parent() and @Loader() are the usable
+  // parameters. On 0.1.15 and earlier @ResolveField was not wired at all.
+  @ResolveField(() => String)
+  label(@Parent() parent: ${cls}, @Loader('labelLoader') loader: DataLoader<string, string>) {
+    return loader.load(parent.id);
   }` : "";
-      return text(`// src/${kebab}/${kebab}.resolver.ts
-import { Resolver, Query, Mutation, Args${args.withLoaders ? ", ResolveField, Parent, Loader" : ""} } from '@galaxy-stack/orbit-graphql';
-${args.withLoaders ? `import { DataLoader } from '@galaxy-stack/orbit-graphql';
-` : ""}
+      const loaderConfig = args.withLoaders ? `
+//   loaders: {
+//     labelLoader: () => createDataLoader(async (ids: readonly string[]) => ids.map((id) => 'label:' + id)),
+//   },` : "";
+      return text(`// src/${kebabName}/${kebabName}.resolver.ts
+import { ${imports.join(", ")} } from '@galaxy-stack/orbit-graphql';
+import { ${cls}Service } from './${kebabName}.service';
+
+// GraphQL type names on orbit-graphql 0.1.16: bare @InputType() keeps the class name
+// (Create${cls}Input stays Create${cls}Input) and the exported ID/Int/Float symbols work in
+// type functions. On 0.1.15 and earlier @InputType() appended Input (Create${cls}InputInput)
+// and the ID/Int/Float symbols crashed the builder \u2014 use 'ID' / 'Int' / 'Float' literals there.
+@ObjectType()
+export class ${cls} {
+  @Field(() => ID)
+  id!: string;
+
+  @Field()
+  name!: string;
+}
+
+@InputType()
+export class Create${cls}Input {
+  @Field()
+  name!: string;
+}
 
 @Resolver(() => ${cls})
 export class ${cls}Resolver {
-  constructor(private readonly service: ${cls}Service) {}
+  // GraphQLModule.forRoot({ resolvers: [${cls}Resolver] }) registers resolvers as DI providers
+  // on orbit-graphql 0.1.16+, so constructor injection resolves ${cls}Service from the module
+  // graph. The = new ${cls}Service() default keeps direct construction working too.
+  constructor(private readonly service: ${cls}Service = new ${cls}Service()) {}
 
+  // Do not name a resolver property like the query method: the builder dispatches
+  // resolver[methodName]. Query names are camelCase (a kebab-case name is not a valid method).
   @Query(() => [${cls}])
-  ${kebab}() { return this.service.list(); }
+  list${cls}() { return this.service.list(); }
 
   @Mutation(() => ${cls})
-  create${cls}(@Args('input') input: Create${cls}Input) {
+  create${cls}(@Args('input', { type: () => Create${cls}Input }) input: Create${cls}Input) {
     return this.service.create(input);
-  }${loader}
+  }${loaderMethod}
 }
 
+// GraphQLModule builds the schema and registers GraphQLHandler but does NOT mount HTTP routes.
+// Resolve it in main.ts and forward /graphql:
+//   const handler = await app.getContainer().resolve<GraphQLHandler>('GraphQLHandler');
+//   app.use(async (req, next) => new URL(req.url).pathname !== '/graphql' ? next() : handler.handle(req));
+//
 // Module wiring with production security limits:
 // GraphQLModule.forRoot({
+//   path: '/graphql',
+//   playground: process.env.NODE_ENV !== 'production',
 //   introspection: process.env.NODE_ENV !== 'production',
 //   security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 },
-//   resolvers: [${cls}Resolver],
+//   resolvers: [${cls}Resolver],${loaderConfig}
 // })`);
     }
     case "orbit_security_review": {
@@ -1607,11 +1917,13 @@ export class ${cls}Resolver {
         if (!has(/ValidationPipe|ZodValidationPipe|ZodArgumentPipe|schema\.parse/))
           findings.push("[HIGH] Mutation endpoints lack input validation. Bind a Zod schema with @UsePipes(new ZodValidationPipe(schema)) \u2014 @Body(new ValidationPipe(...)) is not supported because @Body only accepts a field name.");
         if (!has(/UseGuards|AuthGuard|jwt|session/i))
-          findings.push("[HIGH] State-changing endpoint without an auth guard. Add @UseGuards(JwtAuthGuard) or equivalent.");
+          findings.push("[HIGH] State-changing endpoint without an auth guard. Add @UseGuards(AuthGuard) (or the DI-provided JwtAuthGuard \u2014 both exported by orbit-auth 0.1.11) and AuthModule.forRoot({ jwt: { secret } }). On 0.1.11 the default extractToken reads the Web Authorization: Bearer header and UnauthorizedException/ForbiddenException extend HttpException, so 401/403 need no filter. On orbit-auth 0.1.10 pass guard.extractToken and add a filter (it only exported AuthGuard and its exceptions extended Error).");
         if (!has(/Throttle|RateLimit|throttler/i))
-          findings.push("[MEDIUM] No rate limiting on writes. Import ThrottlerModule.forRoot({ ttl, limit }) \u2014 it is global and already provides ThrottlerGuard \u2014 then extend a shared @UseGuards(ThrottlerGuard) base controller and tighten write handlers with @Throttle(limit, ttl).");
+          findings.push("[MEDIUM] No rate limiting on writes. Import ThrottlerModule.forRoot({ ttl, limit }) \u2014 it is global and already provides ThrottlerGuard \u2014 then extend a shared @UseGuards(ThrottlerGuard) base controller and tighten write handlers with @Throttle(limit, ttl). On orbit-throttler 0.1.11 ThrottlerException extends HttpException, so a throttled request answers 429 with no filter and the default tracker gives per-IP buckets; a filter is optional (keep @Catch() + instanceof ThrottlerException + return undefined, which works on orbit-core 0.3.0 where @Catch(T) matches via instanceof and on 0.2.4 and earlier where every attached filter ran). On 0.1.10 the exception extended Error and a filter plus getTracker were mandatory. For an app-wide limiter use rateLimit({ windowMs, maxRequests }).createMiddleware() via app.use(...).");
       }
       if (surface !== "rest" && has(/GraphQLModule|@Resolver\(/)) {
+        if (has(/@(Mutation|Subscription)\(/) && !has(/UseGuards|AuthGuard|jwt|session/i))
+          findings.push("[HIGH] GraphQL mutation/subscription without an auth guard. Add @UseGuards(AuthGuard) or @UseGuards(JwtAuthGuard) from @galaxy-stack/orbit-auth (or mark public resolvers with @Public()) and configure AuthModule.forRoot({ jwt: { secret } }); on 0.1.10 also pass guard.extractToken.");
         if (has(/introspection:\s*true/))
           findings.push("[HIGH] introspection: true hardcoded \u2014 expose it only outside production.");
         if (!has(/security:\s*{|maxDepth|maxComplexity/))
@@ -1625,10 +1937,10 @@ export class ${cls}Resolver {
         if (!has(/process\.env|ConfigService/) && has(/(password|secret|apiKey|api_key)\s*[:=]\s*['"][^'"]{6,}/))
           findings.push("[CRITICAL] Hardcoded secret detected. Move to environment variables via ConfigModule.");
       }
-      if (has(/innerHTML\s*=|dangerouslySetInnerHTML/) && !has(/sanitize|Sanitizer|DOMPurify/))
-        findings.push("[HIGH] Unsanitized HTML sink. Sanitize with orbit-security Sanitizer before rendering.");
-      if (has(/SecurityModule|helmet/i)) {} else if (surface !== "graphql") {
-        findings.push("[MEDIUM] No SecurityModule/helmet usage detected. Enable SecurityModule.forRoot({ helmet: {} }) \u2014 helmet takes an options object or false, never true.");
+      if (has(/innerHTML\s*=|dangerouslySetInnerHTML/) && !has(/sanitize|sanitizeHtml|stripHtml|escapeHtml|SanitizationPipe|XssPipe|DOMPurify/))
+        findings.push("[HIGH] Unsanitized HTML sink. Sanitize with orbit-security sanitizeHtml() or stripHtml() (or SanitizationPipe / XssPipe) before rendering; there is no Sanitizer export.");
+      if (!has(/SecurityModule|helmet|security:/i) && surface !== "graphql") {
+        findings.push("[MEDIUM] No header security configuration detected. OrbitFactory.create(AppModule, { security: { frameguard: 'DENY', hsts: true } }) applies the built-in secure headers (on by default; pass security: false to disable). SecurityModule.forRoot({ helmet: {}, csrf: {} }) only registers providers \u2014 it does not mount Helmet/Csrf middleware, and in orbit-security 0.1.11 HelmetMiddleware/CsrfMiddleware are still 3-arg and answer 500 when mounted through the 2-arg core pipeline.");
       }
       if (findings.length === 0)
         return text("No security findings detected by the checklist. This is not a substitute for penetration testing.");
@@ -1641,7 +1953,7 @@ export class ${cls}Resolver {
 }
 
 // src/server.ts
-import { readFileSync as readFileSync2 } from "fs";
+import { readFileSync as readFileSync2, realpathSync } from "fs";
 import { fileURLToPath } from "url";
 function packageVersion() {
   try {
@@ -1688,23 +2000,27 @@ function promptText(name, args) {
 
 Requirements:
 1. Create module, controller, service (orbit_scaffold_module tool can draft the skeleton).
-2. Validate all inputs with a Zod schema and ValidationPipe.
-3. Add auth guards to mutating routes.
+2. Validate all inputs with a Zod schema bound at method level: @UsePipes(new ZodValidationPipe(schema, 'body')) \u2014 @Body takes only a field name. On orbit-core 0.3.0+ an inline pipe works too: @Body(undefined, new ZodValidationPipe(schema)).
+3. Add auth guards to mutating routes: @UseGuards(AuthGuard) (or the DI-provided JwtAuthGuard) from @galaxy-stack/orbit-auth with AuthModule.forRoot({ jwt: { secret } }). On orbit-auth 0.1.11 the default extractToken reads the Web Authorization: Bearer header and UnauthorizedException already maps to 401 with no filter; on 0.1.10 pass guard.extractToken and add a @UseFilters filter that tests instanceof and returns undefined for other errors. A filter written as @Catch() + instanceof + return undefined is correct on orbit-core 0.3.0 (which matches @Catch(T) via instanceof) and on 0.2.4 and earlier (which ignored @Catch metadata and ran every filter).
 4. Wire the module into AppModule.
-5. Include unit tests (bun:test) and an e2e test through app.handle(Request).
-6. Run bun test to verify.`;
+5. Include unit tests (bun:test) and an e2e test that boots the app with OrbitFactory.create(AppModule, { port: 0 }); await app.listen(0); and fetches http://127.0.0.1:\${app.port} \u2014 OrbitApplication has no handle() method.
+6. Run bun test to verify. Read the orbit://knowledge/* resources and the orbit_recipe results for verified wiring; do not trust package READMEs.`;
     case "harden_graphql_api":
       return `Harden this Orbit GraphQL module:
 
 ${args.code}
 
-Use the orbit_security_review tool (context: graphql) for the checklist, then apply fixes: disable introspection outside production, add security { maxDepth, maxComplexity, maxAliases }, guard protected resolvers, and disable the playground in production.`;
+Use the orbit_security_review tool (context: graphql) for the checklist, then apply fixes: disable introspection and the playground outside production, add security { maxDepth, maxComplexity, maxAliases }, guard protected resolvers, and remember that GraphQLModule builds the schema but does NOT mount HTTP \u2014 resolve GraphQLHandler in main.ts and forward /graphql requests with app.use(...).
+
+On orbit-graphql 0.1.16 resolvers listed in GraphQLModule.forRoot({ resolvers: [...] }) are DI providers, so constructor injection works (on 0.1.15 and earlier they were constructed with new Resolver()); @ResolveField is wired for fields declared with @Field() on the object type (args are not added to the schema, @Parent()/@Loader() work); the exported ID/Int/Float symbols work in @Field type functions and @InputType() keeps the class name (0.1.15 appended Input and crashed on the symbols). Use AuthGuard or JwtAuthGuard from @galaxy-stack/orbit-auth.
+
+Also verify that every public query/mutation route has auth or is intentionally public.`;
     case "migrate_from_nestjs":
       return `Map this NestJS code to Orbit:
 
 ${args.nest_code}
 
-Concept mapping: @nestjs/common decorators -> @galaxy-stack/orbit-core; class-validator DTOs -> Zod schemas + orbit-validation; @nestjs/graphql -> orbit-graphql; Bull queues -> (roadmap) orbit-queue; EventEmitter2 -> (roadmap) orbit-event-bus. Read the orbit://knowledge/* resources for detailed patterns. Produce: 1) mapping table, 2) migrated files, 3) test plan.`;
+Concept mapping: @nestjs/common route/DI decorators -> @galaxy-stack/orbit-core; parameter and method decorators (Body/Param/Query/HttpCode/UsePipes/UseGuards/UseFilters/Catch) and exceptions -> @galaxy-stack/orbit-common (re-exported from orbit-core on 0.3.0); class-validator DTOs -> Zod schemas + orbit-validation (ZodValidationPipe); @nestjs/graphql -> orbit-graphql (mount GraphQLHandler yourself); Bull queues -> @galaxy-stack/orbit-queue (QueueModule/QueueService, memory or Redis driver); EventEmitter2 -> @galaxy-stack/orbit-event-bus (EventBusModule/OnEvent); @nestjs/microservices -> orbit-microservices + a transport package such as orbit-microservices-tcp. Global pipes/guards/interceptors/filters map to app.useGlobalGuards/Pipes/Interceptors/Filters or the APP_* provider tokens on orbit-core 0.3.0 (on 0.2.4 and earlier use a shared base controller). Read the orbit://knowledge/* resources for detailed patterns. Produce: 1) mapping table, 2) migrated files, 3) test plan.`;
     default:
       return `Unknown prompt: ${name}`;
   }
@@ -1716,7 +2032,7 @@ function err(id, code, message) {
   return { jsonrpc: "2.0", id, error: { code, message } };
 }
 function handleRequest(req) {
-  const { id = null, method, params = {} } = reqBell(req);
+  const { id = null, method, params = {} } = req;
   switch (method) {
     case "initialize":
       return ok(id, {
@@ -1775,12 +2091,17 @@ ${entry.content}`
       const prompt = PROMPTS.find((p) => p.name === params.name);
       if (!prompt)
         return err(id, -32602, `Unknown prompt: ${params.name}`);
+      const promptArgs = params.arguments || {};
+      const missing = prompt.arguments.filter((arg) => arg.required).map((arg) => arg.name).filter((argName) => typeof promptArgs[argName] !== "string" || promptArgs[argName].trim().length === 0);
+      if (missing.length > 0) {
+        return err(id, -32602, `Missing required prompt argument(s) for ${params.name}: ${missing.join(", ")}`);
+      }
       return ok(id, {
         messages: [{
           role: "user",
           content: {
             type: "text",
-            text: promptText(params.name, params.arguments || {})
+            text: promptText(params.name, promptArgs)
           }
         }]
       });
@@ -1789,40 +2110,57 @@ ${entry.content}`
       return err(id, -32601, `Method not found: ${method}`);
   }
 }
-function reqBell(req) {
-  return req;
-}
 async function serveStdio(input = process.stdin, output = process.stdout) {
   let buffer = "";
   const out = output;
+  const handleLine = (raw) => {
+    const line = raw.trim();
+    if (!line)
+      return;
+    let response;
+    try {
+      const req = JSON.parse(line);
+      if (req === null || typeof req !== "object" || req.jsonrpc !== "2.0" || typeof req.method !== "string") {
+        response = err(req?.id ?? null, -32600, "Invalid Request");
+      } else if (req.id === undefined) {
+        return;
+      } else {
+        response = handleRequest(req);
+      }
+    } catch {
+      response = err(null, -32700, "Parse error");
+    }
+    out.write(JSON.stringify(response) + `
+`);
+  };
+  const decoder = new TextDecoder("utf-8");
   for await (const chunk of input) {
-    buffer += typeof chunk === "string" ? chunk : new TextDecoder().decode(chunk);
+    buffer += typeof chunk === "string" ? chunk : decoder.decode(chunk, { stream: true });
     let newlineIndex;
     while ((newlineIndex = buffer.indexOf(`
 `)) !== -1) {
-      const line = buffer.slice(0, newlineIndex).trim();
+      handleLine(buffer.slice(0, newlineIndex));
       buffer = buffer.slice(newlineIndex + 1);
-      if (!line)
-        continue;
-      let response;
-      try {
-        const req = JSON.parse(line);
-        if (req.jsonrpc !== "2.0" || typeof req.method !== "string") {
-          response = err(req.id ?? null, -32600, "Invalid Request");
-        } else if (req.id === undefined) {
-          continue;
-        } else {
-          response = handleRequest(req);
-        }
-      } catch {
-        response = err(null, -32700, "Parse error");
-      }
-      out.write(JSON.stringify(response) + `
-`);
     }
   }
+  buffer += decoder.decode();
+  if (buffer.trim().length > 0) {
+    handleLine(buffer);
+    buffer = "";
+  }
 }
-if (import.meta.main) {
+function isEntryPoint(argv1, moduleUrl, mainFlag = import.meta.main ?? null) {
+  if (typeof mainFlag === "boolean")
+    return mainFlag;
+  if (!argv1)
+    return false;
+  try {
+    return realpathSync(argv1) === realpathSync(fileURLToPath(moduleUrl));
+  } catch {
+    return false;
+  }
+}
+if (isEntryPoint(process.argv[1], import.meta.url)) {
   serveStdio().catch((e) => {
     console.error("orbit-mcp fatal:", e);
     process.exit(1);
@@ -1832,5 +2170,6 @@ export {
   PROTOCOL_VERSION,
   SERVER_INFO,
   handleRequest,
+  isEntryPoint,
   serveStdio
 };
