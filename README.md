@@ -21,15 +21,15 @@ Orbit MCP turns any AI coding agent (Claude, Cursor, Codex, …) into an Orbit-a
 | **Knowledge** | `orbit_knowledge_topics`, `orbit_knowledge_read`, `orbit://knowledge/*` | The **generated** export surface of every `@galaxy-stack/orbit-*` package (signatures, interface members, class methods), plus the patterns, the measured pitfalls and the names that do not exist |
 | **Recipes** | `orbit_recipe` | One verified wiring recipe per task (throttle-per-route, database-wiring, migrations, security-baseline, filters, middleware …) |
 | **Environment** | `orbit_environment` | Installed `@galaxy-stack` versions next to the ones the surface was generated from — one call instead of reading `node_modules/**/package.json` |
-| **Scaffolding** | `orbit_scaffold_module`, `orbit_scaffold_graphql` | Generate complete feature modules with validation, guards, and tests (module: service + controller tests including a Zod-schema rejection case; GraphQL: `@ObjectType`/`@InputType`, resolver with DI, `@ResolveField`/loader notes, aligned with `orbit-graphql@0.1.16`) |
+| **Scaffolding** | `orbit_scaffold_module`, `orbit_scaffold_graphql` | Generate complete feature modules with validation, guards, and tests (module: service + controller tests including a Zod-schema rejection case; GraphQL: `@ObjectType`/`@InputType`, resolver with DI, `@ResolveField`/loader notes and guard wiring, aligned with `orbit-graphql@0.1.17`) |
 | **Security review** | `orbit_security_review` | Static checklist against pasted code — missing validation, guards, rate limits, GraphQL limits, hardcoded secrets, unsanitized HTML |
 | **Prompts** | `build_orbit_feature`, `harden_graphql_api`, `migrate_from_nestjs` | Ready-made task prompts for agents |
 
 ## Verified against
 
 The generated export surface, the knowledge base, the recipes and the scaffold templates are
-verified against the published package set: `orbit-core@0.3.0` + `orbit-common@0.2.0`,
-`orbit-graphql@0.1.16`, `orbit-database@0.1.11`, `orbit-security@0.1.11`, `orbit-throttler@0.1.11`,
+verified against the published package set: `orbit-core@0.3.1` + `orbit-common@0.2.0`,
+`orbit-graphql@0.1.17`, `orbit-database@0.1.12`, `orbit-security@0.1.11`, `orbit-throttler@0.1.12`,
 `orbit-auth@0.1.11`, `orbit-validation@0.1.12`, `orbit-microservices@0.1.11` and
 `orbit-microservices-tcp@0.1.10`. Older behaviour (`orbit-core@0.2.4`, `orbit-graphql@0.1.15`, …) is
 called out inline where it differs, and `orbit_environment` reports the exact delta when the

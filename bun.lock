@@ -7,13 +7,13 @@
       "devDependencies": {
         "@changesets/cli": "^2.27.0",
         "@galaxy-stack/orbit-common": "0.2.0",
-        "@galaxy-stack/orbit-core": "0.3.0",
-        "@galaxy-stack/orbit-database": "0.1.11",
-        "@galaxy-stack/orbit-graphql": "0.1.16",
+        "@galaxy-stack/orbit-core": "0.3.1",
+        "@galaxy-stack/orbit-database": "0.1.12",
+        "@galaxy-stack/orbit-graphql": "0.1.17",
         "@galaxy-stack/orbit-microservices": "0.1.11",
         "@galaxy-stack/orbit-security": "0.1.11",
         "@galaxy-stack/orbit-swagger": "0.1.12",
-        "@galaxy-stack/orbit-throttler": "0.1.11",
+        "@galaxy-stack/orbit-throttler": "0.1.12",
         "@galaxy-stack/orbit-validation": "0.1.12",
         "@types/bun": "latest",
         "reflect-metadata": "^0.2.2",
@@ -60,11 +60,11 @@
 
     "@galaxy-stack/orbit-common": ["@galaxy-stack/orbit-common@0.2.0", "", {}, "sha512-lMhWm7f8pHmqGvRJEDPZZBuePYcDQ/PZlapSxN4HlNgZaWGr571faxlsF5YCNIX7vb1uKE3V88xlNhKTmP3GiA=="],
 
-    "@galaxy-stack/orbit-core": ["@galaxy-stack/orbit-core@0.3.0", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "reflect-metadata": "^0.2.0" }, "peerDependencies": { "typescript": "^5.0.0" } }, "sha512-wBpfJWQFItYPvAzjNe155sxxz2jK2nqd7xQoyEGpaClyCTkKFero8DF22A3VuVumL4AfLPZAHrJVX8hMbDQ10g=="],
+    "@galaxy-stack/orbit-core": ["@galaxy-stack/orbit-core@0.3.1", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "reflect-metadata": "^0.2.0" }, "peerDependencies": { "typescript": "^5.0.0" } }, "sha512-wpTYq3QtRIrX5tTouhBxRt8ZdnIEb68BoFYUraKsNIc+DhboTW9ChmE1Vy3JgKkNNePZP4B8MUBLaoP/2tycGg=="],
 
-    "@galaxy-stack/orbit-database": ["@galaxy-stack/orbit-database@0.1.11", "", { "dependencies": { "@galaxy-stack/orbit-core": "^0.3.0" }, "peerDependencies": { "drizzle-orm": ">=0.29.0" }, "optionalPeers": ["drizzle-orm"] }, "sha512-52CssQTaEAgDbk27v4xl9MFCxcpDjlonJvXu/e3Pb+p1Nf0AKInPPf03KmW7Rc91UYDMQj/ImN2i3ewB3zNJTQ=="],
+    "@galaxy-stack/orbit-database": ["@galaxy-stack/orbit-database@0.1.12", "", { "dependencies": { "@galaxy-stack/orbit-core": "^0.3.1" }, "peerDependencies": { "drizzle-orm": ">=0.29.0" }, "optionalPeers": ["drizzle-orm"] }, "sha512-+VnO4lMJrZG2rZ6BEGZvytk5HKewlusfu3fUBwkhzp0uJT1LIM/N43dHhgXvmLkKl77xfdhpA8znf99AiNhrHw=="],
 
-    "@galaxy-stack/orbit-graphql": ["@galaxy-stack/orbit-graphql@0.1.16", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "@galaxy-stack/orbit-core": "^0.3.0" }, "peerDependencies": { "graphql": "^16.0.0" } }, "sha512-y7QOtmvUVwL+32oXgvf/DsAiC/hwX2yq1vSAzM52VEqQ1ryqUSkRu1lPMFmQVJ4a3TRfrjFAsi5z1QS/FMG7+w=="],
+    "@galaxy-stack/orbit-graphql": ["@galaxy-stack/orbit-graphql@0.1.17", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "@galaxy-stack/orbit-core": "^0.3.1" }, "peerDependencies": { "graphql": "^16.0.0" } }, "sha512-SbimInT6uYVYyzDNAvREcb/1YSOvIkuRbszHIn8ERThOddNeViPKn5iNHGOFUYWK7FdaA7w393OWLnK0esBQnw=="],
 
     "@galaxy-stack/orbit-microservices": ["@galaxy-stack/orbit-microservices@0.1.11", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "@galaxy-stack/orbit-core": "^0.3.0" }, "peerDependencies": { "reflect-metadata": "^0.2.0" } }, "sha512-K2p7GTMO5ch4X8MbjYyqJUugHCPAvif4zx0NlbleYrLwdVuToejGMpXJLj/VUcDUbI0lt+rAC0kAfv1wyc9IIw=="],
 
@@ -72,7 +72,7 @@
 
     "@galaxy-stack/orbit-swagger": ["@galaxy-stack/orbit-swagger@0.1.12", "", { "dependencies": { "@galaxy-stack/orbit-core": "^0.3.0" } }, "sha512-xYFidh/y+dV5i0lYTVjBj6hzs2rxR5Oc57D1FZTWUx4vNZHm66sV8l3oRsQSVMErVVtkGjhvr2EjCoyHm95+xw=="],
 
-    "@galaxy-stack/orbit-throttler": ["@galaxy-stack/orbit-throttler@0.1.11", "", { "dependencies": { "@galaxy-stack/orbit-core": "^0.3.0" } }, "sha512-y9Q/LKqF5jE/HE60q8dnfsZ4e6gisNnlWxIzJz6Qc7AYYL7GnSkM9xKp7HJ++QLDk+zsmJDrLto1r6KcZXpvRQ=="],
+    "@galaxy-stack/orbit-throttler": ["@galaxy-stack/orbit-throttler@0.1.12", "", { "dependencies": { "@galaxy-stack/orbit-core": "^0.3.1" } }, "sha512-cUkXhfHZageHbGpjzrJMCS4AAFDzCIa8RIUM3dd9P+u6+9ylp56CckBpHD7b0VyoNCgaXmMIIvROa2rRrZD4Gg=="],
 
     "@galaxy-stack/orbit-validation": ["@galaxy-stack/orbit-validation@0.1.12", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "@galaxy-stack/orbit-core": "^0.3.0" }, "peerDependencies": { "reflect-metadata": "^0.2.0", "zod": "^3.0.0" }, "optionalPeers": ["zod"] }, "sha512-+jeD2kHfRXXZxIK8X5OxfuVtmi5CI9WJwo5W4u6bO9zW5esWPpV8Bhj/727KM4WL8TzYFxpUuVdnyngFquOtcw=="],
 

@@ -420,7 +420,7 @@ describe('${cls}Controller', () => {
 import { ${imports.join(', ')} } from '@galaxy-stack/orbit-graphql';
 import { ${cls}Service } from './${kebabName}.service';
 
-// GraphQL type names on orbit-graphql 0.1.16: bare @InputType() keeps the class name
+// GraphQL type names on orbit-graphql 0.1.16+: bare @InputType() keeps the class name
 // (Create${cls}Input stays Create${cls}Input) and the exported ID/Int/Float symbols work in
 // type functions. On 0.1.15 and earlier @InputType() appended Input (Create${cls}InputInput)
 // and the ID/Int/Float symbols crashed the builder — use 'ID' / 'Int' / 'Float' literals there.
@@ -444,6 +444,9 @@ export class ${cls}Resolver {
   // GraphQLModule.forRoot({ resolvers: [${cls}Resolver] }) registers resolvers as DI providers
   // on orbit-graphql 0.1.16+, so constructor injection resolves ${cls}Service from the module
   // graph. The = new ${cls}Service() default keeps direct construction working too.
+  // On orbit-graphql 0.1.17+ guards and interceptors run for every resolver field: decorate the
+  // class or a method with @UseGuards(JwtAuthGuard) / @Throttle(20, 60) (from orbit-auth /
+  // orbit-throttler) or register { provide: APP_GUARD, useExisting: JwtAuthGuard } in AppModule.
   constructor(private readonly service: ${cls}Service = new ${cls}Service()) {}
 
   // Do not name a resolver property like the query method: the builder dispatches
@@ -490,7 +493,7 @@ export class ${cls}Resolver {
 
       if (surface !== 'rest' && has(/GraphQLModule|@Resolver\(/)) {
         if (has(/@(Mutation|Subscription)\(/) && !has(/UseGuards|AuthGuard|jwt|session/i))
-          findings.push('[HIGH] GraphQL mutation/subscription without an auth guard. Add @UseGuards(AuthGuard) or @UseGuards(JwtAuthGuard) from @galaxy-stack/orbit-auth (or mark public resolvers with @Public()) and configure AuthModule.forRoot({ jwt: { secret } }); on 0.1.10 also pass guard.extractToken.');
+          findings.push('[HIGH] GraphQL mutation/subscription without an auth guard. On orbit-graphql 0.1.17+ @UseGuards(AuthGuard) / @UseGuards(JwtAuthGuard) on a resolver (or { provide: APP_GUARD, useExisting: JwtAuthGuard } in AppModule) is executed for every field, together with @Public() and @Roles() from @galaxy-stack/orbit-auth (configure AuthModule.forRoot({ jwt: { secret } })). On 0.1.16 and earlier guards were metadata only — authorize in the resolver/context then.');
         if (has(/introspection:\s*true/))
           findings.push('[HIGH] introspection: true hardcoded — expose it only outside production.');
         if (!has(/security:\s*{|maxDepth|maxComplexity/))

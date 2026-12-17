@@ -98,8 +98,8 @@ try {
   const fuzzyRecipe = await tool('orbit_recipe', { task: 'drizzle migrations' });
   check('orbit_recipe matches a phrase', String(fuzzyRecipe).includes('migrate(db'), String(fuzzyRecipe).slice(0, 160));
   const environment = await tool('orbit_environment', {});
-  check('orbit_environment compares install with the surface', String(environment).includes('orbit-core@0.3.0 — same as the surface'), String(environment).slice(0, 200));
-  check('orbit_environment names the generated versions', String(environment).includes('Generated surface: orbit-core@0.3.0'), String(environment).slice(-200));
+  check('orbit_environment compares install with the surface', String(environment).includes('orbit-core@0.3.1 — same as the surface'), String(environment).slice(0, 200));
+  check('orbit_environment names the generated versions', String(environment).includes('Generated surface: orbit-core@0.3.1'), String(environment).slice(-200));
 
   const scaffold = await tool('orbit_scaffold_module', { name: 'payments', withTests: true });
   const body = String(scaffold);

@@ -5,7 +5,7 @@ description: >
   (@galaxy-stack/orbit-*), a NestJS-style framework optimized for the Bun
   runtime. Use when creating modules, controllers, providers, GraphQL APIs,
   microservices, or when migrating from NestJS to Orbit.
-version: 1.3.0
+version: 1.4.0
 # The companion server is installed separately and the harness validates every call against the
 # schema it declares, so this skill states the version its documented call shapes need. 0.4.0
 # declared orbit_knowledge_read { id } as required and had no symbol argument, which rejected the
@@ -114,20 +114,31 @@ Example calls: `orbit_knowledge_read { id: "api-surface", section: "orbit-core" 
   `APP_*` providers, then `useGlobal*()`, then controller, then method. On 0.2.4 and earlier
   decorate a shared abstract base controller — class-level decorators are inherited through the
   prototype chain.
-- **Request scope is per-request on 0.3.0.** Inside one HTTP request a `Scope.REQUEST` provider and
+- **Request scope is per-request on 0.3.0+.** Inside one HTTP request a `Scope.REQUEST` provider and
   `@Inject(REQUEST)` resolve to the same instance across the controller and its injected services
   (fresh per request); `Scope.TRANSIENT` is fresh per injection; outside a request `resolve()`
   creates a fresh instance per call. On 0.2.4 and earlier there was no per-request store. Also on
-  0.3.0: `@Global()` modules are visible transitively, an unregistered `@Injectable()` class is
+  0.3.0+: `@Global()` modules are visible transitively, an unregistered `@Injectable()` class is
   auto-registered on first resolution, and `@Optional()` resolves a missing provider to `undefined`.
-- **Throttling on orbit-throttler 0.1.11:** `ThrottlerModule.forRoot({ ttl, limit })` is `global: true`
-  and already provides `ThrottlerGuard`. `ThrottlerException` extends `HttpException` (status 429),
-  so the pipeline maps it with no filter; on 0.1.10 it extended `Error` and a 429 filter was
-  mandatory. A filter is optional on 0.1.11 — if you add one, keep `@Catch()` + `instanceof
+  **On 0.3.1:** a provider or controller that injects `REQUEST` is automatically request-scoped (no
+  `@Injectable({ scope: Scope.REQUEST })` needed); `useExisting` aliases inherit the target's effective
+  scope; `container.getEffectiveScope(token)` is public; and `OrbitFactory.create` registers the
+  `OrbitApplication` in the container so non-HTTP handlers can read `app.useGlobal*()` enhancers.
+- **Throttling on orbit-throttler 0.1.12 (0.1.11 notes kept for older installs):** `ThrottlerModule.forRoot({ ttl, limit })`
+  is `global: true` and already provides `ThrottlerGuard`. `ThrottlerException` extends
+  `HttpException` (status 429), so the pipeline maps it with no filter; on 0.1.10 it extended `Error`
+  and a 429 filter was mandatory. A filter is optional — if you add one, keep `@Catch()` + `instanceof
   ThrottlerException` + `return undefined`. `@Throttle(limit, ttl)` — limit first, `ttl` in
-  seconds. The 0.1.11 default tracker reads Web `Headers` and the first `x-forwarded-for` IP
-  (then `x-real-ip`), so per-IP buckets work; on 0.1.10 pass
+  seconds. The default tracker reads Web `Headers` and the first `x-forwarded-for` IP (then
+  `x-real-ip`), so per-IP buckets work; on 0.1.10 pass
   `getTracker: (req) => req.headers?.get?.('x-forwarded-for') || req.ip || 'unknown'`.
+  **On 0.1.12+:** named tiers `throttlers: [{ name, limit, ttl }]` (entries need both `limit` and `ttl`),
+  `@Throttle({ short: { limit, ttl } })`, `@SkipThrottle({ short: true })`, `keyGenerator(context, suffix?)`,
+  function-valued `limit`/`ttl`, and per-tier headers `X-RateLimit-Limit-<tier>` /
+  `X-RateLimit-Remaining-<tier>` / `X-RateLimit-Reset-<tier>` / `Retry-After-<tier>` (plus standard
+  `Retry-After` on rejection). `ThrottlerException.throttler` names the rejecting tier and
+  `errorMessage(context, retryAfter, detail)` receives `{ throttler, limit, ttl, key, tracker, totalHits, timeToExpire, retryAfter }`.
+  These did not exist on 0.1.11 and earlier.
 - **Database dynamic modules collide.** `DatabaseModule.forRoot()` and `DatabaseModule.forFeature()`
   share the same `.module` class and the scanner caches compiled modules by it, so only the first is
   compiled (`No provider found for REPOSITORY_<Entity>`, still measured on orbit-database 0.1.11 +
@@ -165,19 +176,29 @@ Example calls: `orbit_knowledge_read { id: "api-surface", section: "orbit-core" 
   `UnauthorizedException` / `ForbiddenException` extend `HttpException`, so 401/403 need no filter (on
   0.1.10 they extended `Error` and needed a filter). `@Public()` and `@Roles('admin')` work;
   `@CurrentUser()` resolves `request.user` on 0.1.11 (inert on 0.1.10). `jose` is a required peer dep.
-- **GraphQL on orbit-graphql 0.1.16:** `GraphQLModule.forRoot(...)` builds the schema but does **not**
-  mount HTTP — resolve `GraphQLHandler` from `app.getContainer()` and forward `/graphql` with
-  `app.use(...)`. Resolvers listed in `forRoot({ resolvers: [...] })` are registered as providers, so
-  constructor DI works on 0.1.16 (it did not on 0.1.15 and earlier — keep `= new Service()` defaults if a
-  resolver may be constructed outside DI). `@ResolveField` is wired on 0.1.16 for fields declared with
-  `@Field()` on the object type (its args do not enter the schema); `@Field()` reads `design:type`
-  (string/Number->Float/Boolean/Date->DateTime) but arrays need an explicit `() => [String]`; bare
-  `@InputType()` keeps the class name and `@InputType('CreateX')` exposes `CreateX` (no `Input`
-  suffix) on 0.1.16, while 0.1.15 appended `Input` to both; the exported `ID`/`Int`/`Float`
-  symbols work on 0.1.16 (0.1.15 crashed — use `'ID'`/`'Int'`/`'Float'` literals only for <= 0.1.15).
-  Use `createDataLoader(batchFn)` for loaders. Production: introspection and playground off,
-  `security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 }` (a default introspection query exceeds
+- **GraphQL on orbit-graphql 0.1.17 (0.1.16 notes kept for older installs):** `GraphQLModule.forRoot(...)`
+  builds the schema but does **not** mount HTTP — resolve `GraphQLHandler` from `app.getContainer()`
+  and forward `/graphql` with `app.use(...)`. Resolvers listed in `forRoot({ resolvers: [...] })`
+  are registered as providers, so constructor DI works on 0.1.16+ (0.1.15 and earlier constructed with
+  `new` — keep `= new Service()` defaults if a resolver may be constructed outside DI). `@ResolveField` is
+  wired on 0.1.16+ for fields declared with `@Field()` on the object type (its args do not enter the schema);
+  `@Field()` reads `design:type` (string/Number->Float/Boolean/Date->DateTime) but arrays need an explicit
+  `() => [String]`; bare `@InputType()` keeps the class name and `@InputType('CreateX')` exposes
+  `CreateX` (no `Input` suffix) on 0.1.16+, while 0.1.15 appended `Input` to both; the exported
+  `ID`/`Int`/`Float` symbols work on 0.1.16+ (0.1.15 crashed — use `'ID'`/`'Int'`/`'Float'` literals
+  only for <= 0.1.15). Use `createDataLoader(batchFn)` for loaders. Production: introspection and playground
+  off, `security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 }` (a default introspection query exceeds
   1000 — raise `maxComplexity` if you introspect).
+  **On 0.1.17 guards and interceptors are executed for every resolver field** (queries, mutations,
+  `@ResolveField`, subscriptions, raw `graphql()`/`subscribe()`): `APP_GUARD`/`APP_INTERCEPTOR`,
+  `app.useGlobalGuards()`/`useGlobalInterceptors()` (needs orbit-core >= 0.3.1), module `guards`/`interceptors`,
+  class then method `@UseGuards()`/`@UseInterceptors()`. Auth (`@Public()`/`@Roles()`/`@CurrentUser()`)
+  and `@Throttle()`/`@SkipThrottle()` work unchanged on resolvers; Orbit parameter decorators (`@Req`,
+  `@Res()`, `@Headers`, `@Ip`, `@HostParam`, `@Session`, `createParamDecorator`) resolve on
+  resolvers; guard/interceptor `HttpException` errors become GraphQL `extensions` ({ `code`, `statusCode`,
+  `retryAfter`, `throttler` }); HTTP status stays 200 and root non-null fields bubble to `data: null`.
+  Request-scoped resolvers need orbit-core >= 0.3.1 and a controller mount or `runWithRequestScope`.
+  WebSocket `onConnect` and raw `graphql()` must supply a `request` in the context for auth guards.
 - **Sanitizers:** `sanitizeHtml()`, `stripHtml()`, `escapeHtml()`, `sanitizeString()`, `sanitizeObject()`
   and the pipes `SanitizationPipe`, `XssPipe`, `SqlInjectionPipe` from `orbit-security` (there is no
   `Sanitizer` export).
