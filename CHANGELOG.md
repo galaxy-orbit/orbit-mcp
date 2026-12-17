@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.2
+
+### Patch Changes
+
+- 61d3922: - Knowledge base, skill, prompts and scaffold templates reconciled with the published wave-1 packages: `orbit-core@0.3.0` + `orbit-common@0.2.0` (global enhancers via `APP_*` / `useGlobal*`, per-request scope, `@Catch` matching via `instanceof`, `getResponse()` returning an `OrbitResponse` controller, decorators re-exported from core), `orbit-graphql@0.1.16` (resolver DI, `@ResolveField`, bare `@InputType()`, exported `ID`/`Int`/`Float` symbols, `design:type` inference), `orbit-auth@0.1.11` (`JwtAuthGuard`, default Web-header `extractToken`, `@CurrentUser`, HttpException-mapped 401/403), `orbit-throttler@0.1.11` (per-IP default tracker, `X-RateLimit-*` headers, `ThrottlerException extends HttpException`), `orbit-microservices@0.1.11` / `orbit-microservices-tcp@0.1.10`. Every claim is version-qualified ("on 0.3.0 / 0.2.4 and earlier") and the database `forRoot` + `forFeature` trap is documented as still present in 0.1.11.
+  - `orbit_scaffold_graphql` now emits the 0.1.16 shape: `@Field(() => ID)` with the imported symbol, bare `@InputType()`, DI-registered resolvers (keeping the `= new Service()` default for direct construction) and an accurate `@ResolveField` note.
+  - `orbit_security_review` advice updated for auth 0.1.11 / throttler 0.1.11 / core 0.3.0 and the remaining orbit-security 0.1.11 Helmet/Csrf middleware caveat.
+  - `prompts/get` now rejects missing required prompt arguments with `-32602` instead of rendering an empty placeholder, and the stdio transport flushes a final request that arrives without a trailing newline, streams UTF-8 across chunk boundaries, and rejects non-object JSON with `-32600` instead of crashing on `null`.
+  - Entry-point detection falls back to `process.argv[1]` when `import.meta.main` is unavailable (Node 18–22), matching the documented Node >= 18 support.
+  - `orbit_environment` names the exact version delta between the install and the generated surface instead of leaving the agent to diff rows; `orbit_scaffold_module` normalizes camelCase/snake_case names, emits a controller test alongside the service test when `withTests` is set, and `orbit_scaffold_graphql` uses definite-assignment fields so strict `tsc` passes.
+  - `orbit_security_review` flags GraphQL mutations/subscriptions without an auth guard, recognizes `sanitizeHtml`/`stripHtml`/`escapeHtml`/`SanitizationPipe`/`XssPipe` wrappers, and no longer reports missing header security for a GraphQL-only surface.
+  - Remove the committed `node_modules/` (~2.9k files), `dist/` and `package-lock.json` from git; add `LICENSE` (MIT) and `tsconfig.build.json` so `build:types` stops emitting test declarations, and refresh `orbit-mcp.mcpb` for 0.4.2 (test files are excluded from the bundle, and the publish workflow rebuilds it right after `changeset version` so the served bundle carries the released version).
+
 All notable changes to this package are documented here.
 Releases are versioned with [Changesets](https://github.com/changesets/changesets).
 
@@ -10,6 +23,7 @@ Releases are versioned with [Changesets](https://github.com/changesets/changeset
   replaced its backtick placeholders in the wrong order. Wording unchanged.
 - Track the released version in `package.json` again (the publish workflow versions the package in
   CI, so the repository had stayed at 0.2.0 while npm served 0.3.0).
+
 ## @galaxy-stack/orbit-mcp@0.3.0
 
 _Released by CI from the pending changesets; the entry below was written for 0.3.1, which the same batch of changesets rolled into 0.4.0._
@@ -25,6 +39,7 @@ _Released by CI from the pending changesets; the entry below was written for 0.3
 - Rewrite the bundled `orbit-framework` skill as a rulebook + router (122 lines) that points at the
   knowledge instead of duplicating it.
 - Tests: 39 unit tests and 23 stdio smoke assertions.
+
 ## @galaxy-stack/orbit-mcp@0.1.13
 
 - `McpTool` declares the optional `annotations` field the tool definitions use;
