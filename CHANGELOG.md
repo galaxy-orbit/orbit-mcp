@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.4
+
+### Patch Changes
+
+- 57e276a: - **API surface expanded from 9 to 12 packages** — the generated topic now also covers `orbit-cqrs@0.2.0`, `orbit-compression@0.2.0` and `orbit-mapped-types@0.2.0` (56,647 chars / 667 symbols, generated from the published declarations). Dev-dependencies refreshed to `orbit-core@0.3.2`, `orbit-common@0.2.1`, `orbit-database@0.1.13` plus the three new packages.
+  - **New knowledge topics (probe-verified against the published tarballs):**
+    - `versioning-pattern` — opt-in API versioning on orbit-core 0.3.2+: `app.enableVersioning()`, `@Controller({ version })` / `@Version()`, `VERSION_NEUTRAL`, URI/HEADER/MEDIA_TYPE/CUSTOM strategies, `defaultVersion`, `prefix: false`, media-type key forms, extractor errors, `getRoutes()` path semantics, standalone `VersioningManager`, and the remaining NestJS gaps (`setGlobalPrefix()`, host filtering, `app.get()`).
+    - `cqrs-pattern` — `CqrsModule.forRoot()`, handlers as providers (or `forRoot({ handlers })`), Promise-returning `CommandBus`/`QueryBus`, `EventBus` as an RxJS Observable with `ofType()`, `@Saga()` discovery/registration/timing/errors, `UnsupportedSagaScopeException`, `InvalidSagaException`, `UnhandledExceptionBus` error semantics, discriminators (`commandId`), `AggregateRoot`/`EventPublisher`, and the NestJS API gaps (`Command`/`Query` classes, `AsyncContext`, `Publishable`, `WithAggregateRoot`, `InvalidEventsHandlerException`).
+    - `compression-pattern` — `createCompressionMiddleware`/`CompressionMiddleware`/`compression`, options and defaults, buffered (Content-Length) vs `stream: true` (chunked) behaviour with measured wire sizes, helpers (`parseAcceptEncoding`, `selectEncoding`, `isCompressibleContentType`).
+    - `mapped-types-pattern` — variadic and array `IntersectionType`, options (`decorator`, `inheritInitializers`, `skipNullProperties`), metadata inheritance, and the missing class-validator helpers / `DeepPartialType`.
+  - **Updated knowledge:** `recipes` now wires versioning/CQRS/compression/mapped types (application surface lists `enableVersioning`, `getVersioningManager`, `getVersioningOptions`), `package-map` covers the 12 packaged surfaces, `absent` and `pitfalls` state that versioning exists while `setGlobalPrefix()` does not, `security-checklist` and `di-pattern` refreshed to core 0.3.2, new section/recipe aliases (`versioning`, `api-versioning`, `cqrs`, `saga`, `sagas`, `compression`, `streaming-compression`, `mapped-types`, `dto-mapping`).
+  - **Skill v1.5.0** — concept mapping for `@nestjs/swagger` mapped types, `@nestjs/cqrs`, versioning and `setGlobalPrefix`; routing table for the four new topics; rules for opt-in versioning, CQRS wiring/saga semantics, compression modes and mapped-types import path. `migrate_from_nestjs` and `build_orbit_feature` prompts updated accordingly; README "Verified against" lists the 12-package set.
+  - Refresh the slim `orbit-mcp.mcpb` bundle for 0.4.4.
+
 ## 0.4.3
 
 ### Patch Changes
