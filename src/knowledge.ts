@@ -96,7 +96,7 @@ export class UserService {
 }
 \`\`\`
 
-Scope semantics measured on the published @galaxy-stack/orbit-core@0.3.1 (0.3.0 differences called out):
+Scope semantics measured on the published @galaxy-stack/orbit-core@0.3.2 (0.3.0/0.3.1 differences called out):
 - \`Scope.DEFAULT\` — one instance per container; repeated \`resolve()\` returns the same object. A DEFAULT provider that injects the \`REQUEST\` token or depends (directly or transitively) on a REQUEST-scoped provider becomes effectively REQUEST-scoped.
 - \`Scope.REQUEST\` — inside an HTTP request the container uses a per-request store (\`AsyncLocalStorage\`, entered by \`RequestHandler\`): the controller, its injected providers and \`@Inject(REQUEST)\` share one instance, and the next request gets a fresh one. Outside a request scope \`container.resolve()\` creates a fresh instance on each call.
 - \`Scope.TRANSIENT\` — a fresh instance on every injection / resolve.
@@ -247,8 +247,8 @@ Rules:
   {
     id: 'security-checklist',
     title: 'Security checklist',
-    summary: 'Built-in secure headers, SecurityModule caveats, rate limiting, validation, GraphQL limits, AuthGuard wiring, sanitizers — verified against orbit-core@0.3.1, orbit-security@0.1.11, orbit-throttler@0.1.12 and orbit-auth@0.1.11.',
-    content: `Minimum hardening for an Orbit backend, verified against orbit-core@0.3.1, orbit-security@0.1.11, orbit-throttler@0.1.12 and orbit-auth@0.1.11 (0.1.x/0.2.4-era differences called out where a package changed):
+    summary: 'Built-in secure headers, SecurityModule caveats, rate limiting, validation, GraphQL limits, AuthGuard wiring, sanitizers — verified against orbit-core@0.3.2, orbit-security@0.1.11, orbit-throttler@0.1.12 and orbit-auth@0.1.11.',
+    content: `Minimum hardening for an Orbit backend, verified against orbit-core@0.3.2, orbit-security@0.1.11, orbit-throttler@0.1.12 and orbit-auth@0.1.11 (0.1.x/0.2.4-era differences called out where a package changed):
 
 1. **Secure headers are already on by default.** \`OrbitFactory.create(AppModule, { security: false })\` disables them; \`OrbitFactory.create(AppModule, { security: { frameguard: 'DENY', hsts: { maxAge: 31536000 } } })\` customizes them. Defaults: \`X-Frame-Options: SAMEORIGIN\`, \`Strict-Transport-Security: max-age=15552000; includeSubDomains\`, \`X-Content-Type-Options: nosniff\`, \`Referrer-Policy: no-referrer\`, \`Cross-Origin-Opener-Policy: same-origin\`, \`Cross-Origin-Resource-Policy: same-origin\`, \`X-Permitted-Cross-Domain-Policies: none\`, \`X-DNS-Prefetch-Control: off\`, \`Origin-Agent-Cluster: ?1\`. This option uses \`SecureHeaderOptions\` from orbit-common, where \`frameguard\` is the string \`'DENY' | 'SAMEORIGIN' | false\` — passing \`{ action: 'deny' }\` (the Helmet shape) writes the literal \`[object Object]\` header. Keep \`frameguard\` a string here.
 2. **SecurityModule.forRoot(...) does not apply middleware for you.** It only registers providers (\`SECURITY_MODULE_OPTIONS\`, \`CryptoUtils\`, \`HelmetMiddleware\`, \`CsrfMiddleware\`). Nothing calls \`HelmetMiddleware.use\` or \`CsrfMiddleware.use\`, so passing \`helmet\` or \`csrf\` options changes no response until you mount the middleware yourself. \`helmet\` and \`csrf\` take an options object or \`false\`, never \`true\` (\`helmet?: HelmetOptions | false\`, \`csrf?: CsrfOptions | false\`). Option members are in the generated surface: \`{ symbol: 'SecurityModuleOptions' }\`, \`{ symbol: 'CsrfOptions' }\`, \`{ symbol: 'HelmetOptions' }\`, \`{ symbol: 'CorsOptions' }\`.
@@ -373,15 +373,15 @@ test('GET /users', async () => {
     id: 'package-map',
     title: 'Package map',
     summary: 'Orbit packages and what they provide; generated export inventory lives in the api-surface topic.',
-    content: `Export surface: see the **api-surface** topic — it carries the declarations of orbit-core, orbit-common, orbit-database, orbit-security, orbit-throttler, orbit-graphql, orbit-validation, orbit-microservices and orbit-swagger, so \`node_modules\` does not have to be opened for them.
+    content: `Export surface: see the **api-surface** topic — it carries the declarations of the 12 indexed packages: orbit-core, orbit-common, orbit-database, orbit-security, orbit-throttler, orbit-graphql, orbit-validation, orbit-microservices, orbit-swagger, orbit-cqrs, orbit-compression and orbit-mapped-types, so \`node_modules\` does not have to be opened for them.
 
-Core: orbit-core (DI, modules, controllers, pipeline, OrbitFactory, OrbitApplication, built-in secure headers), orbit-common (parameter/method decorators, exceptions, guards/pipes/filters/interceptors metadata, secure-header helpers), orbit-platform-bun (Bun adapter), orbit-config (env/config loader), orbit-validation (Zod DTO helpers/transforms).
+Core: orbit-core (DI, modules, controllers, pipeline, OrbitFactory, OrbitApplication, built-in secure headers, API versioning), orbit-common (parameter/method decorators, exceptions, guards/pipes/filters/interceptors metadata, secure-header helpers), orbit-platform-bun (Bun adapter), orbit-config (env/config loader), orbit-validation (Zod DTO helpers/transforms).
 
 Data: orbit-database (Drizzle data source + repositories, SQLite/Postgres/MySQL/LibSQL/Mongo drivers), orbit-cache (in-memory/Redis cache manager).
 
-API: orbit-graphql (schema builder, GraphQLHandler, security rules, DataLoader context), orbit-graphql-federation, orbit-swagger (OpenAPI UI), orbit-websockets (gateway + pubsub), orbit-compression (brotli/gzip/deflate response compression middleware), orbit-mapped-types (PartialType/PickType/OmitType/IntersectionType DTO derivation).
+API: orbit-graphql (schema builder, GraphQLHandler, security rules, DataLoader context), orbit-graphql-federation, orbit-swagger (OpenAPI UI), orbit-websockets (gateway + pubsub), orbit-compression (brotli/gzip/deflate response compression middleware, buffered and streaming), orbit-mapped-types (PartialType/PickType/OmitType/IntersectionType DTO derivation).
 
-CQRS: orbit-cqrs (CommandBus, QueryBus, EventBus, EventPublisher, AggregateRoot, CQRS module).
+CQRS: orbit-cqrs (CommandBus, QueryBus, EventBus, EventPublisher, AggregateRoot, @Saga + ofType, CqrsModule.forRoot()).
 
 Microservices: orbit-microservices (Server/ClientProxy/ClientsModule/MicroserviceFactory, @MessagePattern/@EventPattern) plus transports orbit-microservices-{tcp,redis,nats,rmq,kafka,grpc}.
 
@@ -466,6 +466,362 @@ Measured on published orbit-microservices@0.1.11 and orbit-microservices-tcp@0.1
 - Transports: TCP (zero deps), Redis, NATS, RabbitMQ, Kafka, gRPC — each in its own @galaxy-stack/orbit-microservices-* package. There is no \`MessageHandler\`, \`EventHandler\` or \`TcpTransport\` export in Orbit.`,
   },
   {
+    id: 'versioning-pattern',
+    title: 'API versioning (orbit-core 0.3.2+)',
+    summary: 'Opt-in NestJS-compatible versioning: app.enableVersioning(), @Controller({ version })/@Version(), VERSION_NEUTRAL, URI/HEADER/MEDIA_TYPE/CUSTOM, defaultVersion and prefix — probe-verified on orbit-core 0.3.2.',
+    content: `API versioning is built into orbit-core 0.3.2+ and is **opt-in**: with no \`app.enableVersioning()\` call, \`app.getVersioningManager()\` and \`app.getVersioningOptions()\` return \`null\`, and controllers carrying \`@Version(...)\` are simply not routed (their plain paths 404). Call \`app.enableVersioning(options?)\` before or after \`listen()\` — it returns the app, so it chains.
+
+\`\`\`ts
+import { OrbitFactory, Module, Controller, Get, Version, VERSION_NEUTRAL, VersioningType } from '@galaxy-stack/orbit-core';
+
+@Controller('users')
+@Version('1')
+export class UsersV1Controller { @Get() list() { return { v: 1 }; } }
+
+@Controller('users')
+@Version('2')
+export class UsersV2Controller { @Get() list() { return { v: 2 }; } }
+
+@Controller('health')
+@Version(VERSION_NEUTRAL)
+export class HealthController { @Get() check() { return { ok: true }; } }
+
+@Module({ controllers: [UsersV1Controller, UsersV2Controller, HealthController] })
+export class AppModule {}
+
+const app = await OrbitFactory.create(AppModule);
+app.enableVersioning();                    // URI, prefix "v": /v1/users, /v2/users
+// app.enableVersioning({ type: VersioningType.HEADER, header: 'X-API-Version' });
+await app.listen(3000);
+\`\`\`
+
+### Options and defaults
+
+| Option | Type | Default | Notes |
+|---|---|---|---|
+| \`type\` | \`'uri' \\| 'header' \\| 'media' \\| 'custom'\` | \`'uri'\` | \`VersioningType\` is a constant object (\`URI\`, \`HEADER\`, \`MEDIA_TYPE\`, \`CUSTOM\`); string literals are accepted too. |
+| \`defaultVersion\` | \`string \\| string[]\` | — | Version applied to routes with no explicit metadata. In URI mode the plain path then answers 404 and the versioned path serves it. |
+| \`prefix\` | \`string \\| false\` | \`'v'\` | URI segment prefix; \`false\` registers bare numeric segments (\`/2/users\`, and \`/v2/users\` 404s). |
+| \`header\` | \`string\` | \`'X-API-Version'\` | Header inspected in \`header\` mode (read through the Web \`Headers\` API, case-insensitive). |
+| \`key\` | \`string\` | \`'version'\` | Media-type parameter in \`media\` mode. Nest-style \`'v='\` is accepted and means key \`v\`. |
+| \`extractor\` | \`(request: Request) => string \\| string[] \\| null \\| undefined\` | — | Custom mode; a throwing extractor answers 500 through the error pipeline (server keeps running). |
+
+Resolved options always contain \`type\`, \`prefix\`, \`header\` and \`key\`; read them with \`app.getVersioningOptions()\`.
+
+### Declaring versions
+
+- \`@Controller({ path: 'users', version: '1' })\` or a class-level \`@Version('1')\` applies to every route in the controller; a handler-level \`@Version()\` overrides the controller version for that route.
+- Versions can be an array: \`@Version(['2', '3'])\` registers every listed version.
+- \`VERSION_NEUTRAL\` (a Symbol) matches any version and, in URI mode, stays at the base path. In an array, neutral entries accept requests **without** a version and explicit entries match supplied versions: \`['1', VERSION_NEUTRAL]\` answers both \`/v1/...\` and the base path in URI mode (and in header mode both header 1 and no header; header 2 still 404s).
+- \`@Version('')\` is treated as unversioned (URI: plain path 200, \`/v1/...\` 404). \`@Version([])\` registers no path in URI mode and never matches in header/media/custom mode (404).
+- \`@Version\` and \`VERSION_NEUTRAL\` are exported by both \`orbit-core\` and \`orbit-common\`; \`VersioningType\` / \`VersioningOptions\` / \`VersioningManager\` only from \`orbit-core\`.
+
+### Behaviour by type (probe-verified on orbit-core 0.3.2)
+
+- **URI (\`'uri'\`, default):** \`@Version('1')\` + \`@Controller('users')\` registers \`/v1/users\`. The version is part of the registered path, so unknown versions are ordinary 404s. With \`defaultVersion: '1'\`, a controller declared with no version is promoted to \`/v1/...\` and the plain path 404s; \`VERSION_NEUTRAL\` stays at the base path (\`/v1/neutral\` is 404). Enabling versioning **after** \`listen()\` still registers the versioned paths.
+- **Header (\`'header'\`):** one route path, matched per request. \`X-API-Version: 1\` selects \`@Version('1')\`; a missing header selects nothing for explicitly versioned routes (404) — \`defaultVersion\` does not fill in a missing request version in this mode, it only assigns an effective version to unversioned routes. An unversioned controller (no version metadata) matches any request version or none; \`VERSION_NEUTRAL\` matches every header value; an unknown version 404s.
+- **Media type (\`'media'\`):** reads the \`Accept\` header. With the default \`key: 'version'\`, \`Accept: application/json; version=1\` and the legacy compact form \`application/json; version1\` both match 1; with \`key: 'v='\`, \`; v=1\` and \`; v1\` match and \`; version=1\` does not. Missing \`Accept\` behaves like a missing version.
+- **Custom (\`'custom'\`):** \`extractor(request)\` receives the Web \`Request\` and returns a version string/array (or null/undefined for none).
+- **No fallback:** an unknown or non-matching version is 404; it never falls back to another version. \`VERSION_NEUTRAL\` and unversioned routes are the only routes that answer without a matching version.
+
+### Inspecting and standalone use
+
+- \`app.getRoutes()\` returns the controllers' paths **without** the URI version prefix; \`route.version\` is the explicit version from \`@Version()\` / \`@Controller({ version })\` (\`undefined\` when only \`defaultVersion\` applies).
+- Middleware registered with \`app.use(mw, { forRoutes, exclude })\` matches both the raw pathname and the version-stripped pathname while URI versioning is active.
+- The \`VersioningManager\` class and \`versioningManager\` singleton are exported for standalone use: \`configure(options)\`, \`getOptions()\`, \`extractVersion(request)\`, \`extractRequestVersion(request)\`, \`stripVersionFromUri(request)\`, \`stripVersionFromPath(pathname)\`, \`matchVersion(requestVersion, handlerVersion)\`, \`matchesRequestVersion(...)\`, \`buildVersionedPath(basePath, version)\`. Helpers: \`normalizeRequestVersion\`, \`resolveEffectiveVersion\`, \`expandVersionedRoutePaths\`.
+
+### Differences from NestJS
+
+- **No \`app.setGlobalPrefix()\`** — mount routes under a controller path (\`@Controller('api/users')\`); \`prefix\` only affects version segments.
+- **No host-based route filtering** — \`@Controller({ host })\` is metadata only; versioning does not gate on \`Host\`.
+- No \`app.get()\`: resolve \`VersioningManager\` or anything else via \`app.getContainer().resolve(Token)\`; the router owns its manager once versioning is enabled (use \`app.getVersioningManager()\`).
+- Migrating NestJS code: \`Version\`, \`VERSION_NEUTRAL\`, \`VersioningType\` and \`VersioningOptions\` are all exported by \`@galaxy-stack/orbit-core\` (orbit-common exports \`Version\` and \`VERSION_NEUTRAL\` only), so route those \`@nestjs/common\` imports to orbit-core.`,
+  },
+  {
+    id: 'cqrs-pattern',
+    title: 'CQRS: commands, queries, events and sagas',
+    summary: 'CommandBus/QueryBus (Promise), EventBus as RxJS Observable, @CommandHandler/@QueryHandler/@EventsHandler, @Saga + ofType with singleton hosts, UnhandledExceptionBus, AggregateRoot/EventPublisher — verified on orbit-cqrs 0.2.0.',
+    content: `Commands, queries and events are plain classes; handlers are decorated classes (or methods) discovered from Orbit DI. CommandBus.execute and QueryBus.execute are async (Promise), and EventBus is an RxJS Observable so sagas and manual subscribers share one event stream. Verified end to end on the published orbit-cqrs@0.2.0 + orbit-core@0.3.2.
+
+### Install and wiring
+
+\`\`\`sh
+bun add @galaxy-stack/orbit-cqrs @galaxy-stack/orbit-core @galaxy-stack/orbit-common rxjs
+\`\`\`
+
+\`rxjs ^7.8.2\` is a direct dependency of orbit-cqrs (used by EventBus, \`ofType()\` and \`@Saga()\`). Register the module with **\`CqrsModule.forRoot()\`** (global by default; \`forRootAsync\` exists too). A bare \`imports: [CqrsModule]\` happens to resolve the buses through the flat container, but it carries no \`CQRS_MODULE_OPTIONS\`, so \`forRoot({ handlers, sagas })\` options are lost — use \`forRoot()\` in new code.
+
+\`\`\`ts
+import { Module, Controller, Post, Body, Get, Param } from '@galaxy-stack/orbit-core';
+import {
+  CqrsModule, CommandBus, QueryBus, EventBus,
+  CommandHandler, QueryHandler, EventsHandler,
+  type ICommand, type IQuery, type IEvent,
+  type ICommandHandler, type IQueryHandler, type IEventHandler,
+} from '@galaxy-stack/orbit-cqrs';
+
+export class CreateUser implements ICommand { constructor(public readonly email: string) {} }
+export class GetUser implements IQuery { constructor(public readonly id: number) {} }
+export class UserCreated implements IEvent { constructor(public readonly id: number, public readonly email: string) {} }
+
+@CommandHandler(CreateUser)
+export class CreateUserHandler implements ICommandHandler<CreateUser, { id: number }> {
+  constructor(private readonly users: UsersService, private readonly eventBus: EventBus) {}
+  async execute(command: CreateUser) {
+    const user = await this.users.create(command.email);
+    await this.eventBus.publish(new UserCreated(user.id, user.email));
+    return { id: user.id };
+  }
+}
+
+@QueryHandler(GetUser)
+export class GetUserHandler implements IQueryHandler<GetUser, User | null> {
+  constructor(private readonly users: UsersService) {}
+  execute(query: GetUser) { return this.users.findById(query.id); }
+}
+
+@EventsHandler(UserCreated)
+export class SendWelcomeEmail implements IEventHandler<UserCreated> {
+  async handle(event: UserCreated) { await this.mail.sendWelcome(event.email); }
+}
+
+@Controller('users')
+export class UsersController {
+  constructor(private readonly commandBus: CommandBus, private readonly queryBus: QueryBus) {}
+  @Post() create(@Body() body: { email: string }) { return this.commandBus.execute(new CreateUser(body.email)); }
+  @Get(':id') get(@Param('id') id: string) { return this.queryBus.execute(new GetUser(Number(id))); }
+}
+
+@Module({
+  imports: [CqrsModule.forRoot()],
+  controllers: [UsersController],
+  providers: [UsersService, CreateUserHandler, GetUserHandler, SendWelcomeEmail, MailService],
+})
+export class AppModule {}
+\`\`\`
+
+**Handlers MUST be registered as providers** in a module visible to the app (or passed explicitly in \`CqrsModule.forRoot({ handlers: [...] })\` / \`bus.register([...])\`). Discovery scans the DI container's providers on first dispatch; a decorated handler class that is not in any \`providers\` array is never found and the call rejects with \`CommandHandlerNotFoundException\` (through HTTP this surfaces as 500 unless mapped). Verified: \`forRoot({ handlers: [HandlerClass] })\` works without listing it in \`providers\`.
+
+\`@CommandHandler()\` / \`@QueryHandler()\` / \`@EventsHandler()\` work on a class (calls \`execute()\` / \`handle()\`) or on a method of a provider (calls that method instead).
+
+### Commands and queries
+
+- \`await commandBus.execute<TResult>(new CreateUser('a@b.c'))\` / \`await queryBus.execute<TResult>(new GetUser(1))\`. Both return a Promise (NestJS 12 also returns Promise; earlier Nest versions returned Observable).
+- Unknown message → \`CommandHandlerNotFoundException\` / \`QueryHandlerNotFoundException\` (with \`commandName\` / \`queryName\`; message \`No handler found for command "<ClassName>"\`).
+- Handler missing \`execute()\` → \`InvalidCommandHandlerException\` / \`InvalidQueryHandlerException\`.
+- \`bus.hasHandler(MessageClass)\` is \`false\` before the first dispatch (bindings are lazily discovered; \`register()\`/first \`execute()\` populate it), then \`true\`. \`bus.reset()\` clears the cache; the next \`execute()\` rediscovers providers, while handlers added via \`register()\` are dropped.
+- **Discriminators:** \`@CommandHandler(SyncUsers, { id: 'full' })\` and \`{ id: 'delta' }\` pick between handlers for one class; dispatch with \`commandBus.execute(Object.assign(new SyncUsers(), { commandId: 'delta' }))\` (the field is \`commandId\`/\`queryId\`, NOT Nest's \`id\`). Without a discriminator the first matching handler wins.
+- **Manual registration:** \`commandBus.register([HandlerClassOrInstance])\` only binds handlers that carry decorator metadata; the entry must be a \`@CommandHandler\`-decorated class/instance (a plain \`{ execute }\` object or bare function is ignored for command dispatch — verified). Prefer module providers or \`forRoot({ handlers })\`.
+- Handler errors propagate to the caller (\`execute()\` rejects with the original error). When \`UnhandledExceptionBus\` has listeners, the error is also forwarded to them (except \`CommandHandlerNotFoundException\`).
+
+### Events, UnhandledExceptionBus and the RxJS stream
+
+- \`await eventBus.publish(new UserCreated(...))\` runs \`@EventsHandler\` handlers sequentially in discovery order and resolves after they finish. **Errors:** with no \`UnhandledExceptionBus\` listener the \`publish()\` call rejects with the handler error; with a listener the error is delivered to listeners and \`publish()\` resolves. \`publishAll([...])\` and \`await eventBus.handlerCount(EventClass)\` (returns 0 before discovery, the real count after) also exist.
+- \`EventBus extends ObservableBus<IEvent>\`, i.e. it is an RxJS \`Observable\`: every \`publish()\` also pushes the event into its Subject, so \`eventBus.pipe(ofType(UserCreated)).subscribe(...)\` receives it (verified \`ofType\` subscription fired). \`ofType(...classes)\` filters by native \`instanceof\` and narrows the type; combine with any RxJS operator.
+- \`UnhandledExceptionBus\`: \`subscribe((error: Error) => ...)\` returns an unsubscribe function, \`hasListeners()\` reports whether anyone is attached, and \`publish(error)\` **throws the error when there are no listeners**. Listeners receive the \`Error\` itself, not Nest's \`{ cause, exception }\` wrapper. Resolve it with \`app.getContainer().resolve(UnhandledExceptionBus)\`.
+
+### Sagas
+
+A saga listens to the event stream and emits commands. Decorate a provider method or arrow-function property with \`@Saga()\`; the host **must be a singleton** provider, and it must be registered as a provider (or in \`forRoot({ sagas: [...] })\`).
+
+\`\`\`ts
+import { Injectable } from '@galaxy-stack/orbit-core';
+import { Saga, ofType, type IEvent } from '@galaxy-stack/orbit-cqrs';
+import { Observable, map, filter } from 'rxjs';
+
+@Injectable()
+export class OrderSaga {
+  @Saga()
+  orderCreated = (events$: Observable<IEvent>) =>
+    events$.pipe(
+      ofType(OrderCreated),
+      filter((event) => event.total > 100),
+      map((event) => new RequestApproval(event.orderId)),
+    );
+
+  @Saga()
+  orderCancelled(events$: Observable<IEvent>) {
+    return events$.pipe(ofType(OrderCancelled), map((event) => new NotifyCustomer(event.orderId)));
+  }
+}
+
+@Module({
+  imports: [CqrsModule.forRoot()],
+  providers: [OrderStore, RequestApprovalHandler, NotifyCustomerHandler, OrderSaga],
+})
+export class AppModule {}
+\`\`\`
+
+- **Discovery and lifecycle:** sagas are discovered from DI providers during \`onModuleInit\` (app start) and lazily on the first \`publish()\` when buses are resolved without \`listen()\`. \`EventBus.onModuleDestroy()\` unsubscribes every saga stream; \`app.close()\` tears them down.
+- **What a saga may emit:** truthy values emitted by the returned Observable are executed as commands through \`CommandBus.execute()\`; falsy values (\`null\`/\`undefined\`) are ignored. The command result is not re-emitted. Returning a non-Observable throws \`InvalidSagaException\` (lazily during discovery: the host is logged and skipped so the app keeps booting; explicit \`registerSaga\`/\`registerSagas\` throws synchronously).
+- **Timing:** commands emitted by a saga run asynchronously relative to \`publish()\` — \`publish()\` resolves after event handlers finish, not after saga commands complete. In tests wait for the side effect (poll or short delay). Verified: after \`publish(UserCreated)\`, the saga-emitted command ran within ~120 ms.
+- **Errors:** a command emitted by a saga that fails is forwarded to \`UnhandledExceptionBus\` when it has listeners (the listener received \`Error: fail cmd exploded\`); without a listener the error is logged and the saga stream stays subscribed.
+- **Scope:** saga hosts must be static singletons. Request/transient-scoped hosts — including providers that transitively depend on a REQUEST-scoped provider — throw \`UnsupportedSagaScopeException\` when registered, and lazy auto-discovery logs and skips them so the rest of the app keeps working.
+- **Explicit registration:** \`eventBus.registerSagas([...])\` accepts Nest-style wrappers (\`{ metatype, instance, isDependencyTreeStatic?() }\`), saga classes and saga instances; class-only hosts resolve through DI. \`eventBus.registerSaga(fn, context?)\` registers a single function. \`eventBus.reset()\` clears cached handlers and re-subscribes sagas on the next publish.
+- \`CqrsModule.forRoot({ sagas: [...] })\` and \`forRoot({ handlers: [...] })\` register explicit handlers/sagas without listing them in \`providers\`.
+
+### EventPublisher and AggregateRoot
+
+\`\`\`ts
+class Order extends AggregateRoot {
+  constructor(public readonly id: string) { super(); }
+  confirm() { this.apply(new OrderConfirmed(this.id)); }
+}
+
+const order = eventPublisher.mergeObjectContext(new Order('o-1'));
+order.confirm();
+const events = order.getUncommittedEvents(); // copy of applied events
+await order.publishAll(events);               // publishes through EventBus
+order.commit();                               // clears uncommitted
+\`\`\`
+
+\`AggregateRoot\` API: \`apply(event)\`, \`getUncommittedEvents()\`, \`hasUncommittedEvents()\`, \`commit()\`. \`EventPublisher.mergeClassContext(Class)\` bakes publish helpers into a class. There is no Nest-style \`Publishable\`/ \`WithAggregateRoot\` decorator export.
+
+### Differences from NestJS
+
+| NestJS | Orbit |
+|---|---|
+| \`Command\` / \`Query\` base classes (Nest 12) | Plain classes implementing the marker interfaces \`ICommand\` / \`IQuery\` |
+| \`CommandBus.execute\` returns \`Observable\` (Nest <= 11) | returns Promise (use \`await\`; Nest 12 also returns Promise) |
+| \`ModuleRef\` DI resolution | Orbit \`Container\` (auto-injected into the explorer) |
+| \`@Saga()\` + \`ofType()\` | Included — same decorator and operator; host resolved from Orbit DI |
+| \`EventBus\` as RxJS Observable | Included — \`EventBus extends ObservableBus<IEvent>\` |
+| \`UnhandledExceptionBus\` payload \`{ cause, exception }\` | Listener receives the \`Error\` itself |
+| \`rethrowUnhandled\`, \`eventIdProvider\`, publisher options | No equivalents: options are \`{ handlers?, sagas?, global? }\` |
+| \`AsyncContext\` / async-context scope | No equivalent; pass data on the message |
+| \`InvalidEventsHandlerException\` | \`InvalidEventHandlerException\` (singular) |
+| Request-scoped saga host | \`UnsupportedSagaScopeException\` |
+
+Do not import \`Command\`, \`Query\`, \`CommandResult\`, \`QueryResult\`, \`IQueryResult\`, \`Publishable\`, \`WithAggregateRoot\`, \`AsyncContext\`, \`InvalidEventsHandlerException\` or the \`I*Bus\`/\`I*Publisher\` interfaces from \`@galaxy-stack/orbit-cqrs\` — they are not exported (see topic \`absent\`).
+`,
+  },
+  {
+    id: 'compression-pattern',
+    title: 'Response compression (buffered and streaming)',
+    summary: 'orbit-compression 0.2.0 middleware: createCompressionMiddleware/CompressionMiddleware/compression, threshold, encodings, q-values, stream: true chunked mode, filter and helpers — probe-verified.',
+    content: `Response compression middleware for Orbit (brotli, gzip, deflate) with a buffered default and an opt-in streaming mode. Verified end to end on the published orbit-compression@0.2.0 with orbit-core@0.3.2.
+
+### Install and mount
+
+\`\`\`sh
+bun add @galaxy-stack/orbit-compression
+\`\`\`
+
+\`\`\`ts
+import { OrbitFactory, Module, Controller, Get } from '@galaxy-stack/orbit-core';
+import { createCompressionMiddleware, CompressionMiddleware, compression } from '@galaxy-stack/orbit-compression';
+
+@Controller('reports')
+class ReportsController {
+  @Get()
+  get() { return { data: 'x'.repeat(20_000) }; }
+}
+
+@Module({ controllers: [ReportsController] })
+class AppModule {}
+
+const app = await OrbitFactory.create(AppModule);
+app.use(createCompressionMiddleware({ threshold: 1024 }));   // add AFTER other middleware
+await app.listen(3000);
+\`\`\`
+
+\`compression\` is an alias of \`createCompressionMiddleware\`; \`new CompressionMiddleware(options)\` is the class form (implements 2-arg \`use(request, next)\`). Both are fetch-style middleware, so they work with \`app.use()\` and \`consumer.apply(...)\` — unlike the 3-arg Helmet/Csrf middleware from orbit-security 0.1.11.
+
+### Options
+
+| Option | Type | Default | Notes |
+|---|---|---|---|
+| \`threshold\` | \`number\` | \`1024\` | Minimum body size in bytes. In buffered mode applied to the buffered body; in streaming mode applied only when the upstream response declares a known \`Content-Length\` (unknown-length streams are always compressed — use \`filter\` to decide). |
+| \`encodings\` | \`('br' \| 'gzip' \| 'deflate')[]\` | \`['br', 'gzip', 'deflate']\` | Server preference order. Client \`q\` values override order only when they differ; server order breaks ties; \`q=0\` rejects an encoding. |
+| \`gzipLevel\` | \`number\` (0–9) | \`6\` | zlib level for gzip and deflate. |
+| \`brotliQuality\` | \`number\` (0–11) | \`4\` | Brotli quality. |
+| \`filter\` | \`(request: Request, response: Response) => boolean\` | content-type + status + cache-control | Return \`false\` to skip compression. |
+| \`stream\` | \`boolean\` | \`false\` | Pipe the body through native zlib transforms instead of buffering. |
+| \`compress\` | \`(body: Uint8Array, encoding) => Uint8Array \| Promise<Uint8Array>\` | zlib | Custom compressor; forces the buffered path because it cannot operate incrementally. |
+
+### Buffered vs streaming (measured on 0.2.0)
+
+- **Buffered (default):** the response is fully buffered, compressed with \`node:zlib\`, then returned with \`Content-Encoding\`, a fresh \`Content-Length\` and merged \`Vary: Accept-Encoding\`. A 20,011-byte JSON body with \`Accept-Encoding: gzip\` answered \`Content-Encoding: gzip\`, \`Content-Length: 69\`, \`Vary: Accept-Encoding\`. Responses below \`threshold\`, with \`Accept-Encoding: identity\`, \`204\`/\`304\` statuses, \`HEAD\` requests, empty bodies and already-encoded or \`Cache-Control: no-transform\` responses pass through untouched.
+- **Streaming (\`stream: true\`):** pipes the body through \`createGzip()\` / \`createDeflate()\` / \`createBrotliCompress()\`. For unknown-length bodies \`Content-Length\` is removed and the response is sent chunked — a 20,011-byte JSON body with \`Accept-Encoding: br\` arrived as 29 compressed bytes with \`Content-Encoding: br\`, \`Vary: Accept-Encoding\` and no \`Content-Length\`; with \`Accept-Encoding: gzip\` it was 244 bytes over \`Transfer-Encoding: chunked\`. When a body fits one chunk or the upstream declared a known length, the server may still attach a \`Content-Length\` equal to the compressed byte count (measured: a 5,000-byte declared body answered 29 bytes with \`Content-Length: 29\` in both modes). Empty streams/bodies are left untouched; upstream stream errors propagate to the consumer when the body is read; client cancellation tears down the zlib pipeline.
+- Streaming mode accepts Web \`ReadableStream\` bodies, Node \`Readable\` bodies wrapped with \`Readable.toWeb\`, and Orbit controller responses (buffered into a \`Response\` before middleware runs). Prefer it for large or unknown-length payloads; it is not a backpressure-aware replacement for a dedicated streaming pipeline.
+
+### Helpers
+
+\`\`\`ts
+import { parseAcceptEncoding, selectEncoding, isCompressibleContentType } from '@galaxy-stack/orbit-compression';
+
+parseAcceptEncoding('gzip;q=0, br;q=0.5, gzip;q=0.9'); // Map { 'gzip' => 0, 'br' => 0.5 }
+selectEncoding('gzip;q=0, br;q=0.5, gzip;q=0.9');      // 'br' (measured; client q wins over server order)
+selectEncoding('*');                                  // 'br' (first server encoding)
+isCompressibleContentType('application/json; charset=utf-8'); // true
+isCompressibleContentType('image/png');               // false
+\`\`\`
+
+Compressible by default: \`text/*\`, \`application/json\`, \`application/javascript\`, \`application/xml\`, \`application/xhtml+xml\`, \`application/rss+xml\`, \`application/atom+xml\`, \`application/wasm\`, \`application/graphql-response+json\`, \`image/svg+xml\`, \`font/ttf\`, \`font/otf\`. Register compression last if you want every response covered; it composes with CORS, security headers and static files. For CPU-bound servers prefer \`gzip\` only or raise \`threshold\` — brotli quality 4 is a good balance, 11 is slow.`,
+  },
+  {
+    id: 'mapped-types-pattern',
+    title: 'Mapped DTO types',
+    summary: 'orbit-mapped-types 0.2.0 DTO derivation: variadic and array IntersectionType, options (decorator, inheritInitializers, skipNullProperties), metadata inheritance and the missing class-validator helpers — probe-verified.',
+    content: `Type-safe DTO derivation helpers modelled on \`@nestjs/mapped-types\`: \`PartialType\`, \`PickType\`, \`OmitType\` and \`IntersectionType\` preserve Orbit metadata (\`@ApiProperty()\` from orbit-swagger, transform decorators from orbit-common, \`design:type\`) and property initializers. Verified on orbit-mapped-types@0.2.0.
+
+### Install and use
+
+\`\`\`sh
+bun add @galaxy-stack/orbit-mapped-types
+\`\`\`
+
+\`\`\`ts
+import { PartialType, PickType, OmitType, IntersectionType } from '@galaxy-stack/orbit-mapped-types';
+import { ApiProperty } from '@galaxy-stack/orbit-swagger';
+import { ToInt } from '@galaxy-stack/orbit-common';
+
+export class CreateUserDto {
+  @ApiProperty({ example: 'john@example.com' }) email = 'anon';
+  @ApiProperty({ minLength: 8 }) password = '';
+  @ApiProperty() @ToInt() age = 0;
+}
+export class RoleDto { role = 'user'; }
+
+export class UpdateUserDto extends PartialType(CreateUserDto) {}
+export class LoginDto extends PickType(CreateUserDto, ['email', 'password'] as const) {}
+export class PublicUserDto extends OmitType(CreateUserDto, ['password'] as const) {}
+export class UserWithRoleDto extends IntersectionType(CreateUserDto, RoleDto) {}       // variadic (NestJS 11 form)
+export class LegacyUserWithRoleDto extends IntersectionType([CreateUserDto, RoleDto]) {} // array form
+\`\`\`
+
+Each helper returns a real class (\`Type\`) usable with \`@Body()\`, \`ValidationPipe\`/\`ZodValidationPipe\`, Swagger schema generation and transform decorators. Measured: \`new UpdateUserDto()\` carried the source defaults (\`{ name: 'anon', ... }\`), \`PickType\`/ \`OmitType\` selected the right keys, and both \`IntersectionType\` forms merged all keys.
+
+### Signatures
+
+\`\`\`ts
+PartialType<T>(classRef: Type<T>, options?: PartialTypeOptions): MappedType<Partial<T>>
+PickType<T, K extends keyof T>(classRef: Type<T>, keys: readonly K[], options?: PickTypeOptions): MappedType<Pick<T, K>>
+OmitType<T, K extends keyof T>(classRef: Type<T>, keys: readonly K[], options?: OmitTypeOptions): MappedType<Omit<T, K>>
+IntersectionType<T extends readonly Type[]>(classRefs: T, options?: IntersectionTypeOptions): MappedType<IntersectClasses<T>>
+IntersectionType<T extends Type[]>(...classRefs: T): MappedType<IntersectClasses<T>>
+IntersectionType<T extends Type[]>(...args: [...classRefs: T, options: IntersectionTypeOptions]): MappedType<IntersectClasses<T>>
+\`\`\`
+
+\`IntersectionType\` accepts **both** the NestJS 11 variadic form and the original array form; a trailing plain options object is detected automatically in either form (\`IntersectionType(A, B, { inheritInitializers: false })\` or \`IntersectionType([A, B], options)\`). Calling it with no class references or a non-class argument throws \`TypeError: IntersectionType: expected at least one class reference\`.
+
+### Options
+
+| Option | Type | Default | Notes |
+|---|---|---|---|
+| \`decorator\` | \`PropertyDecorator\` | — | Applied to every selected property on the mapped class, e.g. \`ApiProperty({ required: false })\`. Verified: the decorator ran on the mapped prototype for each selected key. |
+| \`inheritInitializers\` | \`boolean\` | \`true\` | Copy default field values from the source class onto new instances. With \`false\`, \`new PartialDto()\` has no defaults. |
+| \`skipNullProperties\` (\`PartialType\` only) | \`boolean\` | — | Accepted for NestJS compatibility; Orbit has no class-validator so it has no runtime effect. |
+
+### Metadata inheritance and limits
+
+- By default the helpers copy \`@ApiProperty()\` metadata (\`'swagger:property'\` map from orbit-swagger), Orbit transform metadata (\`TRANSFORM_METADATA\` from orbit-common) and \`design:type\`; metadata maps are cloned so mutating one class never affects the other.
+- Helper exports: \`getPropertyKeys\`, \`getMetadataPropertyKeys(classRef, metadataKeys?)\`, \`inheritPropertyInitializers\`, \`inheritPropertyMetadata\`, \`inheritTransformationMetadata\` (alias), \`applyDecoratorToClass\`, \`SWAGGER_PROPERTY_METADATA\`, \`DEFAULT_INHERITED_METADATA_KEYS\`.
+- \`MappedType<T>\` is \`Type<T>\` with a variadic constructor (\`new (...args: any[]) => T\`), unlike NestJS's no-arg \`new () => T\`.
+- **No class-validator integration.** \`applyIsOptionalDecorator\`, \`applyValidateIfDefinedDecorator\` and \`inheritValidationMetadata\` are NOT exported; validate with Zod + \`ZodValidationPipe\`. Pass \`decorator\` to apply your own property decorator.
+- Swagger's own \`PartialType\`/\`PickType\`/\`OmitType\`/\`IntersectionType\` re-exports do not exist in orbit-swagger — import them from \`@galaxy-stack/orbit-mapped-types\`. NestJS's \`DeepPartialType\` / \`DeepPartial\` have no Orbit equivalent.`,
+  },
+  {
     id: 'api-surface',
     title: 'API surface of every orbit package (generated)',
     summary: 'Generated inventory of every export in @galaxy-stack/orbit-*: signatures, interface members and class methods, one section per package, with the versions it was copied from.',
@@ -474,12 +830,13 @@ Measured on published orbit-microservices@0.1.11 and orbit-microservices-tcp@0.1
   {
     id: 'recipes',
     title: 'Wiring recipes - verified against a real install',
-    summary: 'How the pieces fit together: application surface, global enhancers, middleware/CORS/static, security and throttling wiring, database install and migrations, request pipeline contracts.',
-    content: `These recipes were verified end to end against a real install (orbit-core@0.3.1, orbit-common@0.2.0, orbit-security@0.1.11, orbit-throttler@0.1.12, orbit-database@0.1.12, orbit-auth@0.1.11, orbit-graphql@0.1.17). Claims measured on the previous wave (core 0.3.0 / throttler 0.1.11 / graphql 0.1.16) stay version-qualified where behaviour changed. The generated export inventory lives in the api-surface topic; when a signature here disagrees with your installed declarations, orbit_environment tells you in one call whether your version differs.
+    summary: 'How the pieces fit together: application surface, global enhancers, middleware/CORS/static, security and throttling wiring, database install and migrations, versioning, CQRS/compression/mapped-types, request pipeline contracts.',
+    content: `These recipes were verified end to end against a real install (orbit-core@0.3.2, orbit-common@0.2.1, orbit-database@0.1.13, orbit-cqrs@0.2.0, orbit-compression@0.2.0, orbit-mapped-types@0.2.0, orbit-security@0.1.11, orbit-throttler@0.1.12, orbit-auth@0.1.11, orbit-graphql@0.1.17). Claims measured on earlier waves (core 0.3.0/0.3.1, throttler 0.1.11, graphql 0.1.16, database 0.1.12) stay version-qualified where behaviour changed. The generated export inventory lives in the api-surface topic; when a signature here disagrees with your installed declarations, orbit_environment tells you in one call whether your version differs.
 
 ### Application API and global registration
 
-- \`OrbitApplication\` (from \`OrbitFactory.create\`) exposes: \`use(middleware, { forRoutes?, exclude? })\`, \`enableCors(CorsOptions?)\`, \`useStaticAssets(Partial<StaticServeOptions>)\`, \`listen(port?)\`, \`close(signal?)\`, \`enableShutdownHooks()\`, \`onShutdown(cb)\`, \`useGlobalGuards(...guards)\`, \`useGlobalPipes(...pipes)\`, \`useGlobalInterceptors(...interceptors)\`, \`useGlobalFilters(...filters)\`, \`getGlobalEnhancers()\`, \`getContainer()\`, \`getServer()\`, \`getRoutes()\`, \`setRoutes()\`, \`setModules()\`, \`setMiddlewareConfigurations()\`.
+- \`OrbitApplication\` (from \`OrbitFactory.create\`) exposes: \`use(middleware, { forRoutes?, exclude? })\`, \`enableCors(CorsOptions?)\`, \`useStaticAssets(Partial<StaticServeOptions>)\`, \`listen(port?)\`, \`close(signal?)\`, \`enableShutdownHooks()\`, \`onShutdown(cb)\`, \`useGlobalGuards(...guards)\`, \`useGlobalPipes(...pipes)\`, \`useGlobalInterceptors(...interceptors)\`, \`useGlobalFilters(...filters)\`, \`getGlobalEnhancers()\`, \`getContainer()\`, \`getServer()\`, \`getRoutes()\`, \`setRoutes()\`, \`setModules()\`, \`setMiddlewareConfigurations()\`, \`enableVersioning(options?)\`, \`getVersioningManager()\`, \`getVersioningOptions()\`.
+- **API versioning (orbit-core 0.3.2+) is opt-in:** without \`app.enableVersioning()\`, \`@Version()\` routes are not registered at all. The call is chainable; no args = URI versioning with prefix \`v\` (\`/v1/users\`). \`enableVersioning({ type: VersioningType.HEADER, header: 'X-API-Version' })\`, \`{ type: VersioningType.MEDIA_TYPE, key: 'version' }\`, \`{ type: VersioningType.CUSTOM, extractor: (req) => ... }\`, \`defaultVersion\` and \`prefix: false\` are supported; \`app.getVersioningOptions()\` returns the resolved defaults (\`type\`, \`prefix\`, \`header\`, \`key\`). Full semantics, defaults and NestJS differences: topic \`versioning-pattern\`.
 - **Global enhancers are supported on orbit-core 0.3.0** (they did not exist on 0.2.4 and earlier). Two registration styles, both verified: provider tokens from @galaxy-stack/orbit-core — \`{ provide: APP_GUARD, useClass: AuthGuard }\` (also \`APP_PIPE\`, \`APP_INTERCEPTOR\`, \`APP_FILTER\`) — and the imperative \`app.useGlobalGuards(...)\` / \`useGlobalPipes(...)\` / \`useGlobalInterceptors(...)\` / \`useGlobalFilters(...)\`. Execution order is \`APP_*\` providers first, then \`useGlobal*()\` instances, then controller-level, then method-level (measured with two guards: \`APP_GUARD\` → \`useGlobalGuards\` → \`@UseGuards\`). A guard returning false from an \`APP_GUARD\` answered 403; an \`APP_PIPE\` transformed a query string; an \`APP_FILTER\` handled the exception and its \`@Catch(...)\` list was honoured.
 - \`OrbitFactory.create(AppModule, { port, hostname?, logger?, cors?, security?, render?, strictModuleBoundaries? })\`: \`security\` is \`boolean | SecureHeaderOptions\` (defaults ON); \`security: false\` turns the built-in headers off; \`strictModuleBoundaries: true\` validates module encapsulation at compile time and throws \`ModuleBoundaryError\` listing every violation (default \`false\` keeps the flat shared container). \`app.listen(port?)\` starts Bun.serve and sets \`app.port\`; \`port: 0\` lets the OS pick the port.
 - \`app.getContainer()\` exposes \`resolve(token)\` / \`get(token)\` / \`has(token)\` / \`getEffectiveScope(token)\`. Useful for \`JwtService\`, \`DATA_SOURCE\`, \`GraphQLHandler\`, \`BunDataSource\`. Inside a request the container also exposes \`runWithRequestScope(fn)\`, \`getRequestStore()\`, \`setRequestValue(token, value)\`, \`getRequestValue(token)\`, \`isInRequestScope()\`. On 0.3.1 the app instance itself is registered: \`container.has(OrbitApplication)\` is true and \`await container.resolve(OrbitApplication) === app\`; \`getEffectiveScope\` is public and returns \`Scope.REQUEST\` for providers injecting \`REQUEST\` or depending on a request-scoped provider, and \`useExisting\` aliases inherit that scope.
@@ -517,6 +874,15 @@ Measured on published orbit-microservices@0.1.11 and orbit-microservices-tcp@0.1
 - Data source: \`BunDataSource\` / \`createDataSource(options)\`; inject with \`@Inject(DATA_SOURCE)\`. Repository injection: \`@InjectRepository(Entity)\` on a constructor parameter (orbit-database 0.1.13+); a property decorator only records \`REPOSITORY_METADATA\`, and \`@Inject('REPOSITORY_<Entity>')\` / \`@Inject(getRepositoryToken(Entity))\` is the explicit token form.
 - Repository CRUD methods: \`findAll()\`, \`findOne(id)\`, \`findBy(where)\`, \`create(data)\`, \`update(id, data)\`, \`delete(id)\`, \`count(where?)\`.
 - See topic \`database-pattern\` for the full detail.
+
+### Versioning, CQRS, compression and mapped types — quick wiring
+
+These four wave-3 capabilities each have a dedicated topic; the shape you need in a typical app:
+
+- **API versioning (orbit-core 0.3.2+):** \`app.enableVersioning()\` → URI \`/v1/...\`; annotate with \`@Controller({ version: '1' })\` or \`@Version('1')\`; \`VERSION_NEUTRAL\` for unversioned routes. Header mode: \`app.enableVersioning({ type: VersioningType.HEADER, header: 'X-API-Version' })\`. See topic \`versioning-pattern\`.
+- **CQRS (orbit-cqrs 0.2.0):** \`imports: [CqrsModule.forRoot()]\`, handlers as providers (or \`forRoot({ handlers })\`), inject \`CommandBus\`/\`QueryBus\`/\`EventBus\`, sagas are singleton providers with \`@Saga()\` returning \`events$.pipe(ofType(Event), map(e => new Command(...)))\`. See topic \`cqrs-pattern\`.
+- **Compression (orbit-compression 0.2.0):** \`app.use(createCompressionMiddleware({ threshold: 1024 }))\` (buffered, sets \`Content-Length\`), or \`{ stream: true }\` to pipe through zlib for large/unknown-length bodies (chunked, no \`Content-Length\`). Register it after CORS/security middleware. See topic \`compression-pattern\`.
+- **Mapped DTOs (orbit-mapped-types 0.2.0):** \`PartialType/PickType/OmitType/IntersectionType\` from \`@galaxy-stack/orbit-mapped-types\` (NOT orbit-swagger); \`IntersectionType\` is variadic like NestJS 11 and still accepts the array form. See topic \`mapped-types-pattern\`.
 
 ### Request pipeline contracts (guards, pipes, interceptors, filters)
 
@@ -770,7 +1136,9 @@ Close the handle (\`app.close()\`, \`server.close()\`, \`sqlite.close()\`) and c
 - \`app.getHttpServer()\` - use \`app.getServer()\` (or \`app.port\` after \`listen\`).
 - \`NestFactory\` / \`NestExpressApplication\` / \`NestFastifyApplication\` - \`OrbitFactory\` / \`OrbitApplication\`.
 - \`@nestjs/class-validator\` DTOs - Zod schemas + \`ZodValidationPipe\` / \`ValidationPipe\`.
-- \`PartialType\` / \`OmitType\` / \`PickType\` / \`IntersectionType\` - not exported by orbit-graphql; they live in \`@galaxy-stack/orbit-mapped-types\` (a separate package, not in the generated 9-package surface).
+- \`PartialType\` / \`OmitType\` / \`PickType\` / \`IntersectionType\` - not exported by orbit-graphql or orbit-swagger; they live in \`@galaxy-stack/orbit-mapped-types\`, which is in the generated surface from 0.4.4 onward. \`DeepPartialType\` / \`DeepPartial\` do NOT exist.
+- \`app.enableVersioning\` / \`Version\` / \`VERSION_NEUTRAL\` / \`VersioningType\` - these DO exist (orbit-core 0.3.2+); see topic \`versioning-pattern\`. Still absent: \`app.setGlobalPrefix()\` and host-based route filtering.
+- \`@nestjs/cqrs\` \`Command\` / \`Query\` classes, \`AsyncContext\`, \`Publishable\`, \`WithAggregateRoot\`, \`InvalidEventsHandlerException\` - not exported by orbit-cqrs 0.2.0. Implement the \`ICommand\` / \`IQuery\` interfaces on plain classes, use \`EventPublisher.mergeClassContext()\` / \`AggregateRoot\`, and catch \`InvalidEventHandlerException\` (singular).
 
 ### Symbol names that look right but are wrong
 - \`NotFoundError\` - the class is \`NotFoundException\` (orbit-common / orbit-core).
@@ -882,6 +1250,13 @@ export const TOPIC_ALIASES: Record<string, { topic: string; section: string }> =
     exports: { topic: 'api-surface', section: 'export-surface' },
     versions: { topic: 'api-surface', section: 'compiled-against' },
     'compiled-against': { topic: 'api-surface', section: 'compiled-against' },
+    versioning: { topic: 'versioning-pattern', section: 'api-versioning-orbit-core-0-3-2' },
+    'api-versioning': { topic: 'versioning-pattern', section: 'api-versioning-orbit-core-0-3-2' },
+    cqrs: { topic: 'cqrs-pattern', section: 'cqrs-commands-queries-events-and-sagas' },
+    saga: { topic: 'cqrs-pattern', section: 'sagas' },
+    sagas: { topic: 'cqrs-pattern', section: 'sagas' },
+    compression: { topic: 'compression-pattern', section: 'response-compression-buffered-and-streaming' },
+    'mapped-types': { topic: 'mapped-types-pattern', section: 'mapped-dto-types' },
   };
   for (const alias of RECIPE_ALIASES) table[alias] = { topic: 'recipes', section: SECTION_ALIASES[alias] };
   for (const entry of API_SURFACE_PACKAGES) table[entry.name] = { topic: 'api-surface', section: entry.name };
@@ -929,6 +1304,16 @@ export const RECIPE_TASKS: Record<string, { topic: string; section: string }> = 
   'graphql-handler': { topic: 'graphql-pattern', section: 'graphql-resolvers-and-security' },
   'database-repository': { topic: 'database-pattern', section: 'database-and-repository' },
   'transactional': { topic: 'database-pattern', section: 'database-and-repository' },
+  versioning: { topic: 'versioning-pattern', section: 'api-versioning-orbit-core-0-3-2' },
+  'api-versioning': { topic: 'versioning-pattern', section: 'api-versioning-orbit-core-0-3-2' },
+  cqrs: { topic: 'cqrs-pattern', section: 'cqrs-commands-queries-events-and-sagas' },
+  'cqrs-saga': { topic: 'cqrs-pattern', section: 'sagas' },
+  saga: { topic: 'cqrs-pattern', section: 'sagas' },
+  sagas: { topic: 'cqrs-pattern', section: 'sagas' },
+  compression: { topic: 'compression-pattern', section: 'response-compression-buffered-and-streaming' },
+  'streaming-compression': { topic: 'compression-pattern', section: 'buffered-vs-streaming-measured-on-0-2-0' },
+  'mapped-types': { topic: 'mapped-types-pattern', section: 'mapped-dto-types' },
+  'dto-mapping': { topic: 'mapped-types-pattern', section: 'mapped-dto-types' },
 };
 
 export function sectionAliases(): string[] {

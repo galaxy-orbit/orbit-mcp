@@ -33,6 +33,9 @@ const PACKAGES = [
   'orbit-validation',
   'orbit-microservices',
   'orbit-swagger',
+  'orbit-cqrs',
+  'orbit-compression',
+  'orbit-mapped-types',
 ];
 
 /** Members listed per interface / class before the list is elided. */

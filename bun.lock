@@ -6,10 +6,13 @@
       "name": "@galaxy-stack/orbit-mcp",
       "devDependencies": {
         "@changesets/cli": "^2.27.0",
-        "@galaxy-stack/orbit-common": "0.2.0",
-        "@galaxy-stack/orbit-core": "0.3.1",
-        "@galaxy-stack/orbit-database": "0.1.12",
+        "@galaxy-stack/orbit-common": "0.2.1",
+        "@galaxy-stack/orbit-compression": "0.2.0",
+        "@galaxy-stack/orbit-core": "0.3.2",
+        "@galaxy-stack/orbit-cqrs": "0.2.0",
+        "@galaxy-stack/orbit-database": "0.1.13",
         "@galaxy-stack/orbit-graphql": "0.1.17",
+        "@galaxy-stack/orbit-mapped-types": "0.2.0",
         "@galaxy-stack/orbit-microservices": "0.1.11",
         "@galaxy-stack/orbit-security": "0.1.11",
         "@galaxy-stack/orbit-swagger": "0.1.12",
@@ -58,13 +61,19 @@
 
     "@changesets/write": ["@changesets/write@0.4.0", "", { "dependencies": { "@changesets/types": "^6.1.0", "fs-extra": "^7.0.1", "human-id": "^4.1.1", "prettier": "^2.7.1" } }, "sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q=="],
 
-    "@galaxy-stack/orbit-common": ["@galaxy-stack/orbit-common@0.2.0", "", {}, "sha512-lMhWm7f8pHmqGvRJEDPZZBuePYcDQ/PZlapSxN4HlNgZaWGr571faxlsF5YCNIX7vb1uKE3V88xlNhKTmP3GiA=="],
+    "@galaxy-stack/orbit-common": ["@galaxy-stack/orbit-common@0.2.1", "", {}, "sha512-sVKio9Ba+OlMmMuQqUwNtJ+QzmdlNrdhwAJTulonxVSge/swbS+po83ZnSGtGAYPP09XocCvOPiKXNuiFJJh2Q=="],
 
-    "@galaxy-stack/orbit-core": ["@galaxy-stack/orbit-core@0.3.1", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "reflect-metadata": "^0.2.0" }, "peerDependencies": { "typescript": "^5.0.0" } }, "sha512-wpTYq3QtRIrX5tTouhBxRt8ZdnIEb68BoFYUraKsNIc+DhboTW9ChmE1Vy3JgKkNNePZP4B8MUBLaoP/2tycGg=="],
+    "@galaxy-stack/orbit-compression": ["@galaxy-stack/orbit-compression@0.2.0", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.1" }, "peerDependencies": { "@galaxy-stack/orbit-core": ">=0.3.0" }, "optionalPeers": ["@galaxy-stack/orbit-core"] }, "sha512-VNbJiJ5KvrhqN08yfbuW1WaXxqWloDNWU62cQnRw02XLdkVRePpg65OMFAEp1pDFysPx2CS9Kmgf9Vuz/607Tg=="],
 
-    "@galaxy-stack/orbit-database": ["@galaxy-stack/orbit-database@0.1.12", "", { "dependencies": { "@galaxy-stack/orbit-core": "^0.3.1" }, "peerDependencies": { "drizzle-orm": ">=0.29.0" }, "optionalPeers": ["drizzle-orm"] }, "sha512-+VnO4lMJrZG2rZ6BEGZvytk5HKewlusfu3fUBwkhzp0uJT1LIM/N43dHhgXvmLkKl77xfdhpA8znf99AiNhrHw=="],
+    "@galaxy-stack/orbit-core": ["@galaxy-stack/orbit-core@0.3.2", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.1", "reflect-metadata": "^0.2.0" }, "peerDependencies": { "typescript": "^5.0.0" } }, "sha512-Z8WSvuHS5ddpeEQ3wjBckc4eCadMYS+EQpr1MYhTBN+kK5uS04LyAMav7KQBvZtWM6dfRA9ck85dY7/BsDF8jw=="],
+
+    "@galaxy-stack/orbit-cqrs": ["@galaxy-stack/orbit-cqrs@0.2.0", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.1", "@galaxy-stack/orbit-core": "^0.3.2", "rxjs": "^7.8.2" }, "peerDependencies": { "reflect-metadata": "^0.2.0" }, "optionalPeers": ["reflect-metadata"] }, "sha512-XhnLmJVYWzQ4G4VvWL75Mwi9aXkoi/jj2SwlsrzQI+9ZCKgo2aVffB23HN1RzpC1pi2JWaTneTFCV2X7B4gLIg=="],
+
+    "@galaxy-stack/orbit-database": ["@galaxy-stack/orbit-database@0.1.13", "", { "dependencies": { "@galaxy-stack/orbit-core": "^0.3.2" }, "peerDependencies": { "drizzle-orm": ">=0.29.0" }, "optionalPeers": ["drizzle-orm"] }, "sha512-M/g1kx5Bx0THIEOECYVd0fBZFRxAAKL1W0LNPGLtUY43i7WClGaxhDF/+L+8omCy+4709JOAZ146zRGvTkuYPg=="],
 
     "@galaxy-stack/orbit-graphql": ["@galaxy-stack/orbit-graphql@0.1.17", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "@galaxy-stack/orbit-core": "^0.3.1" }, "peerDependencies": { "graphql": "^16.0.0" } }, "sha512-SbimInT6uYVYyzDNAvREcb/1YSOvIkuRbszHIn8ERThOddNeViPKn5iNHGOFUYWK7FdaA7w393OWLnK0esBQnw=="],
+
+    "@galaxy-stack/orbit-mapped-types": ["@galaxy-stack/orbit-mapped-types@0.2.0", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.1" }, "peerDependencies": { "reflect-metadata": "^0.2.0" }, "optionalPeers": ["reflect-metadata"] }, "sha512-SpFpV4dOqzxBmkUrmu0jowC23zYtIinjZT0THbXUfZCUV3lv6kq9VoDGw2iPFgtDmMhF4tH/+juEsBzPBnHlKQ=="],
 
     "@galaxy-stack/orbit-microservices": ["@galaxy-stack/orbit-microservices@0.1.11", "", { "dependencies": { "@galaxy-stack/orbit-common": "^0.2.0", "@galaxy-stack/orbit-core": "^0.3.0" }, "peerDependencies": { "reflect-metadata": "^0.2.0" } }, "sha512-K2p7GTMO5ch4X8MbjYyqJUugHCPAvif4zx0NlbleYrLwdVuToejGMpXJLj/VUcDUbI0lt+rAC0kAfv1wyc9IIw=="],
 
@@ -212,6 +221,8 @@
 
     "run-parallel": ["run-parallel@1.2.0", "", { "dependencies": { "queue-microtask": "^1.2.2" } }, "sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA=="],
 
+    "rxjs": ["rxjs@7.8.2", "", { "dependencies": { "tslib": "^2.1.0" } }, "sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA=="],
+
     "safer-buffer": ["safer-buffer@2.1.2", "", {}, "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg=="],
 
     "semver": ["semver@7.8.6", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
@@ -235,6 +246,8 @@
     "term-size": ["term-size@2.2.1", "", {}, "sha512-wK0Ri4fOGjv/XPy8SBHZChl8CM7uMc5VML7SqiQ0zG7+J5Vr+RMQDoHa2CNT6KHUnTGIXH34UDMkPzAUyapBZg=="],
 
     "to-regex-range": ["to-regex-range@5.0.1", "", { "dependencies": { "is-number": "^7.0.0" } }, "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ=="],
+
+    "tslib": ["tslib@2.9.1", "", {}, "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="],
 
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 

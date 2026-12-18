@@ -5,7 +5,7 @@ description: >
   (@galaxy-stack/orbit-*), a NestJS-style framework optimized for the Bun
   runtime. Use when creating modules, controllers, providers, GraphQL APIs,
   microservices, or when migrating from NestJS to Orbit.
-version: 1.4.0
+version: 1.5.0
 # The companion server is installed separately and the harness validates every call against the
 # schema it declares, so this skill states the version its documented call shapes need. 0.4.0
 # declared orbit_knowledge_read { id } as required and had no symbol argument, which rejected the
@@ -22,8 +22,10 @@ and the exception classes → `@galaxy-stack/orbit-core`;
 parameter/method decorators (`Body`, `Param`, `Query`, `Headers`, `Req`, `HttpCode`, `UsePipes`,
 `UseGuards`, `UseInterceptors`, `UseFilters`, `Catch`), pipes metadata and guards/interceptors/interfaces → `@galaxy-stack/orbit-common`;
 `class-validator` DTOs → Zod + `ZodValidationPipe` (core) / `orbit-validation`; `@nestjs/graphql` → `orbit-graphql`;
-`@nestjs/microservices` → `orbit-microservices` + transport packages; `@nestjs/swagger` → `orbit-swagger`;
-Bull → `orbit-queue`; EventEmitter2 → `orbit-event-bus`.
+`@nestjs/microservices` → `orbit-microservices` + transport packages; `@nestjs/swagger` → `orbit-swagger`
+(its mapped-type helpers → `orbit-mapped-types`); `@nestjs/cqrs` → `orbit-cqrs`; Bull → `orbit-queue`;
+EventEmitter2 → `orbit-event-bus`; API versioning and `setGlobalPrefix` have no Nest dependency — versioning is
+built into orbit-core 0.3.2+ and there is no global prefix.
 
 This file is the always-on rulebook: the rules that are **not derivable from a declaration** and the
 routing to everything that is. It is deliberately short. The API inventory, the wiring recipes and the
@@ -52,6 +54,11 @@ traps live in the companion MCP server (`@galaxy-stack/orbit-mcp`) and are fetch
 | Application surface, CORS, static files, middleware | `{ section: "application" }` / `{ section: "middleware" }` |
 | Database install, wiring, migrations | `{ section: "database" }` / `{ section: "install" }` / `{ section: "migrations" }` |
 | Patterns: module, controller, DI, GraphQL, validation, testing, microservices | topics `module-pattern`, `controller-pattern`, `di-pattern`, `graphql-pattern`, `validation-pattern`, `testing-pattern`, `microservices-pattern`, `package-map` |
+| API versioning (`enableVersioning`, `@Version`, URI/HEADER/MEDIA/CUSTOM) | topic `versioning-pattern` or `{ section: "versioning" }` |
+| CQRS: commands, queries, events, `@Saga()` + `ofType()` | topic `cqrs-pattern`, `{ section: "sagas" }`, or `orbit_recipe { task: "cqrs" \| "saga" }` |
+| Compression (buffered / `stream: true`) | topic `compression-pattern` or `orbit_recipe { task: "compression" \| "streaming-compression" }` |
+| Mapped DTOs (`PartialType`, `PickType`, `OmitType`, `IntersectionType`) | topic `mapped-types-pattern` or `orbit_recipe { task: "mapped-types" }` |
+| Strict module boundaries (`strictModuleBoundaries`, `ModuleBoundaryError`) | `{ section: "application" }` / topic `module-pattern` |
 | Runtime traps and version-specific bugs | topic `pitfalls` |
 | Names that do NOT exist (stop searching) | topic `absent` |
 | Security hardening checklist | topic `security-checklist` |
@@ -157,6 +164,26 @@ Example calls: `orbit_knowledge_read { id: "api-surface", section: "orbit-core" 
   re-exported), provided by a global module, a framework token (`REQUEST`, `Container`, `APP_*`) or
   `@Optional()`. Dynamic modules from one class (`DatabaseModule.forRoot()` + `forFeature()`, repeated
   `forFeature()`) each compile independently on 0.3.2+; on 0.3.1 and earlier only the first compiled.
+- **API versioning is opt-in on orbit-core 0.3.2+.** Without `app.enableVersioning()`, routes
+  decorated with `@Version()` / `@Controller({ version })` are not registered at all (plain 404s).
+  No args = URI versioning with prefix `v` (`/v1/users`); header/media/custom need
+  `VersioningType` from `@galaxy-stack/orbit-core`. `VERSION_NEUTRAL` routes stay at the base path
+  and answer any version; an unknown version is 404 (never a fallback). There is still no
+  `app.setGlobalPrefix()` — put the prefix in `@Controller('api/users')`. Full table: topic
+  `versioning-pattern`.
+- **CQRS on orbit-cqrs 0.2.0:** `CqrsModule.forRoot()` (global; plain `[CqrsModule]` loses
+  `forRoot` options), handlers/sagas as providers or in `forRoot({ handlers, sagas })`.
+  `CommandBus.execute` / `QueryBus.execute` return a Promise; `EventBus` is an RxJS Observable and
+  `@Saga()` methods return `events$.pipe(ofType(Event), map(e => new Command(...)))` — commands
+  emitted by sagas run asynchronously after `publish()` resolves. Saga hosts must be singletons
+  (`UnsupportedSagaScopeException` otherwise); a non-Observable return is `InvalidSagaException`.
+  Listeners on `UnhandledExceptionBus` receive the `Error` itself. See topic `cqrs-pattern`.
+- **Compression on orbit-compression 0.2.0:** `app.use(createCompressionMiddleware({ threshold }))`
+  buffers and sets `Content-Length`; add `stream: true` to pipe through zlib for large or
+  unknown-length bodies (chunked, no `Content-Length`). Register after CORS/security middleware.
+- **Mapped DTOs live in `@galaxy-stack/orbit-mapped-types`, not orbit-swagger or orbit-graphql:**
+  `PartialType`, `PickType`, `OmitType`, `IntersectionType` (variadic like NestJS 11 plus the array
+  form). No class-validator helpers (`applyIsOptionalDecorator`, `inheritValidationMetadata`).
 - **Live integration suites are opt-in.** Database: `ORBIT_TEST_LIVE_DB=1` (or explicit
   `ORBIT_TEST_PG_URL` / `ORBIT_TEST_MYSQL_URL` / `ORBIT_TEST_MONGO_URL` / `ORBIT_TEST_LIBSQL_URL`;
   SQLite/LibSQL local always run). Redis cache/throttler: `ORBIT_TEST_REDIS_URL` (default

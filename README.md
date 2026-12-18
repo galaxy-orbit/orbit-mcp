@@ -19,7 +19,7 @@ Orbit MCP turns any AI coding agent (Claude, Cursor, Codex, …) into an Orbit-a
 | Capability | Tools / Resources | Purpose |
 |---|---|---|
 | **Knowledge** | `orbit_knowledge_topics`, `orbit_knowledge_read`, `orbit://knowledge/*` | The **generated** export surface of every `@galaxy-stack/orbit-*` package (signatures, interface members, class methods), plus the patterns, the measured pitfalls and the names that do not exist |
-| **Recipes** | `orbit_recipe` | One verified wiring recipe per task (throttle-per-route, database-wiring, migrations, security-baseline, filters, middleware …) |
+| **Recipes** | `orbit_recipe` | One verified wiring recipe per task (throttle-per-route, database-wiring, migrations, security-baseline, filters, middleware, versioning, cqrs, saga, compression, mapped-types …) |
 | **Environment** | `orbit_environment` | Installed `@galaxy-stack` versions next to the ones the surface was generated from — one call instead of reading `node_modules/**/package.json` |
 | **Scaffolding** | `orbit_scaffold_module`, `orbit_scaffold_graphql` | Generate complete feature modules with validation, guards, and tests (module: service + controller tests including a Zod-schema rejection case; GraphQL: `@ObjectType`/`@InputType`, resolver with DI, `@ResolveField`/loader notes and guard wiring, aligned with `orbit-graphql@0.1.17`) |
 | **Security review** | `orbit_security_review` | Static checklist against pasted code — missing validation, guards, rate limits, GraphQL limits, hardcoded secrets, unsanitized HTML |
@@ -28,12 +28,23 @@ Orbit MCP turns any AI coding agent (Claude, Cursor, Codex, …) into an Orbit-a
 ## Verified against
 
 The generated export surface, the knowledge base, the recipes and the scaffold templates are
-verified against the published package set: `orbit-core@0.3.1` + `orbit-common@0.2.0`,
-`orbit-graphql@0.1.17`, `orbit-database@0.1.12`, `orbit-security@0.1.11`, `orbit-throttler@0.1.12`,
-`orbit-auth@0.1.11`, `orbit-validation@0.1.12`, `orbit-microservices@0.1.11` and
-`orbit-microservices-tcp@0.1.10`. Older behaviour (`orbit-core@0.2.4`, `orbit-graphql@0.1.15`, …) is
-called out inline where it differs, and `orbit_environment` reports the exact delta when the
-project installs a different version.
+verified against the published package set: `orbit-core@0.3.2` + `orbit-common@0.2.1`,
+`orbit-database@0.1.13`, `orbit-cqrs@0.2.0`, `orbit-compression@0.2.0`,
+`orbit-mapped-types@0.2.0`, `orbit-graphql@0.1.17`, `orbit-security@0.1.11`,
+`orbit-throttler@0.1.12`, `orbit-auth@0.1.11`, `orbit-validation@0.1.12`,
+`orbit-microservices@0.1.11` and `orbit-microservices-tcp@0.1.10`. The generated API surface covers
+all 12 indexed packages (core, common, database, security, throttler, graphql, validation,
+microservices, swagger, cqrs, compression, mapped-types). Older behaviour (`orbit-core@0.2.4`,
+`orbit-graphql@0.1.15`, `orbit-cqrs` before 0.2.0, …) is called out inline where it differs, and
+`orbit_environment` reports the exact delta when the project installs a different version.
+
+Wave-3 capabilities documented in this release (probe-verified against the published tarballs):
+API versioning (`app.enableVersioning()`, `@Controller({ version })`/`@Version()`,
+`VERSION_NEUTRAL`, URI/header/media/custom, `defaultVersion`, `prefix`), CQRS sagas
+(`@Saga()` + `ofType()`, `registerSagas`, singleton hosts, `UnhandledExceptionBus` error
+semantics), streaming compression (`stream: true`, chunked responses), opt-in
+`strictModuleBoundaries`/`ModuleBoundaryError`, variadic `IntersectionType`, and
+`@InjectRepository` + `DatabaseModule.forFeature` on core 0.3.2 / database 0.1.13.
 
 ## Quick start
 

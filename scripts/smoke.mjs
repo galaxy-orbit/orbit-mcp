@@ -83,6 +83,8 @@ try {
   const generated = await tool('orbit_knowledge_read', { id: 'api-surface', section: 'orbit-throttler' });
   check('generated package section carries declarations', String(generated).includes('class ThrottlerGuard') && String(generated).includes('interface ThrottlerModuleOptions'), String(generated).slice(0, 160));
   check('generated package section stays small', String(generated).length < 4000, String(generated).length);
+  const cqrsSection = await tool('orbit_knowledge_read', { id: 'api-surface', section: 'orbit-cqrs' });
+  check('new packages are in the generated surface', ['orbit-cqrs', 'orbit-compression', 'orbit-mapped-types'].every(name => String(topics).includes(name)) && String(cqrsSection).includes('class CommandBus'), String(cqrsSection).slice(0, 160));
   const symbol = await tool('orbit_knowledge_read', { symbol: 'ThrottlerException' });
   check('symbol lookup names the owning package', String(symbol).includes('@galaxy-stack/orbit-throttler') && String(symbol).includes('retryAfter'), String(symbol).slice(0, 160));
   const missingSymbol = await tool('orbit_knowledge_read', { symbol: 'NotFoundError' });
@@ -98,8 +100,18 @@ try {
   const fuzzyRecipe = await tool('orbit_recipe', { task: 'drizzle migrations' });
   check('orbit_recipe matches a phrase', String(fuzzyRecipe).includes('migrate(db'), String(fuzzyRecipe).slice(0, 160));
   const environment = await tool('orbit_environment', {});
-  check('orbit_environment compares install with the surface', String(environment).includes('orbit-core@0.3.1 — same as the surface'), String(environment).slice(0, 200));
-  check('orbit_environment names the generated versions', String(environment).includes('Generated surface: orbit-core@0.3.1'), String(environment).slice(-200));
+  check('orbit_environment compares install with the surface', String(environment).includes('orbit-core@0.3.2 — same as the surface'), String(environment).slice(0, 200));
+  check('orbit_environment names the generated versions', String(environment).includes('Generated surface: orbit-core@0.3.2'), String(environment).slice(-200));
+  check('orbit_environment compares all 12 packages', String(environment).includes('All 12 compared packages match the generated surface.'), String(environment).slice(-260));
+
+  const versioning = await tool('orbit_knowledge_read', { id: 'versioning-pattern' });
+  check('versioning topic documents enableVersioning and VERSION_NEUTRAL', String(versioning).includes('app.enableVersioning()') && String(versioning).includes('VERSION_NEUTRAL'), String(versioning).slice(0, 160));
+  const cqrsTopic = await tool('orbit_knowledge_read', { id: 'cqrs-pattern' });
+  check('cqrs topic documents sagas and ofType', String(cqrsTopic).includes('@Saga()') && String(cqrsTopic).includes('ofType('), String(cqrsTopic).slice(0, 160));
+  const compressionTopic = await tool('orbit_knowledge_read', { id: 'compression-pattern' });
+  check('compression topic documents streaming mode', String(compressionTopic).includes('stream: true') && String(compressionTopic).includes('Content-Length'), String(compressionTopic).slice(0, 160));
+  const mappedTopic = await tool('orbit_knowledge_read', { id: 'mapped-types-pattern' });
+  check('mapped-types topic documents variadic IntersectionType', String(mappedTopic).includes('IntersectionType(CreateUserDto, RoleDto)') && String(mappedTopic).includes('IntersectionType([CreateUserDto, RoleDto])'), String(mappedTopic).slice(0, 160));
 
   const scaffold = await tool('orbit_scaffold_module', { name: 'payments', withTests: true });
   const body = String(scaffold);

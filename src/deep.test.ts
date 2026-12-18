@@ -85,6 +85,131 @@ describe('knowledge base routing integrity', () => {
   });
 });
 
+describe('wave-4 knowledge: versioning, CQRS, compression, mapped types (12-package surface)', () => {
+  test('the versioning topic covers every strategy, default, and NestJS gap', () => {
+    const entry = getKnowledge('versioning-pattern');
+    expect(entry).toBeDefined();
+    for (const needle of [
+      'app.enableVersioning()',
+      "@Controller({ path: 'users', version: '1' })",
+      "@Version('1')",
+      'VERSION_NEUTRAL',
+      'VersioningType',
+      'defaultVersion',
+      'prefix',
+      'X-API-Version',
+      'application/json; version=1',
+      'extractor',
+      'setGlobalPrefix',
+      'getVersioningManager',
+      '/v1/users',
+    ]) {
+      expect({ needle, found: entry!.content.includes(needle) }).toEqual({ needle, found: true });
+    }
+    expect(entry!.summary).toContain('0.3.2');
+    // Versioned routes must not be described as registered without enableVersioning.
+    expect(entry!.content).toContain('opt-in');
+  });
+
+  test('the CQRS topic documents sagas, ofType, Observable EventBus and saga constraints', () => {
+    const entry = getKnowledge('cqrs-pattern')!;
+    expect(entry).toBeDefined();
+    for (const needle of [
+      'CqrsModule.forRoot()',
+      '@Saga()',
+      'ofType(',
+      'registerSagas',
+      'registerSaga',
+      'UnsupportedSagaScopeException',
+      'InvalidSagaException',
+      'UnhandledExceptionBus',
+      'EventBus extends ObservableBus',
+      'AggregateRoot',
+      'EventPublisher',
+      'commandId',
+      'Promise',
+      'providers',
+      '0.2.0',
+    ]) {
+      expect({ needle, found: entry.content.includes(needle) }).toEqual({ needle, found: true });
+    }
+    // The documented discovery requirement is the measured one: providers or explicit options.
+    expect(entry.content).toContain('MUST be registered as providers');
+  });
+
+  test('the compression topic documents buffered and streaming behaviour with measured sizes', () => {
+    const entry = getKnowledge('compression-pattern')!;
+    for (const needle of ['stream: true', 'createCompressionMiddleware', 'CompressionMiddleware', 'Content-Length', 'chunked', 'threshold', 'Vary: Accept-Encoding', '29 compressed bytes', '20,011-byte']) {
+      expect({ needle, found: entry.content.includes(needle) }).toEqual({ needle, found: true });
+    }
+  });
+
+  test('the mapped-types topic documents variadic and array IntersectionType and missing validators', () => {
+    const entry = getKnowledge('mapped-types-pattern')!;
+    for (const needle of [
+      'IntersectionType(CreateUserDto, RoleDto)',
+      'IntersectionType([CreateUserDto, RoleDto])',
+      'inheritInitializers',
+      'skipNullProperties',
+      'applyIsOptionalDecorator',
+      'DeepPartialType',
+      '@galaxy-stack/orbit-mapped-types',
+    ]) {
+      expect({ needle, found: entry.content.includes(needle) }).toEqual({ needle, found: true });
+    }
+  });
+
+  test('the recipes topic wires versioning/CQRS/compression/mapped types and the application surface lists versioning methods', () => {
+    const recipes = getKnowledge('recipes')!;
+    expect(recipes.content).toContain('enableVersioning(options?)');
+    expect(recipes.content).toContain('getVersioningManager()');
+    const section = sectionsOf(recipes).find(s => s.id === 'versioning-cqrs-compression-and-mapped-types-quick-wiring');
+    expect(section).toBeDefined();
+    expect(section!.body).toContain('CqrsModule.forRoot()');
+    expect(section!.body).toContain('stream: true');
+    expect(section!.body).toContain('@galaxy-stack/orbit-mapped-types');
+    expect(recipes.content).toContain('orbit-core@0.3.2');
+  });
+
+  test('the index carries 12 package sections and the new symbols are resolvable', () => {
+    expect(API_SURFACE_PACKAGES.length).toBe(12);
+    expect(API_SURFACE_PACKAGES.map(pkg => pkg.name)).toEqual(expect.arrayContaining(['orbit-cqrs', 'orbit-compression', 'orbit-mapped-types']));
+    for (const symbol of ['OrbitApplication', 'VersioningType', 'VERSION_NEUTRAL', 'Saga', 'ofType', 'IntersectionType', 'createCompressionMiddleware']) {
+      const out = call('orbit_knowledge_read', { symbol });
+      expect({ symbol, ok: out.includes('Package: @galaxy-stack/') }).toEqual({ symbol, ok: true });
+    }
+    for (const section of ['orbit-cqrs', 'orbit-compression', 'orbit-mapped-types']) {
+      const out = call('orbit_knowledge_read', { id: 'api-surface', section });
+      expect({ section, ok: out.includes('@galaxy-stack/' + section) }).toEqual({ section, ok: true });
+    }
+  });
+
+  test('new capability aliases and recipe tasks route to real sections', () => {
+    for (const alias of ['versioning', 'api-versioning', 'cqrs', 'saga', 'sagas', 'compression', 'mapped-types']) {
+      const out = call('orbit_knowledge_read', { section: alias });
+      expect({ alias, ok: !out.startsWith('Unknown') }).toEqual({ alias, ok: true });
+    }
+    expect(call('orbit_knowledge_read', { section: 'versioning' })).toContain('API versioning');
+    expect(call('orbit_knowledge_read', { section: 'sagas' })).toContain('@Saga()');
+    expect(call('orbit_recipe', { task: 'streaming-compression' })).toContain('stream: true');
+    expect(call('orbit_knowledge_read', { section: 'compression' })).toContain('buffered default');
+    expect(call('orbit_knowledge_read', { section: 'mapped-types' })).toContain('IntersectionType');
+    for (const task of ['versioning', 'cqrs', 'saga', 'compression', 'mapped-types']) {
+      const out = call('orbit_recipe', { task });
+      expect({ task, ok: out.includes('Recipe for') || out.includes('Closest recipe') }).toEqual({ task, ok: true });
+    }
+  });
+
+  test('the absent topic states versioning exists while setGlobalPrefix does not, and lists the CQRS gaps', () => {
+    const absent = getKnowledge('absent')!.content;
+    expect(absent).toContain('app.enableVersioning');
+    expect(absent).toContain('Still absent: `app.setGlobalPrefix()`');
+    expect(absent).toContain('InvalidEventsHandlerException');
+    expect(absent).toContain('AsyncContext');
+    expect(absent).not.toContain('not in the generated 9-package surface');
+  });
+});
+
 describe('wave-3 knowledge corrections (core 0.3.2 / database 0.1.13)', () => {
   test('the database cache trap is documented as fixed, not as a live trap', () => {
     const pitfalls = getKnowledge('pitfalls')!;
@@ -266,7 +391,7 @@ describe('orbit_environment edge cases', () => {
     writeFileSync(join(scope, 'some-other-package', 'package.json'), JSON.stringify({ version: '9.9.9' }));
 
     const out = call('orbit_environment', { projectRoot: root });
-    expect(out).toContain('All 9 compared packages match the generated surface.');
+    expect(out).toContain(`All ${API_SURFACE_PACKAGES.length} compared packages match the generated surface.`);
     expect(out).not.toContain('some-other-package');
     expect(out).not.toContain('Version delta');
   });
