@@ -139,13 +139,29 @@ Example calls: `orbit_knowledge_read { id: "api-surface", section: "orbit-core" 
   `Retry-After` on rejection). `ThrottlerException.throttler` names the rejecting tier and
   `errorMessage(context, retryAfter, detail)` receives `{ throttler, limit, ttl, key, tracker, totalHits, timeToExpire, retryAfter }`.
   These did not exist on 0.1.11 and earlier.
-- **Database dynamic modules collide.** `DatabaseModule.forRoot()` and `DatabaseModule.forFeature()`
-  share the same `.module` class and the scanner caches compiled modules by it, so only the first is
-  compiled (`No provider found for REPOSITORY_<Entity>`, still measured on orbit-database 0.1.11 +
-  orbit-core 0.3.0). Register repositories with a `useFactory` provider over `DATA_SOURCE` (or
-  construct `new DrizzleRepository(ds.getDrizzle(), table, Entity)`). `forFeature(entities, tableMapping)`
-  requires a `Map`. `@InjectRepository` is metadata-only and ignored by the container.
-  `drizzle-orm` is a required peer dep.
+- **Database wiring on orbit-core 0.3.2 + orbit-database 0.1.13:** `DatabaseModule.forRoot(...)` +
+  `DatabaseModule.forFeature([Entity], new Map([[Entity, table]]))` +
+  `constructor(@InjectRepository(Entity) private readonly repo: Repository<Entity>)` works end to end;
+  `getRepositoryToken(Entity)` returns the `REPOSITORY_<Entity>` token for explicit `@Inject`.
+  `@InjectRepository` on a property only records reflection metadata (no injection) and
+  `forFeature(entities, tableMapping)` requires a `Map`. `drizzle-orm` is a required peer dep.
+  **On orbit-core <= 0.3.1 / orbit-database <= 0.1.12** the scanner cached dynamic modules by their
+  `.module` class, so only the first `DatabaseModule` compiled (`No provider found for
+  REPOSITORY_<Entity>`; two `forFeature()` calls dropped both; `@InjectRepository` was metadata-only).
+  There, register repositories explicitly with a `useFactory` provider over `DATA_SOURCE` or construct
+  `new DrizzleRepository(ds.getDrizzle(), table, Entity)` (recipes topic, `database` section).
+- **Strict module boundaries are opt-in on orbit-core 0.3.2+.** The default container is flat (one
+  instance per token, imports/exports are metadata). `OrbitFactory.create(AppModule, {
+  strictModuleBoundaries: true })` fails fast at bootstrap with a `ModuleBoundaryError` listing every
+  provider/controller/module dependency that is not declared locally, exported by its imports (or
+  re-exported), provided by a global module, a framework token (`REQUEST`, `Container`, `APP_*`) or
+  `@Optional()`. Dynamic modules from one class (`DatabaseModule.forRoot()` + `forFeature()`, repeated
+  `forFeature()`) each compile independently on 0.3.2+; on 0.3.1 and earlier only the first compiled.
+- **Live integration suites are opt-in.** Database: `ORBIT_TEST_LIVE_DB=1` (or explicit
+  `ORBIT_TEST_PG_URL` / `ORBIT_TEST_MYSQL_URL` / `ORBIT_TEST_MONGO_URL` / `ORBIT_TEST_LIBSQL_URL`;
+  SQLite/LibSQL local always run). Redis cache/throttler: `ORBIT_TEST_REDIS_URL` (default
+  `redis://127.0.0.1:6379/15`, `ORBIT_TEST_REDIS=0` to skip). Without reachable services they skip
+  cleanly; the default test run stays hermetic.
 - **Close what you open.** Any script or probe that boots the app or opens the database must close the
   handle (`app.close()`, `server.close()`, `sqlite.close()`) and call `process.exit()`, or the command
   waits until its timeout.

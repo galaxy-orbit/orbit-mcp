@@ -38,8 +38,9 @@ Rules:
 - exports must list providers that other modules may inject.
 - imports list other modules (or dynamic modules such as CacheModule.forRoot(...)).
 - The root AppModule imports every feature module and nothing else.
-- Dynamic modules built from the same module class collide: the module scanner caches compiled modules by their \`module\` metatype, so two dynamic modules whose \`.module\` is the same class keep only the first one's providers (measured with DatabaseModule.forRoot + forFeature, and with two forFeature calls, still on orbit-core 0.3.0). See topic "pitfalls".
-- \`@Global()\` on a module class (from @galaxy-stack/orbit-core), or \`global: true\` on a dynamic module, exports its providers to every module in the tree transitively (measured on 0.3.0: a \`@Global()\` helper imported by a feature module resolved in the root module). Global enhancer providers use the \`APP_GUARD\` / \`APP_PIPE\` / \`APP_INTERCEPTOR\` / \`APP_FILTER\` tokens from orbit-core (see topic "recipes").`,
+- Dynamic modules built from the same module class each compile independently on **orbit-core 0.3.2+** (they collided through 0.3.1): the scanner caches dynamic modules by object identity and static modules by metatype, so \`DatabaseModule.forRoot()\` + \`DatabaseModule.forFeature()\`, two \`forFeature()\` calls and \`CqrsModule.forRoot()\` + \`GraphQLModule.forRoot()\` all keep their own providers. The same \`DynamicModule\` object is still compiled once. On orbit-core <= 0.3.1 only the first dynamic module of a class was compiled (see topic "pitfalls").
+- \`@Global()\` on a module class (from @galaxy-stack/orbit-core), or \`global: true\` on a dynamic module, exports its providers to every module in the tree transitively (measured on 0.3.0: a \`@Global()\` helper imported by a feature module resolved in the root module). Global enhancer providers use the \`APP_GUARD\` / \`APP_PIPE\` / \`APP_INTERCEPTOR\` / \`APP_FILTER\` tokens from orbit-core (see topic "recipes").
+- **Module encapsulation is opt-in on orbit-core 0.3.2+:** the default container is flat (one instance per token, shared across modules, imports/exports are metadata). Pass \`OrbitFactory.create(AppModule, { strictModuleBoundaries: true })\` to fail fast at bootstrap when a provider, controller or module injects a token that is not declared locally, exported by its imports (including transitive re-exports), provided by a global module, a framework token (\`REQUEST\`, \`Container\`, \`APP_*\`) or \`@Optional()\`; every violation is collected into one \`ModuleBoundaryError\` (\`error.violations\`) exported from \`@galaxy-stack/orbit-core\` alongside \`validateModuleBoundaries\`.`,
   },
   {
     id: 'controller-pattern',
@@ -263,7 +264,7 @@ Rules:
   {
     id: 'database-pattern',
     title: 'Database and repository',
-    summary: 'DatabaseModule (Drizzle) with BunDataSource, DrizzleRepository and @Transactional — plus the module-cache trap (through 0.1.11 / core 0.3.0) that breaks forFeature alongside forRoot.',
+    summary: 'DatabaseModule (Drizzle) with BunDataSource, DrizzleRepository, @InjectRepository constructor DI and @Transactional — forRoot + forFeature works on orbit-core 0.3.2+ and orbit-database 0.1.13+ (the module-cache trap is fixed there).',
     content: `Orbit database is a Drizzle data source wrapped in \`BunDataSource\`. \`drizzle-orm\` is a peer dependency and is required at runtime even for SQLite (without it: \`SQLite initialization failed: Cannot find package 'drizzle-orm'\`). Install \`@galaxy-stack/orbit-database drizzle-orm\`.
 
 \`\`\`ts
@@ -310,10 +311,24 @@ export class MemberRepository extends DrizzleRepository<Member> {
 }
 \`\`\`
 
-**Critical trap in orbit-database@0.1.11 + orbit-core@0.3.0 (unchanged since 0.1.10/0.2.4): do NOT combine \`DatabaseModule.forRoot()\` with \`DatabaseModule.forFeature()\`.** The module scanner caches compiled modules by their \`module\` metatype, and every \`DatabaseModule\` dynamic module shares the \`DatabaseModule\` class, so only the first one is compiled. Measured on 0.3.0/0.1.11: with \`forRoot()\` and \`forFeature([Member], map)\` in one app, resolving \`'REPOSITORY_Member'\` fails with \`No provider found\` (also when \`forFeature\` is in an imported feature module); \`forFeature\` alone fails on missing \`Symbol(DATA_SOURCE)\`; two \`forFeature\` calls lose both repositories. \`DatabaseModule.forFeature(entities, tableMapping)\` also requires a \`Map\` (a plain object fails on \`.get\`). Working alternatives:
-- Register the repository with a factory provider: \`{ provide: 'REPOSITORY_Member', useFactory: (ds: BunDataSource) => { ds.registerTable(Member, membersTable); return ds.getRepository(Member); }, inject: [DATA_SOURCE] }\` — verified end to end (resolve, \`create\`, \`update\`, \`findOne\`, HTTP list).
-- Or inject \`DATA_SOURCE\` and construct \`new DrizzleRepository(ds.getDrizzle(), membersTable, Member)\` yourself — verified (\`findAll\` / \`create\`).
-- \`@InjectRepository(Member)\` is metadata-only; the core container ignores it (\`Cannot resolve dependency at index 0\`). Use \`@Inject(DATA_SOURCE)\` or \`@Inject('REPOSITORY_Member')\`.
+**Dynamic modules + repository DI were broken through orbit-core 0.3.1 / orbit-database 0.1.12 and are fixed in orbit-core 0.3.2 + orbit-database 0.1.13.** Through 0.3.1 the scanner cached compiled modules by their \`module\` metatype, so every \`DatabaseModule\` dynamic module shared one compiled module and only the first one's providers existed: \`forRoot()\` + \`forFeature([Member], map)\` answered \`No provider found\` for \`'REPOSITORY_Member'\` (also when \`forFeature\` lived in an imported feature module), two \`forFeature\` calls lost both repositories, \`forFeature\` alone missed \`Symbol(DATA_SOURCE)\`, and \`@InjectRepository(Member)\` was metadata-only (\`Cannot resolve dependency at index 0\`). **On orbit-core 0.3.2+ and orbit-database 0.1.13+ the complete shape works:** dynamic modules are cached by object identity (static modules still by metatype), so each dynamic module compiles with its own providers; \`@InjectRepository(Member)\` is a constructor-parameter decorator that writes the core DI token \`REPOSITORY_Member\` (\`getRepositoryToken(Member)\` returns the same string); and \`DatabaseModule.forFeature([Member], new Map([[Member, membersTable]]))\` provides it. Verified end to end through \`OrbitFactory\`: \`forRoot\` + \`forFeature\` + \`constructor(@InjectRepository(RepoUser) repo: Repository<RepoUser>)\` boots, resolves the repository and returns rows over HTTP.
+
+\`\`\`ts
+// members.module.ts — orbit-database 0.1.13 + orbit-core 0.3.2
+@Module({
+  imports: [
+    DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' }),
+    DatabaseModule.forFeature([Member], new Map([[Member, membersTable]])),
+  ],
+  controllers: [MembersController],
+  providers: [MembersService], // constructor(@InjectRepository(Member) private readonly repo: Repository<Member>)
+})
+export class MembersModule {}
+\`\`\`
+
+- \`@InjectRepository(Entity)\` on a **property** only records \`REPOSITORY_METADATA\` for reflection and does NOT inject; use a constructor parameter, or \`@Inject(getRepositoryToken(Entity))\` / \`@Inject('REPOSITORY_Entity')\` for explicit wiring.
+- \`DatabaseModule.forFeature(entities, tableMapping)\` still requires a \`Map\` (a plain object fails on \`.get\`).
+- **On older versions (orbit-core <= 0.3.1 or orbit-database <= 0.1.12)** work around the cache trap: register the repository with a factory provider \`{ provide: 'REPOSITORY_Member', useFactory: (ds: BunDataSource) => { ds.registerTable(Member, membersTable); return ds.getRepository(Member); }, inject: [DATA_SOURCE] }\` — verified end to end (resolve, \`create\`, \`update\`, \`findOne\`, HTTP list) — or inject \`DATA_SOURCE\` and construct \`new DrizzleRepository(ds.getDrizzle(), membersTable, Member)\` yourself (verified \`findAll\` / \`create\`).
 
 Other verified facts:
 - \`DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })\` — SQLite uses \`database\` (or \`url\`), not \`filename\`; \`':memory:'\` works. Types: \`'postgres' | 'mysql' | 'sqlite' | 'libsql' | 'mongodb'\`, each lazy-loading its driver (\`pg\`/\`postgres\`, \`mysql2\`, \`@libsql/client\`, \`mongodb\`).
@@ -322,7 +337,7 @@ Other verified facts:
 - \`@Transactional()\` on a service method reads \`this.dataSource || this._dataSource\`, opens a transaction and swaps \`this.dataSource\` to the tx datasource for the duration of the method. You must inject \`DATA_SOURCE\` and assign it to \`this.dataSource\` yourself — verified (\`@Transactional() async createTwice()\` returned the rows).
 - \`DrizzleRepository<T>\` extends \`BaseRepository<T>\`: constructor \`(db, table, entityClass)\`; methods \`findAll/findOne/findBy/create/update/delete/count\` plus \`getQueryBuilder()\`, \`getRawDb()\`, \`getTable()\`. \`BaseRepository\`'s own constructor takes only \`entityClass\` and its \`db\` / \`table\` are abstract.
 - Entities: \`@Entity('members')\` (or options), \`@PrimaryGeneratedColumn('increment' | 'uuid')\`, \`@PrimaryKey()\`, \`@Column(options)\`. Metadata keys \`ENTITY_METADATA\`, \`COLUMN_METADATA\`, \`PRIMARY_KEY_METADATA\`, \`REPOSITORY_METADATA\`, \`TRANSACTIONAL_METADATA\`.
-- There is no \`DatabaseService\` export and no \`Repository<User>\` injectable class. \`createDataSource(options)\` returns a \`BunDataSource\` directly.
+- There is no \`DatabaseService\` export. \`Repository<T>\` is a type-only interface (not an injectable class): inject the repository with \`@InjectRepository(Entity)\` on 0.1.13+, or the \`REPOSITORY_<Entity>\` token / \`DATA_SOURCE\` on older versions. \`createDataSource(options)\` returns a \`BunDataSource\` directly.
 - Migrations are not automatic; see the migrations recipe in the recipes topic.`,
   },
   {
@@ -351,6 +366,7 @@ test('GET /users', async () => {
 - GraphQL e2e: mount \`GraphQLHandler\` with \`app.use(...)\` before \`listen\` (see topic graphql-pattern), then POST \`{ query, variables }\` to \`/graphql\`.
 - Microservice e2e: import the transport package, create \`TcpServer\` via \`MicroserviceFactory.create\` on a FIXED port, bind handlers, and use \`TcpClient.send\` / \`emit\`. Close the client and server when done.
 - Any script or test that boots a server or opens SQLite must call \`app.close()\` / \`server.close()\` and (for scripts) \`process.exit()\`, or the process stays alive.
+- **Live integration suites are opt-in and stay hermetic by default.** orbit-database: \`ORBIT_TEST_LIVE_DB=1 bun test packages/database/src/datasource/datasource-live.test.ts\` (or explicit \`ORBIT_TEST_PG_URL\`, \`ORBIT_TEST_MYSQL_URL\`, \`ORBIT_TEST_MONGO_URL\`, \`ORBIT_TEST_LIBSQL_URL\`; local defaults are PG 55432 / MySQL 33306 / Mongo 27017, SQLite and LibSQL local files always run) — verified against PostgreSQL 17, MySQL 9.6, MongoDB standalone, SQLite and LibSQL (33 pass / 298 assertions). orbit-cache and orbit-throttler Redis suites: \`ORBIT_TEST_REDIS_URL=redis://...\` (default \`redis://127.0.0.1:6379/15\`; set \`ORBIT_TEST_REDIS=0\` to force-skip or \`=1\` to force-run) — verified 47 pass / 240 assertions. Without reachable services the live tests skip cleanly.
 - A dev server is not verification evidence: test through \`fetch\` against \`app.port\` in the test process.`,
   },
   {
@@ -363,7 +379,9 @@ Core: orbit-core (DI, modules, controllers, pipeline, OrbitFactory, OrbitApplica
 
 Data: orbit-database (Drizzle data source + repositories, SQLite/Postgres/MySQL/LibSQL/Mongo drivers), orbit-cache (in-memory/Redis cache manager).
 
-API: orbit-graphql (schema builder, GraphQLHandler, security rules, DataLoader context), orbit-graphql-federation, orbit-swagger (OpenAPI UI), orbit-websockets (gateway + pubsub).
+API: orbit-graphql (schema builder, GraphQLHandler, security rules, DataLoader context), orbit-graphql-federation, orbit-swagger (OpenAPI UI), orbit-websockets (gateway + pubsub), orbit-compression (brotli/gzip/deflate response compression middleware), orbit-mapped-types (PartialType/PickType/OmitType/IntersectionType DTO derivation).
+
+CQRS: orbit-cqrs (CommandBus, QueryBus, EventBus, EventPublisher, AggregateRoot, CQRS module).
 
 Microservices: orbit-microservices (Server/ClientProxy/ClientsModule/MicroserviceFactory, @MessagePattern/@EventPattern) plus transports orbit-microservices-{tcp,redis,nats,rmq,kafka,grpc}.
 
@@ -463,8 +481,14 @@ Measured on published orbit-microservices@0.1.11 and orbit-microservices-tcp@0.1
 
 - \`OrbitApplication\` (from \`OrbitFactory.create\`) exposes: \`use(middleware, { forRoutes?, exclude? })\`, \`enableCors(CorsOptions?)\`, \`useStaticAssets(Partial<StaticServeOptions>)\`, \`listen(port?)\`, \`close(signal?)\`, \`enableShutdownHooks()\`, \`onShutdown(cb)\`, \`useGlobalGuards(...guards)\`, \`useGlobalPipes(...pipes)\`, \`useGlobalInterceptors(...interceptors)\`, \`useGlobalFilters(...filters)\`, \`getGlobalEnhancers()\`, \`getContainer()\`, \`getServer()\`, \`getRoutes()\`, \`setRoutes()\`, \`setModules()\`, \`setMiddlewareConfigurations()\`.
 - **Global enhancers are supported on orbit-core 0.3.0** (they did not exist on 0.2.4 and earlier). Two registration styles, both verified: provider tokens from @galaxy-stack/orbit-core — \`{ provide: APP_GUARD, useClass: AuthGuard }\` (also \`APP_PIPE\`, \`APP_INTERCEPTOR\`, \`APP_FILTER\`) — and the imperative \`app.useGlobalGuards(...)\` / \`useGlobalPipes(...)\` / \`useGlobalInterceptors(...)\` / \`useGlobalFilters(...)\`. Execution order is \`APP_*\` providers first, then \`useGlobal*()\` instances, then controller-level, then method-level (measured with two guards: \`APP_GUARD\` → \`useGlobalGuards\` → \`@UseGuards\`). A guard returning false from an \`APP_GUARD\` answered 403; an \`APP_PIPE\` transformed a query string; an \`APP_FILTER\` handled the exception and its \`@Catch(...)\` list was honoured.
-- \`OrbitFactory.create(AppModule, { port, hostname?, logger?, cors?, security?, render? })\`: \`security\` is \`boolean | SecureHeaderOptions\` (defaults ON); \`security: false\` turns the built-in headers off. \`app.listen(port?)\` starts Bun.serve and sets \`app.port\`; \`port: 0\` lets the OS pick the port.
+- \`OrbitFactory.create(AppModule, { port, hostname?, logger?, cors?, security?, render?, strictModuleBoundaries? })\`: \`security\` is \`boolean | SecureHeaderOptions\` (defaults ON); \`security: false\` turns the built-in headers off; \`strictModuleBoundaries: true\` validates module encapsulation at compile time and throws \`ModuleBoundaryError\` listing every violation (default \`false\` keeps the flat shared container). \`app.listen(port?)\` starts Bun.serve and sets \`app.port\`; \`port: 0\` lets the OS pick the port.
 - \`app.getContainer()\` exposes \`resolve(token)\` / \`get(token)\` / \`has(token)\` / \`getEffectiveScope(token)\`. Useful for \`JwtService\`, \`DATA_SOURCE\`, \`GraphQLHandler\`, \`BunDataSource\`. Inside a request the container also exposes \`runWithRequestScope(fn)\`, \`getRequestStore()\`, \`setRequestValue(token, value)\`, \`getRequestValue(token)\`, \`isInRequestScope()\`. On 0.3.1 the app instance itself is registered: \`container.has(OrbitApplication)\` is true and \`await container.resolve(OrbitApplication) === app\`; \`getEffectiveScope\` is public and returns \`Scope.REQUEST\` for providers injecting \`REQUEST\` or depending on a request-scoped provider, and \`useExisting\` aliases inherit that scope.
+### Module boundaries and dynamic modules (orbit-core 0.3.2)
+
+- \`OrbitFactory.create(AppModule, { strictModuleBoundaries: true })\` compiles the module tree, then validates every provider, controller and module constructor dependency before registering anything. A consumer in module M may inject only tokens declared by M, exported by a module M imports (or re-exported through the chain), provided by a global module, or from the framework set (\`REQUEST\`, \`Container\`, \`APP_GUARD\`/\`APP_PIPE\`/\`APP_INTERCEPTOR\`/\`APP_FILTER\`); \`@Optional()\` dependencies are exempt. All violations are aggregated into one \`ModuleBoundaryError\` (\`error.violations\` entries carry \`module\`, \`consumerKind\`, \`consumer\`, \`dependency\`, \`message\`). \`validateModuleBoundaries\` is exported for custom compilers.
+- The default (\`false\`) remains a flat container with one instance per token shared across modules (NestJS-style shared-instance behaviour); \`imports\`/\`exports\` still drive provider collection. Strict mode adds the visibility check, not a per-module container.
+- Dynamic modules are cached by object identity and static modules by metatype since orbit-core 0.3.2: multiple dynamic modules built from one class (\`DatabaseModule.forRoot()\` + \`forFeature()\`, repeated \`forFeature()\`, \`CqrsModule.forRoot()\`, \`GraphQLModule.forRoot()\`, \`ConfigModule.forRoot()\`) each compile independently, the same \`DynamicModule\` object is compiled once, \`getAllModules()\` lists every compiled instance, and \`APP_*\` enhancers are collected per compiled instance while \`configure()\` still runs once per module class. On 0.3.1 and earlier only the first dynamic module of a class was compiled (see topic "pitfalls").
+
 ### Middleware, CORS and static serving
 
 - A module registers middleware by implementing \`NestModule\`: \`configure(consumer: MiddlewareConsumer)\` then \`consumer.apply(...).forRoutes('*')\`, narrowed with \`.exclude(...)\`. \`apply\` accepts \`MiddlewareFunction | MiddlewareClass | GalaxyMiddleware\`.
@@ -485,12 +509,13 @@ Measured on published orbit-microservices@0.1.11 and orbit-microservices-tcp@0.1
 ### Database wiring — the concrete pattern
 
 - SQLite lives in \`database\`, not \`url\`: \`DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })\` (\`':memory:'\` accepted), and \`drizzle-orm\` must be installed.
-- **Do not use \`DatabaseModule.forFeature()\` together with \`DatabaseModule.forRoot()\` on orbit-database 0.1.11 + orbit-core 0.3.0 (the trap from 0.1.10/0.2.4 is still present).** Every \`DatabaseModule\` dynamic module shares the \`DatabaseModule\` class, and the scanner caches compiled modules by \`.module\`, so only the first one is compiled: \`No provider found for REPOSITORY_<Entity>\` (measured on 0.3.0/0.1.11: \`forRoot()\` + \`forFeature([Member], map)\` in one module, and \`forRoot()\` in the root module plus \`forFeature()\` in an imported feature module, both lose the repository; \`forFeature\` alone fails on \`Symbol(DATA_SOURCE)\`; two \`forFeature\` calls drop both). Register repositories explicitly instead:
-  \`{ provide: 'REPOSITORY_Member', useFactory: (ds: BunDataSource) => { ds.registerTable(Member, membersTable); return ds.getRepository(Member); }, inject: [DATA_SOURCE] }\` (verified CRUD + HTTP), or \`new DrizzleRepository(ds.getDrizzle(), membersTable, Member)\` in a provider.
+- **\`forRoot()\` + \`forFeature()\` + \`@InjectRepository()\` work on orbit-core 0.3.2+ and orbit-database 0.1.13+** (through core 0.3.1 / database 0.1.12 the scanner cached dynamic modules by their \`.module\` class, so only the first \`DatabaseModule\` compiled: \`No provider found for REPOSITORY_<Entity>\`, two \`forFeature()\` calls dropped both, \`forFeature\` alone missed \`DATA_SOURCE\`, and \`@InjectRepository\` was metadata-only). Declare \`DatabaseModule.forRoot(...)\` and \`DatabaseModule.forFeature([Member], new Map([[Member, membersTable]]))\` in the module and inject \`constructor(@InjectRepository(Member) private readonly repo: Repository<Member>)\`; \`getRepositoryToken(Member)\` returns \`'REPOSITORY_Member'\` for explicit \`@Inject\`. \`forFeature\` still requires a \`Map\`.
+  On orbit-core <= 0.3.1 / orbit-database <= 0.1.12 register repositories explicitly instead: \`{ provide: 'REPOSITORY_Member', useFactory: (ds: BunDataSource) => { ds.registerTable(Member, membersTable); return ds.getRepository(Member); }, inject: [DATA_SOURCE] }\` (verified CRUD + HTTP), or \`new DrizzleRepository(ds.getDrizzle(), membersTable, Member)\` in a provider.
 - Entities: \`@Entity('members')\`, \`@PrimaryGeneratedColumn('increment' | 'uuid')\`, \`@Column({ nullable?: boolean, ... })\`; the Drizzle table (\`sqliteTable(...)\`) is what queries run against.
 - Repositories: prefer the concrete \`DrizzleRepository<T>\` (constructor \`(db, table, entityClass)\`) over hand-implementing \`BaseRepository<T>\`; it exposes \`findAll/findOne/findBy/create/update/delete/count\` plus \`getQueryBuilder()\`, \`getRawDb()\`, \`getTable()\`.
 - Transactions: \`@Transactional()\` on a service method reads \`this.dataSource || this._dataSource\` and swaps it to the tx datasource for the method body (inject \`DATA_SOURCE\` and assign it to \`this.dataSource\`). Verified: \`@Transactional() async createTwice()\` returned committed rows. \`ds.transaction(fn, { isolationLevel?, readOnly? })\` passes a separate \`BunDataSource\` wrapping the Drizzle tx (\`tx !== ds\`).
-- Data source: \`BunDataSource\` / \`createDataSource(options)\`; inject with \`@Inject(DATA_SOURCE)\`. \`@InjectRepository(Entity)\` is metadata-only and the core container ignores it (\`Cannot resolve dependency at index 0\`).
+- Data source: \`BunDataSource\` / \`createDataSource(options)\`; inject with \`@Inject(DATA_SOURCE)\`. Repository injection: \`@InjectRepository(Entity)\` on a constructor parameter (orbit-database 0.1.13+); a property decorator only records \`REPOSITORY_METADATA\`, and \`@Inject('REPOSITORY_<Entity>')\` / \`@Inject(getRepositoryToken(Entity))\` is the explicit token form.
+- Repository CRUD methods: \`findAll()\`, \`findOne(id)\`, \`findBy(where)\`, \`create(data)\`, \`update(id, data)\`, \`delete(id)\`, \`count(where?)\`.
 - See topic \`database-pattern\` for the full detail.
 
 ### Request pipeline contracts (guards, pipes, interceptors, filters)
@@ -539,32 +564,26 @@ Two legitimate shapes:
 - **orbit-database + Drizzle** — \`@Entity\`/\`@Column\`, \`DatabaseModule.forRoot\`, \`DrizzleRepository\`, \`@Transactional\`.
 - **Plain \`bun:sqlite\`** — \`import { Database } from 'bun:sqlite'\` behind a token provider plus SQL migrations; no peer dependency. Pick one deliberately and say which in the report.
 
-Complete orbit-database wiring for 0.1.11 (do NOT use \`forFeature\` — see the cache trap above and topic \`database-pattern\`):
+Complete orbit-database wiring for 0.1.13 + orbit-core 0.3.2 — the \`forRoot\` + \`forFeature\` + \`@InjectRepository\` shape (verified end to end: boot, resolve, \`create\`, \`findAll\`, HTTP list):
 
 \`\`\`ts
 // members.module.ts
 import { Module } from '@galaxy-stack/orbit-core';
-import { DATA_SOURCE, DatabaseModule, DrizzleRepository, type BunDataSource } from '@galaxy-stack/orbit-database';
+import { DatabaseModule } from '@galaxy-stack/orbit-database';
+import { Member, membersTable } from './member.entity'; // sqliteTable from drizzle-orm/sqlite-core
 
 @Module({
-  imports: [DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' })],
-  controllers: [MembersController],
-  providers: [
-    MembersService,
-    {
-      provide: 'REPOSITORY_Member',
-      useFactory: (ds: BunDataSource) => {
-        ds.registerTable(Member, membersTable);   // membersTable from drizzle-orm/sqlite-core
-        return ds.getRepository(Member);          // -> DrizzleRepository(db, table, Member)
-      },
-      inject: [DATA_SOURCE],
-    },
+  imports: [
+    DatabaseModule.forRoot({ type: 'sqlite', database: './app.db' }),
+    DatabaseModule.forFeature([Member], new Map([[Member, membersTable]])),
   ],
+  controllers: [MembersController],
+  providers: [MembersService], // constructor(@InjectRepository(Member) private readonly repo: Repository<Member>)
 })
 export class MembersModule {}
 \`\`\`
 
-\`orbit new\` scaffolds no database dependency and no \`forFeature\`; use the provider above (verified end to end: resolve, \`create\`, \`update\`, \`findOne\`, HTTP list).
+\`orbit new\` scaffolds no database dependency; add \`@galaxy-stack/orbit-database\` + \`drizzle-orm\`. On orbit-core <= 0.3.1 / orbit-database <= 0.1.12 use the factory-provider workaround in topic \`database-pattern\` (the old scanner kept only the first dynamic module of a class).
 
 ### Migrations with drizzle-kit and the bun:sqlite migrator
 
@@ -717,11 +736,11 @@ Return a \`Response\` when you need a specific status; returning a plain object 
 - Loaders: use \`createDataLoader(batchFn)\`; \`new DataLoader(batchFn)\` fails because the exported \`DataLoader\` expects an options object. \`@Context()\` receives \`{ request, loaders }\`.
 - \`introspection: false\` answers 400 "GraphQL introspection is disabled."; defaults are introspection/playground true and \`security: { maxDepth: 10, maxComplexity: 1000, maxAliases: 30 }\`. A plain introspection query exceeds the 1000 complexity budget by default (measured 1111) — raise \`maxComplexity\` when introspecting.
 
-### DatabaseModule dynamic modules collide
-Every \`DatabaseModule\` dynamic module uses the same \`module\` class, and the scanner caches compiled modules by \`.module\`, so only the first one is compiled (still true on orbit-core 0.3.0 + orbit-database 0.1.11). \`forRoot()\` + \`forFeature()\` loses the repositories (\`No provider found for REPOSITORY_X\`, in the same module or an imported feature module); two \`forFeature()\` calls drop both; \`forFeature()\` alone misses \`DATA_SOURCE\`. \`forFeature(entities, tableMapping)\` requires a \`Map\`. Register repositories with factory providers (\`@Inject(DATA_SOURCE)\`) instead. Also \`drizzle-orm\` must be installed or SQLite throws \`SQLite initialization failed: Cannot find package 'drizzle-orm'\`. \`@InjectRepository\` metadata is ignored by the core container.
+### DatabaseModule dynamic modules collided through core 0.3.1; fixed in core 0.3.2 + database 0.1.13
+Through orbit-core 0.3.1 the scanner cached compiled modules by \`.module\` metatype, so every \`DatabaseModule\` dynamic module shared one compiled module: \`forRoot()\` + \`forFeature()\` lost the repositories (\`No provider found for REPOSITORY_X\`, in the same module or an imported feature module), two \`forFeature()\` calls dropped both, \`forFeature()\` alone missed \`DATA_SOURCE\`, and \`@InjectRepository\` was metadata-only. **Fixed in orbit-core 0.3.2 + orbit-database 0.1.13:** dynamic modules are cached by object identity (static modules by metatype), so every \`forRoot\`/\`forFeature\` instance compiles with its own providers; \`@InjectRepository(Entity)\` writes the core DI token \`REPOSITORY_<Entity>\` (\`getRepositoryToken(Entity)\`) for constructor injection, and \`DatabaseModule.forFeature([Entity], new Map([[Entity, table]]))\` provides it. Verified through \`OrbitFactory\` (boot + HTTP row query). On older versions register repositories with factory providers over \`DATA_SOURCE\`. \`forFeature(entities, tableMapping)\` still requires a \`Map\`, and \`drizzle-orm\` must be installed or SQLite throws \`SQLite initialization failed: Cannot find package 'drizzle-orm'\`.
 
 ### Metadata the core reads, and metadata it ignores
-The core pipeline reads \`UseGuards\`, \`UsePipes\`, \`UseInterceptors\`, \`UseFilters\`, \`Catch\` and \`HttpCode\` metadata off the class/prototype chain, plus \`APP_*\` provider tokens and \`app.useGlobal*()\` on 0.3.0; the module scanner reads \`imports/controllers/providers/exports\` plus \`configure()\` on \`NestModule\` and \`@Global()\`. Anything else (e.g. \`@InjectRepository\`) must be wired by hand.
+The core pipeline reads \`UseGuards\`, \`UsePipes\`, \`UseInterceptors\`, \`UseFilters\`, \`Catch\` and \`HttpCode\` metadata off the class/prototype chain, plus \`APP_*\` provider tokens and \`app.useGlobal*()\` on 0.3.0; the module scanner reads \`imports/controllers/providers/exports\` plus \`configure()\` on \`NestModule\` and \`@Global()\`. The container consumes the \`orbit:inject:token\` metadata written by \`@Inject()\` and — since orbit-database 0.1.13 — by \`@InjectRepository()\` (constructor parameters only — a property decorator just records metadata), plus the \`@Optional()\` index list; module-boundary validation reads the same injection metadata. Unrelated custom decorators must still be wired by hand.
 
 ### Request scope is per-request on 0.3.0
 On orbit-core 0.3.0 the container has a per-request store (\`AsyncLocalStorage\`, entered by the request handler): inside one HTTP request a \`Scope.REQUEST\` provider and \`@Inject(REQUEST)\` resolve to the same instance across the controller and its injected services, and the next request gets a fresh instance (measured: same id in controller + service + \`REQUEST\`; cross-request ids differ; \`Scope.TRANSIENT\` stays fresh per injection). Outside a request scope \`container.resolve()\` creates a fresh REQUEST-scoped instance per call. On 0.2.4 and earlier there was no per-request store — every \`resolve()\` created a fresh instance — so keep request data as handler arguments if the app must run on <= 0.2.4. **0.3.1 fixes two leaks:** a provider injecting \`REQUEST\` is auto-scoped as REQUEST (on 0.3.0 it stayed a singleton and served the first request's value to later ones) and \`useExisting\` aliases inherit the target's effective scope (on 0.3.0 an alias of a REQUEST provider was cached once).
@@ -758,7 +777,7 @@ Close the handle (\`app.close()\`, \`server.close()\`, \`sqlite.close()\`) and c
 - \`Sanitizer\` - no such export; use \`sanitizeHtml\`, \`stripHtml\`, \`sanitizeString\`, \`sanitizeObject\`, \`escapeHtml\` or the pipes \`SanitizationPipe\`, \`XssPipe\`, \`SqlInjectionPipe\` from orbit-security.
 - \`ApiKeyGuard\` - API keys are middleware: \`createApiKeyManager().createMiddleware()\`.
 - \`LocalAuthGuard\` (and other strategy subclasses) - orbit-auth 0.1.11 exports \`AuthGuard\` and \`JwtAuthGuard\` only. Configure \`AuthModule.forRoot({ jwt: { secret } })\` and use \`@UseGuards(AuthGuard)\` or \`@UseGuards(JwtAuthGuard)\`. On 0.1.10 only \`AuthGuard\` existed.
-- \`DatabaseService\` / \`Repository<User>\` as an injectable - use \`BunDataSource\`, \`DrizzleRepository\`, \`DATA_SOURCE\` and repository tokens.
+- \`DatabaseService\` / \`Repository<User>\` as an injectable class - \`Repository<T>\` is a type-only interface; use \`BunDataSource\`, \`DrizzleRepository\`, \`DATA_SOURCE\`, \`@InjectRepository(Entity)\` (orbit-database 0.1.13+) or the \`REPOSITORY_<Entity>\` token.
 - \`MessageHandler\` / \`EventHandler\` / \`TcpTransport\` - use \`@MessagePattern\` / \`@EventPattern\` and \`Transport.TCP\`.
 - \`RedisThrottlerStorage\` - the export is \`ThrottlerRedisStorage\`.
 - \`csrf: { enabled, tokenKey, cookieName }\` - a README-only shape; the real \`CsrfOptions\` is in the generated api-surface topic. (\`throttlers: [...]\` IS real from orbit-throttler 0.1.12; on 0.1.11 it did not exist.)

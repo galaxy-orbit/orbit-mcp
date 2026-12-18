@@ -85,6 +85,61 @@ describe('knowledge base routing integrity', () => {
   });
 });
 
+describe('wave-3 knowledge corrections (core 0.3.2 / database 0.1.13)', () => {
+  test('the database cache trap is documented as fixed, not as a live trap', () => {
+    const pitfalls = getKnowledge('pitfalls')!;
+    const dbSection = sectionsOf(pitfalls).find(section => section.title.startsWith('DatabaseModule dynamic modules'));
+    expect(dbSection).toBeDefined();
+    expect(dbSection!.title).toContain('collided through core 0.3.1');
+    expect(dbSection!.title).toContain('fixed in core 0.3.2 + database 0.1.13');
+    expect(dbSection!.body).toContain('@InjectRepository(Entity)');
+    expect(dbSection!.body).not.toContain('still true on orbit-core 0.3.0');
+  });
+
+  test('database-pattern documents forRoot + forFeature + @InjectRepository as the working shape', () => {
+    const db = getKnowledge('database-pattern')!;
+    expect(db.summary).toContain('0.1.13');
+    expect(db.content).toContain('@InjectRepository(Entity)');
+    expect(db.content).toContain('forRoot') ;
+    expect(db.content).toContain('getRepositoryToken');
+    expect(db.content).not.toContain('do NOT combine');
+    expect(db.content).not.toContain('is metadata-only; the core container ignores it');
+  });
+
+  test('recipes database wiring teaches forRoot + forFeature on 0.1.13', () => {
+    const recipes = getKnowledge('recipes')!;
+    const section = sectionsOf(recipes).find(s => s.id === 'installing-and-wiring-the-database-layer')!;
+    expect(section.body).toContain('DatabaseModule.forFeature([Member]');
+    expect(section.body).toContain('@InjectRepository(Member)');
+    expect(section.body).toContain('0.3.2');
+    expect(section.body).not.toContain('do NOT use \`forFeature\`');
+  });
+
+  test('strict module boundaries and dynamic-module identity are documented', () => {
+    const recipes = getKnowledge('recipes')!;
+    const boundary = sectionsOf(recipes).find(s => s.id === 'module-boundaries-and-dynamic-modules-orbit-core-0-3-2');
+    expect(boundary).toBeDefined();
+    expect(boundary!.body).toContain('strictModuleBoundaries: true');
+    expect(boundary!.body).toContain('ModuleBoundaryError');
+    expect(boundary!.body).toContain('validateModuleBoundaries');
+    expect(getKnowledge('module-pattern')!.content).toContain('strictModuleBoundaries');
+  });
+
+  test('opt-in live suites are documented with their env vars', () => {
+    const testing = getKnowledge('testing-pattern')!;
+    expect(testing.content).toContain('ORBIT_TEST_LIVE_DB=1');
+    expect(testing.content).toContain('ORBIT_TEST_REDIS_URL');
+    expect(testing.content).toContain('33 pass / 298 assertions');
+  });
+
+  test('package-map covers the wave-3 packages', () => {
+    const map = getKnowledge('package-map')!.content;
+    expect(map).toContain('orbit-cqrs');
+    expect(map).toContain('orbit-compression');
+    expect(map).toContain('orbit-mapped-types');
+  });
+});
+
 describe('orbit_knowledge_read edge cases', () => {
   test('section-only read resolves a generated package alias', () => {
     const out = call('orbit_knowledge_read', { section: 'orbit-core' });
